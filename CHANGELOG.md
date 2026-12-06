@@ -1,3 +1,10 @@
+# [0.10.0](https://github.com/labcabrera/rmu-api-core/compare/0.9.0...0.10.0) (2026-12-06)
+
+
+### Features
+
+* location header on created entities ([582ce43](https://github.com/labcabrera/rmu-api-core/commit/582ce439a5ed76b389e18ac371e71dbbb23a0ecf))
+
 # [0.9.0](https://github.com/labcabrera/rmu-api-core/compare/0.8.0...0.9.0) (2026-11-11)
 
 
