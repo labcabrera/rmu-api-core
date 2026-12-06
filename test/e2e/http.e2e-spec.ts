@@ -40,11 +40,14 @@ describe('HTTP hardening (e2e)', () => {
 
   it('documents the optional and nullable fields with their type, not as objects (F-receta-02)', async () => {
     const spec = await request(e2e.server).get('/api-spec').expect(200);
-    const schemas = (spec.body as { components: { schemas: Record<string, { properties: Record<string, { type?: string }> }> } }).components
-      .schemas;
-    expect(schemas.UpdateRealmDto.properties.name.type).toBe('string');
-    expect(schemas.SkillCategoryDto.properties.realmBonus.type).toBe('number');
-    expect(schemas.UpdateEffectTypeDto.properties.isStackable.type).toBe('boolean');
+    const schemas = (spec.body as { components: { schemas: Record<string, { properties: Record<string, { type?: string | string[] }> }> } })
+      .components.schemas;
+    // OpenAPI 3.1 writes a nullable field as a list of types: ['string', 'null'].
+    const types = (schema: string, property: string) => [schemas[schema].properties[property].type].flat();
+    expect(types('UpdateRealmDto', 'name')).toContain('string');
+    expect(types('SkillCategoryDto', 'realmBonus')).toContain('number');
+    expect(types('UpdateEffectTypeDto', 'isStackable')).toContain('boolean');
+    expect(types('UpdateRealmDto', 'name')).not.toContain('object');
   });
 
   it('names the route without the query string in the error body', async () => {
