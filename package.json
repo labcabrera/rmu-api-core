@@ -50,7 +50,7 @@
     "joi": "^18.3.1",
     "jwks-rsa": "^4.1.0",
     "kafkajs": "^2.2.4",
-    "mongoose": "^9.11.4",
+    "mongoose": "^9.13.2",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "reflect-metadata": "^0.2.2",
@@ -61,7 +61,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^9.39.5",
-    "@nestjs/cli": "^12.0.11",
+    "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^12.0.12",
     "@nestjs/testing": "^12.3.2",
     "@semantic-release/changelog": "^7.0.0",
@@ -102,7 +102,8 @@
       "mongodb-memory-server"
     ],
     "overrides": {
-      "multer@>=2.0.0 <2.5.0": "^2.5.0"
+      "multer@>=2.0.0 <2.5.0": "^2.5.0",
+      "terser@>=5.0.0 <5.51.3": "^5.51.3"
     }
   }
 }
