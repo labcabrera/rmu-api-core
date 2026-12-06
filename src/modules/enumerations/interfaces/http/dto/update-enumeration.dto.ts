@@ -8,7 +8,7 @@ import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/ent
 export class UpdateEnumerationDto {
   @ApiProperty({
     type: String,
-    description: 'Key; it cannot change (spec 050), so it is only accepted when it normalizes to the stored one',
+    description: 'Key; it cannot change, so it is only accepted when it normalizes to the stored one',
     examples: ['black-speech'],
     required: false,
   })

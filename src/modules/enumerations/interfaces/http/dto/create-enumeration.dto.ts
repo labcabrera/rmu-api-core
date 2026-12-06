@@ -13,7 +13,7 @@ export class CreateEnumerationDto {
   name?: string;
 
   @ApiProperty({
-    description: 'Key; normalized to kebab-case (spec 050). Derived from the name when missing',
+    description: 'Key; normalized to kebab-case. Derived from the name when missing',
     examples: ['black-speech'],
     required: false,
   })

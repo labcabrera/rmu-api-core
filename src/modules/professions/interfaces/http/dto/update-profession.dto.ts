@@ -83,8 +83,7 @@ export class UpdateProfessionDto {
     type: Number,
     nullable: true,
     required: false,
-    description:
-      'Most base lists of the profession a character develops as base lists (spec 064). null removes the limit; missing leaves it',
+    description: 'Most base lists of the profession a character develops as base lists. null removes the limit; missing leaves it',
     examples: [6],
   })
   @IsOptional()

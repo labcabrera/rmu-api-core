@@ -31,7 +31,7 @@ export class ProfessionDto {
   @ApiProperty({
     type: Number,
     nullable: true,
-    description: 'Most base lists of the profession a character develops as base lists (spec 064); null has no limit',
+    description: 'Most base lists of the profession a character develops as base lists; null has no limit',
     examples: [6],
   })
   baseListLimit: number | null;

@@ -1008,7 +1008,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorDto"
-      summary: Copy a race into a realm the user can change (spec 074)
+      summary: Copy a race into a realm the user can change
       tags:
         - Races
       security:
@@ -1250,7 +1250,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorDto"
-      summary: Every realm a user reads, with the level, for other APIs with the service token (spec 073)
+      summary: Every realm a user reads, with the level, for other APIs with the service token
       tags:
         - Realms
       security:
@@ -1539,7 +1539,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorDto"
-      summary: "Who the realm is shared with (spec 069): only for who manages it"
+      summary: "Who the realm is shared with: only for who manages it"
       tags:
         - Realms
       security:
@@ -1585,7 +1585,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorDto"
-      summary: Access of a user to the realm, for other APIs with the service token (spec 071)
+      summary: Access of a user to the realm, for other APIs with the service token
       tags:
         - Realms
       security:
@@ -3852,7 +3852,7 @@ components:
             - animal-type
         specializationOptional:
           type: boolean
-          description: The specialization is suggested, not required (spec 037)
+          description: The specialization is suggested, not required
           examples:
             - false
         accessType:
@@ -4316,7 +4316,7 @@ components:
           type:
             - number
             - "null"
-          description: Most base lists of the profession a character develops as base lists (spec 064); null has no limit
+          description: Most base lists of the profession a character develops as base lists; null has no limit
           examples:
             - 6
         entitySource:
@@ -4432,7 +4432,7 @@ components:
           type:
             - number
             - "null"
-          description: Most base lists of the profession a character develops as base lists (spec 064). Missing or null has no limit
+          description: Most base lists of the profession a character develops as base lists. Missing or null has no limit
           examples:
             - 6
         entitySource:
@@ -4510,7 +4510,7 @@ components:
           type:
             - number
             - "null"
-          description: Most base lists of the profession a character develops as base lists (spec 064). null removes the limit; missing leaves it
+          description: Most base lists of the profession a character develops as base lists. null removes the limit; missing leaves it
           examples:
             - 6
         entitySource:
@@ -4825,7 +4825,7 @@ components:
             - read
             - write
             - manage
-          description: "What the caller can do (spec 069): read, or write (change and delete it); follows the realm when it has one"
+          description: "What the caller can do: read, or write (change and delete it); follows the realm when it has one"
           examples:
             - write
       required:
@@ -5142,7 +5142,7 @@ components:
             - read
             - write
             - manage
-          description: Access of the user as a non-admin, with the strategic games (spec 071)
+          description: Access of the user as a non-admin, with the strategic games
       required:
         - realmId
         - level
@@ -5398,7 +5398,7 @@ components:
             - read
             - write
             - manage
-          description: Access of the user as a non-admin, with the strategic games (spec 071)
+          description: Access of the user as a non-admin, with the strategic games
       required:
         - realmId
         - userId
@@ -6070,7 +6070,7 @@ components:
             - read
             - write
             - manage
-          description: "What the caller can do (spec 069): read, or write (change and delete it); follows the realm when it has one"
+          description: "What the caller can do: read, or write (change and delete it); follows the realm when it has one"
           examples:
             - write
       required:
@@ -6107,7 +6107,7 @@ components:
             - Black Speech
         key:
           type: string
-          description: Key; normalized to kebab-case (spec 050). Derived from the name when missing
+          description: Key; normalized to kebab-case. Derived from the name when missing
           examples:
             - black-speech
         category:
@@ -6152,7 +6152,7 @@ components:
       properties:
         key:
           type: string
-          description: Key; it cannot change (spec 050), so it is only accepted when it normalizes to the stored one
+          description: Key; it cannot change, so it is only accepted when it normalizes to the stored one
           examples:
             - black-speech
         name:

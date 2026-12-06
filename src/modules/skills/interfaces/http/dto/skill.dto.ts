@@ -27,7 +27,7 @@ export class SkillDto {
   })
   specialization: EnumerationCategory | null;
 
-  @ApiProperty({ description: 'The specialization is suggested, not required (spec 037)', examples: [false] })
+  @ApiProperty({ description: 'The specialization is suggested, not required', examples: [false] })
   specializationOptional: boolean;
 
   @ApiProperty({ type: String, description: 'Access type of the skill', examples: ['public'] })

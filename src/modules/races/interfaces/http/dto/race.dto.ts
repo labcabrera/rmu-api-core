@@ -99,7 +99,7 @@ export class RaceDto {
   @ApiProperty({
     enum: ['read', 'write', 'manage'],
     required: false,
-    description: 'What the caller can do (spec 069): read, or write (change and delete it); follows the realm when it has one',
+    description: 'What the caller can do: read, or write (change and delete it); follows the realm when it has one',
     examples: ['write'],
   })
   access?: AccessLevel;

@@ -45,7 +45,7 @@ export class RealmController {
     operationId: 'findRealmAccessMap',
     description:
       'Returns the realms a user reads, each with the level of access. It is meant for the other RMU APIs, which call it with their service token.',
-    summary: 'Every realm a user reads, with the level, for other APIs with the service token (spec 073)',
+    summary: 'Every realm a user reads, with the level, for other APIs with the service token',
   })
   @ApiOkResponse({ type: [RealmLevelDto], description: 'Success' })
   @ApiErrors({ 400: 'Missing userId', 403: 'The caller is not an admin (the service account)' })
@@ -138,7 +138,7 @@ export class RealmController {
   @ApiOperation({
     operationId: 'findRealmShares',
     description: 'Returns the users the realm is shared with and the level each one has. Only who manages the realm reads them.',
-    summary: 'Who the realm is shared with (spec 069): only for who manages it',
+    summary: 'Who the realm is shared with: only for who manages it',
   })
   @ApiOkResponse({ type: [EntityShareDto], description: 'Success' })
   @ApiErrors({ 403: 'Not the owner or an admin', 404: 'Realm not found' })
@@ -153,7 +153,7 @@ export class RealmController {
   @ApiOperation({
     operationId: 'findRealmAccess',
     description: 'Returns the access a user has to the realm. It is meant for the other RMU APIs, which call it with their service token.',
-    summary: 'Access of a user to the realm, for other APIs with the service token (spec 071)',
+    summary: 'Access of a user to the realm, for other APIs with the service token',
   })
   @ApiOkResponse({ type: RealmAccessDto, description: 'Success' })
   @ApiErrors({ 403: 'The caller is not an admin (the service account)', 404: 'Realm not found' })

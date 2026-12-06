@@ -7,7 +7,7 @@ export class RealmLevelDto {
   @ApiProperty({ description: 'Realm id' })
   realmId: string;
 
-  @ApiProperty({ enum: ACCESS_LEVELS, description: 'Access of the user as a non-admin, with the strategic games (spec 071)' })
+  @ApiProperty({ enum: ACCESS_LEVELS, description: 'Access of the user as a non-admin, with the strategic games' })
   level: AccessLevel;
 }
 

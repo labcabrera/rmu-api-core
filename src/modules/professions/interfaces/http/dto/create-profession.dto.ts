@@ -56,7 +56,7 @@ export class CreateProfessionDto {
     type: Number,
     nullable: true,
     required: false,
-    description: 'Most base lists of the profession a character develops as base lists (spec 064). Missing or null has no limit',
+    description: 'Most base lists of the profession a character develops as base lists. Missing or null has no limit',
     examples: [6],
   })
   @IsOptional()

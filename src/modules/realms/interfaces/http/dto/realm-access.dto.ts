@@ -8,6 +8,6 @@ export class RealmAccessDto {
   @ApiProperty({ description: 'User the access is about' })
   userId: string;
 
-  @ApiProperty({ enum: ACCESS_LEVELS, description: 'Access of the user as a non-admin, with the strategic games (spec 071)' })
+  @ApiProperty({ enum: ACCESS_LEVELS, description: 'Access of the user as a non-admin, with the strategic games' })
   level: AccessLevel;
 }

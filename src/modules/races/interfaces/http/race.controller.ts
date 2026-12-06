@@ -105,7 +105,7 @@ export class RaceController {
     operationId: 'copyRace',
     description:
       'Creates a new race with the content of one the user reads, in a realm the user can change. The new race belongs to the user.',
-    summary: 'Copy a race into a realm the user can change (spec 074)',
+    summary: 'Copy a race into a realm the user can change',
   })
   @ApiCreated(RaceDto, 'The new race')
   @ApiErrors({
