@@ -24,6 +24,7 @@ Unit tests cover the domain, the handlers and the shared module, without infrast
 | `pnpm check` | Lint, type check, the SWC decorator check and the unit tests. |
 | `make check` | `pnpm check` and the end-to-end tests. |
 | `pnpm openapi:check` | Fails when the committed OpenAPI contract differs from the one the code generates. |
+| `pnpm openapi:lint` | Validates the committed OpenAPI contract with Spectral and the rules of `.spectral.yaml`. |
 | `scripts/smoke.sh [base-url]` | Smoke test against a running service, with a service token. |
 
 ## Test data

@@ -26,6 +26,7 @@
     "check:swc": "node scripts/check-swc-metadata.cjs",
     "openapi:export": "nest build && node scripts/export-openapi.mjs",
     "openapi:check": "nest build && node scripts/export-openapi.mjs --check",
+    "openapi:lint": "spectral lint docs/apis/provided/rmu-api-core-v1.yaml",
     "check": "pnpm run lint && pnpm run typecheck && pnpm run check:swc && pnpm test",
     "prepare": "husky",
     "release": "semantic-release --no-ci"
@@ -65,6 +66,7 @@
     "@nestjs/testing": "^12.3.2",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
+    "@stoplight/spectral-cli": "^6.17.1",
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.21",
     "@types/express": "^5.0.6",

@@ -97,6 +97,7 @@ pnpm start:prod
 | `make check` | `pnpm check` plus the e2e tests |
 | `pnpm openapi:export` / `make contract-export` | builds and writes the OpenAPI contract to `docs/apis/provided/rmu-api-core-v1.yaml`, without starting the service or connecting to anything |
 | `pnpm openapi:check` / `make contract-check` | fails when that file differs from what the code generates (CI runs it) |
+| `pnpm openapi:lint` / `make contract-lint` | validates that file with Spectral and the rules of `.spectral.yaml` |
 
 Tests run on Vitest with SWC (`vitest.config.ts`, projects `unit` and `e2e`). The first `test:e2e` run downloads a
 `mongod` binary to `~/.cache/mongodb-binaries`, once, in the `globalSetup` of the e2e project
