@@ -1,6 +1,15 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiBody, ApiExtraModels, ApiOkResponse, ApiOperation, ApiTags, getSchemaPath, ApiNoContentResponse } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiExtraModels,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+  getSchemaPath,
+  ApiNoContentResponse,
+  ApiParam,
+} from '@nestjs/swagger';
 import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { Page } from '../../../shared/application/pagination/page.js';
@@ -30,12 +39,13 @@ export class ManeuverModifierController {
   ) {}
 
   @Get(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the maneuver modifier' })
   @ApiOperation({
     operationId: 'findManeuverModifierById',
     description: 'Returns one maneuver modifier.',
     summary: 'Find maneuver modifier by id',
   })
-  @ApiOkResponse({ type: ManeuverModifierDto })
+  @ApiOkResponse({ type: ManeuverModifierDto, description: 'The maneuver modifier' })
   @ApiErrors({ 404: 'Maneuver modifier not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser): Promise<ManeuverModifierDto> {
     const query = new GetManeuverModifierQuery(id, user.id, user.roles);
@@ -52,6 +62,7 @@ export class ManeuverModifierController {
       '(with only skillId, the category of the skill is resolved too). Without them returns a page filtered by RSQL.',
   })
   @ApiOkResponse({
+    description: 'The modifiers that apply to a skill or a category when one is asked for, as a list; otherwise the page asked for',
     schema: {
       oneOf: [{ type: 'array', items: { $ref: getSchemaPath(ManeuverModifierDto) } }, { $ref: getSchemaPath(ManeuverModifierPageDto) }],
     },
@@ -92,13 +103,14 @@ export class ManeuverModifierController {
 
   @Patch(':id')
   @ApiBody({ type: UpdateManeuverModifierDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the maneuver modifier' })
   @ApiOperation({
     operationId: 'updateManeuverModifier',
     description:
       'Changes a maneuver modifier. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
     summary: 'Update maneuver modifier',
   })
-  @ApiOkResponse({ type: ManeuverModifierDto })
+  @ApiOkResponse({ type: ManeuverModifierDto, description: 'The maneuver modifier after the change' })
   @ApiErrors({
     403: FORBIDDEN_CHANGE,
     400: 'Bad request, invalid data',
@@ -118,6 +130,7 @@ export class ManeuverModifierController {
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the maneuver modifier' })
   @ApiOperation({
     operationId: 'deleteManeuverModifier',
     description:

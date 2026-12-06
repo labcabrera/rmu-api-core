@@ -8,11 +8,12 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the size category
           schema:
             type: string
       responses:
         "200":
-          description: ""
+          description: The size category
           content:
             application/json:
               schema:
@@ -30,7 +31,7 @@ paths:
       parameters: []
       responses:
         "200":
-          description: ""
+          description: Every size category
           content:
             application/json:
               schema:
@@ -51,11 +52,12 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the armor type
           schema:
             type: number
       responses:
         "200":
-          description: ""
+          description: The armor type
           content:
             application/json:
               schema:
@@ -91,7 +93,7 @@ paths:
       parameters: []
       responses:
         "200":
-          description: ""
+          description: Every armor type
           content:
             application/json:
               schema:
@@ -112,11 +114,12 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the skill category
           schema:
             type: string
       responses:
         "200":
-          description: ""
+          description: The skill category
           content:
             application/json:
               schema:
@@ -175,7 +178,7 @@ paths:
               - 10
       responses:
         "200":
-          description: ""
+          description: The page of skill categories asked for
           content:
             application/json:
               schema:
@@ -260,6 +263,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the skill
           schema:
             type: string
       responses:
@@ -294,6 +298,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the skill
           schema:
             type: string
       requestBody:
@@ -346,6 +351,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the skill
           schema:
             type: string
       responses:
@@ -496,11 +502,12 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the profession
           schema:
             type: string
       responses:
         "200":
-          description: ""
+          description: The profession
           content:
             application/json:
               schema:
@@ -530,6 +537,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the profession
           schema:
             type: string
       requestBody:
@@ -582,6 +590,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the profession
           schema:
             type: string
       responses:
@@ -647,7 +656,7 @@ paths:
               - 10
       responses:
         "200":
-          description: ""
+          description: The page of professions asked for
           content:
             application/json:
               schema:
@@ -726,11 +735,12 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the race
           schema:
             type: string
       responses:
         "200":
-          description: ""
+          description: The race
           content:
             application/json:
               schema:
@@ -760,6 +770,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the race
           schema:
             type: string
       requestBody:
@@ -812,6 +823,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the race
           schema:
             type: string
       responses:
@@ -877,7 +889,7 @@ paths:
               - 10
       responses:
         "200":
-          description: ""
+          description: The page of races asked for
           content:
             application/json:
               schema:
@@ -962,6 +974,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the race
           schema:
             type: string
       requestBody:
@@ -1022,6 +1035,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the race
           schema:
             type: string
       requestBody:
@@ -1075,6 +1089,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the race
           schema:
             type: string
       requestBody:
@@ -1128,11 +1143,13 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the race
           schema:
             type: string
         - name: traitId
           required: true
           in: path
+          description: Identifier of the trait
           schema:
             type: string
       responses:
@@ -1174,11 +1191,13 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the race
           schema:
             type: string
         - name: skillId
           required: true
           in: path
+          description: Identifier of the skill
           schema:
             type: string
       responses:
@@ -1264,6 +1283,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the realm
           schema:
             type: string
       responses:
@@ -1298,6 +1318,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the realm
           schema:
             type: string
       requestBody:
@@ -1350,6 +1371,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the realm
           schema:
             type: string
       responses:
@@ -1510,6 +1532,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the realm
           schema:
             type: string
       responses:
@@ -1553,11 +1576,13 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the realm
           schema:
             type: string
         - name: userId
           required: true
           in: path
+          description: Identifier of the user
           schema:
             type: string
       responses:
@@ -1599,11 +1624,13 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the realm
           schema:
             type: string
         - name: userId
           required: true
           in: path
+          description: Identifier of the user
           schema:
             type: string
       requestBody:
@@ -1662,16 +1689,19 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the realm
           schema:
             type: string
         - name: userId
           required: true
           in: path
+          description: Identifier of the user
           schema:
             type: string
         - name: version
-          required: true
+          required: false
           in: query
+          description: Version of the realm that was read; a stale one is rejected
           schema:
             type: number
       responses:
@@ -1751,7 +1781,7 @@ paths:
           access-token: []
   /v1/maneuvers/absolute:
     get:
-      description: The table is looked up in code first and then in the maneuver-tables collection (default generic).
+      description: Resolves an absolute maneuver from the roll sent, with the table named or the generic one, and returns its result.
       operationId: absoluteManeuver
       parameters:
         - name: roll
@@ -1772,6 +1802,7 @@ paths:
         - name: table
           required: false
           in: query
+          description: Name of the table to resolve with; generic when missing
           schema:
             type: string
             examples:
@@ -1815,6 +1846,7 @@ paths:
         - name: tableName
           required: true
           in: path
+          description: Name of the table
           schema:
             type: string
       responses:
@@ -1921,6 +1953,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the trait
           schema:
             type: string
       responses:
@@ -1955,6 +1988,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the trait
           schema:
             type: string
       requestBody:
@@ -2007,6 +2041,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the trait
           schema:
             type: string
       responses:
@@ -2157,11 +2192,12 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the enumeration
           schema:
             type: string
       responses:
         "200":
-          description: ""
+          description: The enumeration
           content:
             application/json:
               schema:
@@ -2179,6 +2215,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the enumeration
           schema:
             type: string
       requestBody:
@@ -2189,7 +2226,7 @@ paths:
               $ref: "#/components/schemas/UpdateEnumerationDto"
       responses:
         "200":
-          description: ""
+          description: The enumeration after the change
           content:
             application/json:
               schema:
@@ -2219,6 +2256,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the enumeration
           schema:
             type: string
       responses:
@@ -2284,7 +2322,7 @@ paths:
               - 10
       responses:
         "200":
-          description: ""
+          description: The page of enumerations asked for
           content:
             application/json:
               schema:
@@ -2356,7 +2394,7 @@ paths:
       parameters: []
       responses:
         "200":
-          description: ""
+          description: The enumeration categories
           content:
             application/json:
               schema:
@@ -2377,11 +2415,12 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the type of effect
           schema:
             type: string
       responses:
         "200":
-          description: ""
+          description: The type of effect
           content:
             application/json:
               schema:
@@ -2411,6 +2450,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the type of effect
           schema:
             type: string
       requestBody:
@@ -2421,7 +2461,7 @@ paths:
               $ref: "#/components/schemas/UpdateEffectTypeDto"
       responses:
         "200":
-          description: ""
+          description: The type of effect after the change
           content:
             application/json:
               schema:
@@ -2457,6 +2497,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the type of effect
           schema:
             type: string
       responses:
@@ -2522,7 +2563,7 @@ paths:
               - 10
       responses:
         "200":
-          description: ""
+          description: The page of types of effect asked for
           content:
             application/json:
               schema:
@@ -2619,11 +2660,12 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the culture
           schema:
             type: string
       responses:
         "200":
-          description: ""
+          description: The culture
           content:
             application/json:
               schema:
@@ -2653,6 +2695,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the culture
           schema:
             type: string
       requestBody:
@@ -2705,6 +2748,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the culture
           schema:
             type: string
       responses:
@@ -2770,7 +2814,7 @@ paths:
               - 10
       responses:
         "200":
-          description: ""
+          description: The page of cultures asked for
           content:
             application/json:
               schema:
@@ -2855,6 +2899,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the culture
           schema:
             type: string
       requestBody:
@@ -2908,6 +2953,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the culture
           schema:
             type: string
         - name: index
@@ -2955,11 +3001,12 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the maneuver modifier
           schema:
             type: string
       responses:
         "200":
-          description: ""
+          description: The maneuver modifier
           content:
             application/json:
               schema:
@@ -2989,6 +3036,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the maneuver modifier
           schema:
             type: string
       requestBody:
@@ -2999,7 +3047,7 @@ paths:
               $ref: "#/components/schemas/UpdateManeuverModifierDto"
       responses:
         "200":
-          description: ""
+          description: The maneuver modifier after the change
           content:
             application/json:
               schema:
@@ -3047,6 +3095,7 @@ paths:
         - name: id
           required: true
           in: path
+          description: Identifier of the maneuver modifier
           schema:
             type: string
       responses:
@@ -3124,7 +3173,7 @@ paths:
             type: string
       responses:
         "200":
-          description: ""
+          description: The modifiers that apply to a skill or a category when one is asked for, as a list; otherwise the page asked for
           content:
             application/json:
               schema:
@@ -3395,6 +3444,7 @@ paths:
         - name: skillId
           required: true
           in: path
+          description: Identifier of the skill
           schema:
             type: string
       responses:
@@ -3784,10 +3834,12 @@ components:
             - percent
           examples:
             - absolute
+          description: Maneuver type proposed when declaring
         resultTable:
           type: string
           examples:
             - generic
+          description: Absolute maneuver result table
         resultKind:
           type: string
           enum:
@@ -3796,10 +3848,12 @@ components:
             - price
           examples:
             - standard
+          description: "How the result is read: standard tables, morale and rally tables, or a price"
         movement:
           type: boolean
           examples:
             - false
+          description: Requires freedom of movement (armor and encumbrance apply)
         light:
           type: string
           enum:
@@ -3809,8 +3863,11 @@ components:
             - hiding
           examples:
             - none
+          description: Light usage
         actionPoints:
-          $ref: "#/components/schemas/ManeuverActionPointsDto"
+          description: Action point range
+          allOf:
+            - $ref: "#/components/schemas/ManeuverActionPointsDto"
       required:
         - defaultType
         - resultTable
@@ -6212,6 +6269,7 @@ components:
         - required
         - optional
         - forbidden
+      description: "Whether an effect of this type carries a value: required, optional or forbidden"
     EffectTypeDto:
       type: object
       properties:
@@ -6238,31 +6296,37 @@ components:
         value:
           examples:
             - required
+          description: "Whether an effect of this type carries a value: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         modifier:
           examples:
             - optional
+          description: "Whether an effect of this type carries a modifier: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         rounds:
           examples:
             - forbidden
+          description: "Whether an effect of this type carries a number of rounds: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         text:
           examples:
             - optional
+          description: "Whether an effect of this type carries a text: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         location:
           examples:
             - forbidden
+          description: "Whether an effect of this type carries a body location: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         delay:
           examples:
             - forbidden
+          description: "Whether an effect of this type carries a delay before it starts: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         owner:
@@ -6333,31 +6397,37 @@ components:
         value:
           examples:
             - required
+          description: "Whether an effect of this type carries a value: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         modifier:
           examples:
             - optional
+          description: "Whether an effect of this type carries a modifier: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         rounds:
           examples:
             - forbidden
+          description: "Whether an effect of this type carries a number of rounds: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         text:
           examples:
             - optional
+          description: "Whether an effect of this type carries a text: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         location:
           examples:
             - forbidden
+          description: "Whether an effect of this type carries a body location: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         delay:
           examples:
             - forbidden
+          description: "Whether an effect of this type carries a delay before it starts: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         accessType:
@@ -6400,31 +6470,37 @@ components:
         value:
           examples:
             - required
+          description: "Whether an effect of this type carries a value: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         modifier:
           examples:
             - optional
+          description: "Whether an effect of this type carries a modifier: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         rounds:
           examples:
             - forbidden
+          description: "Whether an effect of this type carries a number of rounds: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         text:
           examples:
             - optional
+          description: "Whether an effect of this type carries a text: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         location:
           examples:
             - forbidden
+          description: "Whether an effect of this type carries a body location: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         delay:
           examples:
             - forbidden
+          description: "Whether an effect of this type carries a delay before it starts: required, optional or forbidden"
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         accessType:
@@ -6889,7 +6965,9 @@ components:
           examples:
             - some-modifier
         scope:
-          $ref: "#/components/schemas/ManeuverModifierScopeDto"
+          description: Maneuvers the modifier applies to
+          allOf:
+            - $ref: "#/components/schemas/ManeuverModifierScopeDto"
         type:
           type: string
           enum:
@@ -6898,6 +6976,7 @@ components:
             - number
           examples:
             - choice
+          description: "How the modifier is applied: flag (on or off), choice (one of its options) or number (a value per unit)"
         value:
           type: number
           description: "flag: value added when selected"
@@ -6917,6 +6996,7 @@ components:
           description: "number: maximum units"
         description:
           type: string
+          description: Explanation of the modifier
         reference:
           type: boolean
           description: "Reference only: listed, never added to a maneuver roll (OB/DB modifiers)"
@@ -6926,8 +7006,10 @@ components:
           type: string
           examples:
             - public
+          description: "Who reads the modifier: public (every signed-in user) or private (its owner)"
         owner:
           type: string
+          description: Identifier of the user who owns the modifier
         entitySource:
           type: string
           enum:
@@ -6950,11 +7032,14 @@ components:
       type: object
       properties:
         content:
+          description: Maneuver modifiers of the page
           type: array
           items:
             $ref: "#/components/schemas/ManeuverModifierDto"
         pagination:
-          $ref: "#/components/schemas/PaginationDto"
+          description: Pagination information
+          allOf:
+            - $ref: "#/components/schemas/PaginationDto"
       required:
         - content
         - pagination
@@ -6962,21 +7047,29 @@ components:
       type: object
       properties:
         scope:
-          $ref: "#/components/schemas/ManeuverModifierScopeDto"
+          description: Maneuvers the modifier applies to
+          allOf:
+            - $ref: "#/components/schemas/ManeuverModifierScopeDto"
         value:
           type: number
+          description: "flag: value added when selected"
         options:
+          description: "choice: options"
           type: array
           items:
             $ref: "#/components/schemas/ManeuverModifierOptionDto"
         perUnit:
           type: number
+          description: "number: value added per unit"
         min:
           type: number
+          description: "number: minimum units"
         max:
           type: number
+          description: "number: maximum units"
         description:
           type: string
+          description: Explanation of the modifier
         reference:
           type: boolean
           description: "Reference only: listed, never added to a maneuver roll"
@@ -6993,10 +7086,12 @@ components:
             - number
           examples:
             - flag
+          description: "How the modifier is applied: flag (on or off), choice (one of its options) or number (a value per unit)"
         accessType:
           type: string
           examples:
             - public
+          description: "Who reads the modifier: public (every signed-in user) or private (its owner)"
         entitySource:
           type: string
           enum:
@@ -7014,34 +7109,45 @@ components:
       type: object
       properties:
         scope:
-          $ref: "#/components/schemas/ManeuverModifierScopeDto"
+          description: Maneuvers the modifier applies to
+          allOf:
+            - $ref: "#/components/schemas/ManeuverModifierScopeDto"
         value:
           type: number
+          description: "flag: value added when selected"
         options:
+          description: "choice: options"
           type: array
           items:
             $ref: "#/components/schemas/ManeuverModifierOptionDto"
         perUnit:
           type: number
+          description: "number: value added per unit"
         min:
           type: number
+          description: "number: minimum units"
         max:
           type: number
+          description: "number: maximum units"
         description:
           type: string
+          description: Explanation of the modifier
         reference:
           type: boolean
           description: "Reference only: listed, never added to a maneuver roll"
         key:
           type: string
+          description: Key of the modifier
         type:
           type: string
           enum:
             - flag
             - choice
             - number
+          description: "How the modifier is applied: flag (on or off), choice (one of its options) or number (a value per unit)"
         accessType:
           type: string
+          description: "Who reads the modifier: public (every signed-in user) or private (its owner)"
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
@@ -7075,6 +7181,7 @@ components:
             - stabilize
           examples:
             - stitches
+          description: Treatment procedure
         injuryType:
           type: string
           enum:
@@ -7087,6 +7194,7 @@ components:
             - unknown
           examples:
             - cut-burn
+          description: Type of injury treated
         severity:
           type: string
           enum:
@@ -7095,6 +7203,7 @@ components:
             - severe
           examples:
             - light
+          description: Severity of the injury treated
         difficulty:
           type: string
           enum:
@@ -7182,6 +7291,7 @@ components:
             - stabilize
           examples:
             - tourniquet
+          description: Treatment procedure
         rounds:
           type:
             - number
@@ -7219,6 +7329,7 @@ components:
             - partial-success
             - success
             - absolute-success
+          description: Result of the maneuver in this band
         bleeding:
           type: string
           enum:
@@ -7264,6 +7375,7 @@ components:
             - skin-tissue
           examples:
             - bone
+          description: Type of injury that needs surgery
         severity:
           type: string
           enum:
@@ -7272,6 +7384,7 @@ components:
             - severe
           examples:
             - severe
+          description: Severity from which that type of injury needs surgery
       required:
         - injuryType
         - severity
@@ -7302,9 +7415,13 @@ components:
       type: object
       properties:
         leg:
-          $ref: "#/components/schemas/PaceLimitDto"
+          description: Limits of a splinted leg
+          allOf:
+            - $ref: "#/components/schemas/PaceLimitDto"
         arm:
-          $ref: "#/components/schemas/LimbUnusableDto"
+          description: Limits of a splinted arm
+          allOf:
+            - $ref: "#/components/schemas/LimbUnusableDto"
       required:
         - leg
         - arm
@@ -7349,7 +7466,9 @@ components:
       type: object
       properties:
         leg:
-          $ref: "#/components/schemas/CastLegLimitsDto"
+          description: Limits of a leg in a cast
+          allOf:
+            - $ref: "#/components/schemas/CastLegLimitsDto"
         maneuverPenaltyFactor:
           type: number
           description: Factor of the maneuver penalty of the injury (not of the recovery)
@@ -7362,9 +7481,13 @@ components:
       type: object
       properties:
         splint:
-          $ref: "#/components/schemas/SplintLimitsDto"
+          description: Limits while a limb is splinted
+          allOf:
+            - $ref: "#/components/schemas/SplintLimitsDto"
         cast:
-          $ref: "#/components/schemas/CastLimitsDto"
+          description: Limits while a limb is in a cast
+          allOf:
+            - $ref: "#/components/schemas/CastLimitsDto"
       required:
         - splint
         - cast
@@ -7547,10 +7670,12 @@ components:
           type: number
           examples:
             - 1
+          description: Shortest time
         max:
           type: number
           examples:
             - 50
+          description: Longest time
         unit:
           type: string
           enum:
@@ -7560,6 +7685,7 @@ components:
             - day
           examples:
             - round
+          description: Unit of time of the range
       required:
         - min
         - max
@@ -7571,10 +7697,12 @@ components:
           type: number
           examples:
             - -50
+          description: Lowest value
         max:
           type: number
           examples:
             - -10
+          description: Highest value
       required:
         - min
         - max
@@ -7593,6 +7721,7 @@ components:
             - respiratory
           examples:
             - circulatory
+          description: Category of the poison
         severity:
           type: string
           enum:
@@ -7602,6 +7731,7 @@ components:
             - extreme
           examples:
             - mild
+          description: Severity of the poisoning
         start:
           description: Onset, counted from the exposure
           allOf:
@@ -7637,6 +7767,7 @@ components:
             - incapacitated
             - dead
             - null
+          description: Condition the poisoning causes; null causes none
         conditionDelay:
           description: Delay between the onset and the condition
           anyOf:
@@ -7708,6 +7839,7 @@ components:
             - moderate
             - severe
             - extreme
+          description: Severity of the failure of the fear resistance roll
         result:
           type: string
           enum:
@@ -7748,6 +7880,7 @@ components:
             - partial-success
             - success
             - absolute-success
+          description: Result of the morale maneuver in this band
         outcome:
           type: string
           enum:
@@ -7811,6 +7944,7 @@ components:
             - partial-success
             - success
             - absolute-success
+          description: Result of the rally maneuver in this band
         fearSeverityChange:
           type: number
           description: Steps the fear state moves (negative calms down, positive worsens)
@@ -7885,6 +8019,7 @@ components:
             - moderate-failure
             - severe-failure
             - extreme-failure
+          description: Result of the resistance roll in this band
         severity:
           type: string
           enum:
@@ -7892,6 +8027,7 @@ components:
             - moderate
             - severe
             - extreme
+          description: Severity of the failure
       required:
         - min
         - max
@@ -7991,14 +8127,18 @@ components:
           items:
             $ref: "#/components/schemas/MoraleRowDto"
         moraleUnusualEvent:
-          $ref: "#/components/schemas/MoraleUnusualEventDto"
+          description: Unusual event of a morale maneuver
+          allOf:
+            - $ref: "#/components/schemas/MoraleUnusualEventDto"
         rally:
           description: Rally maneuver (Table 14-3c)
           type: array
           items:
             $ref: "#/components/schemas/RallyRowDto"
         rallyUnusualEvent:
-          $ref: "#/components/schemas/RallyUnusualEventDto"
+          description: Unusual event of a rally maneuver
+          allOf:
+            - $ref: "#/components/schemas/RallyUnusualEventDto"
         rallyGroupModifier:
           description: Modifier for rallying several followers at once
           allOf:
@@ -8059,6 +8199,7 @@ components:
             - leadership
           examples:
             - weapon-skill
+          description: What the condition checks
         value:
           type: string
           description: Value of the condition
@@ -8073,6 +8214,7 @@ components:
           type: string
           examples:
             - off-hand-dagger
+          description: Identifier of the ability the style offers
         cost:
           type: number
           description: Ranks of the style it costs
@@ -8097,7 +8239,9 @@ components:
             - discipline-styles
           examples:
             - combat-styles
+          description: Skill the style is a specialization of
         abilities:
+          description: Abilities the style offers, each with its cost
           type: array
           items:
             $ref: "#/components/schemas/FightingStyleAbilityDto"
@@ -8132,6 +8276,7 @@ components:
           type: string
           examples:
             - lightning-reflexes
+          description: Identifier of the ability
         types:
           type: array
           description: Style categories that may grant it
@@ -8195,10 +8340,12 @@ components:
       type: object
       properties:
         styles:
+          description: Every fighting style
           type: array
           items:
             $ref: "#/components/schemas/FightingStyleDto"
         abilities:
+          description: Every ability a fighting style can offer
           type: array
           items:
             $ref: "#/components/schemas/StyleAbilityDto"
@@ -8238,7 +8385,9 @@ components:
           examples:
             - h
         text:
-          $ref: "#/components/schemas/LocalizedTextDto"
+          description: Example of a maneuver of that difficulty, by language
+          allOf:
+            - $ref: "#/components/schemas/LocalizedTextDto"
       required:
         - difficulty
         - text

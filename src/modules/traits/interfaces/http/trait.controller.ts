@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam } from '@nestjs/swagger';
 import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
@@ -28,6 +28,7 @@ export class TraitController {
   ) {}
 
   @Get(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the trait' })
   @ApiOperation({
     operationId: 'findTraitById',
     description: 'Returns one trait. A public one is read by every signed-in user, a private one by its owner and by administrators.',
@@ -72,6 +73,7 @@ export class TraitController {
   }
 
   @Patch(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the trait' })
   @ApiOperation({
     operationId: 'updateTrait',
     description:
@@ -89,6 +91,7 @@ export class TraitController {
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the trait' })
   @ApiOperation({
     operationId: 'deleteTrait',
     description: 'Deletes a trait. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',

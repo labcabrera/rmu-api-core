@@ -12,29 +12,29 @@ import {
 } from '../../../domain/value-objects/poison-tables.vo.js';
 
 export class TimeRangeDto {
-  @ApiProperty({ examples: [1] })
+  @ApiProperty({ examples: [1], description: 'Shortest time' })
   min: number;
 
-  @ApiProperty({ examples: [50] })
+  @ApiProperty({ examples: [50], description: 'Longest time' })
   max: number;
 
-  @ApiProperty({ type: String, enum: TIME_UNITS, examples: ['round'] })
+  @ApiProperty({ type: String, enum: TIME_UNITS, examples: ['round'], description: 'Unit of time of the range' })
   unit: TimeUnit;
 }
 
 export class ValueRangeDto {
-  @ApiProperty({ examples: [-50] })
+  @ApiProperty({ examples: [-50], description: 'Lowest value' })
   min: number;
 
-  @ApiProperty({ examples: [-10] })
+  @ApiProperty({ examples: [-10], description: 'Highest value' })
   max: number;
 }
 
 export class PoisonSeverityRowDto {
-  @ApiProperty({ type: String, enum: POISON_CATEGORIES, examples: ['circulatory'] })
+  @ApiProperty({ type: String, enum: POISON_CATEGORIES, examples: ['circulatory'], description: 'Category of the poison' })
   category: PoisonCategory;
 
-  @ApiProperty({ type: String, enum: POISON_SEVERITIES, examples: ['mild'] })
+  @ApiProperty({ type: String, enum: POISON_SEVERITIES, examples: ['mild'], description: 'Severity of the poisoning' })
   severity: PoisonSeverity;
 
   @ApiProperty({ type: TimeRangeDto, description: 'Onset, counted from the exposure' })
@@ -52,7 +52,7 @@ export class PoisonSeverityRowDto {
   @ApiProperty({ type: ValueRangeDto, nullable: true, description: 'Rounds the hits per round last; null until unconscious' })
   hitsRounds: ValueRangeDto | null;
 
-  @ApiProperty({ type: String, enum: POISON_CONDITIONS, nullable: true })
+  @ApiProperty({ type: String, enum: POISON_CONDITIONS, nullable: true, description: 'Condition the poisoning causes; null causes none' })
   condition: PoisonCondition | null;
 
   @ApiProperty({ type: TimeRangeDto, nullable: true, description: 'Delay between the onset and the condition' })

@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam } from '@nestjs/swagger';
 import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { Page } from '../../../shared/application/pagination/page.js';
@@ -26,8 +26,9 @@ export class EffectTypeController {
   ) {}
 
   @Get(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the type of effect' })
   @ApiOperation({ operationId: 'findEffectTypeById', description: 'Returns one type of effect.', summary: 'Find effect type by id' })
-  @ApiOkResponse({ type: EffectTypeDto })
+  @ApiOkResponse({ type: EffectTypeDto, description: 'The type of effect' })
   @ApiErrors({ 404: 'Effect type not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -44,7 +45,7 @@ export class EffectTypeController {
       'Returns a page of types of effect. `q` is an RSQL expression, and `page` and `size` select the page. Up to 1000 items fit in a page, so a client can load them all.',
     summary: 'Find effect types by RSQL',
   })
-  @ApiOkResponse({ type: EffectTypePageDto })
+  @ApiOkResponse({ type: EffectTypePageDto, description: 'The page of types of effect asked for' })
   async find(@Query() dto: PagedQueryDto, @CurrentUser() user: AuthenticatedUser): Promise<EffectTypePageDto> {
     const userId: string = user.id;
     const roles: string[] = user.roles;
@@ -72,13 +73,14 @@ export class EffectTypeController {
   }
 
   @Patch(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the type of effect' })
   @ApiOperation({
     operationId: 'updateEffectType',
     description:
       'Changes a type of effect. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
     summary: 'Update effect type',
   })
-  @ApiOkResponse({ type: EffectTypeDto })
+  @ApiOkResponse({ type: EffectTypeDto, description: 'The type of effect after the change' })
   @ApiErrors({ 403: FORBIDDEN_CHANGE, 404: 'Effect type not found' })
   async update(@Param('id') id: string, @Body() dto: UpdateEffectTypeDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -91,6 +93,7 @@ export class EffectTypeController {
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the type of effect' })
   @ApiOperation({
     operationId: 'deleteEffectType',
     description:

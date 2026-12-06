@@ -13,11 +13,19 @@ export class CreateManeuverModifierDto extends ManeuverModifierDefinitionFields 
   @IsNotEmpty()
   key: string;
 
-  @ApiProperty({ enum: MANEUVER_MODIFIER_TYPES, examples: ['flag'] })
+  @ApiProperty({
+    enum: MANEUVER_MODIFIER_TYPES,
+    examples: ['flag'],
+    description: 'How the modifier is applied: flag (on or off), choice (one of its options) or number (a value per unit)',
+  })
   @IsIn(MANEUVER_MODIFIER_TYPES)
   type: ManeuverModifierType;
 
-  @ApiProperty({ type: String, examples: ['public'] })
+  @ApiProperty({
+    type: String,
+    examples: ['public'],
+    description: 'Who reads the modifier: public (every signed-in user) or private (its owner)',
+  })
   @IsIn(['public', 'private'])
   accessType: AccessType;
 

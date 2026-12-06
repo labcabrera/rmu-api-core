@@ -31,12 +31,13 @@ export class CultureController {
   ) {}
 
   @Get(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the culture' })
   @ApiOperation({
     operationId: 'findCultureById',
     description: 'Returns one culture. A public one is read by every signed-in user, a private one by its owner and by administrators.',
     summary: 'Find culture by id',
   })
-  @ApiOkResponse({ type: CultureDto })
+  @ApiOkResponse({ type: CultureDto, description: 'The culture' })
   @ApiErrors({ 404: 'Culture not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -52,7 +53,7 @@ export class CultureController {
     description: 'Returns a page of the cultures the user reads. `q` is an RSQL expression, and `page` and `size` select the page.',
     summary: 'Find cultures by RSQL',
   })
-  @ApiOkResponse({ type: CulturePageDto })
+  @ApiOkResponse({ type: CulturePageDto, description: 'The page of cultures asked for' })
   @ApiErrors({ 400: 'Invalid RSQL query' })
   async find(@Query() dto: PagedQueryDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -80,6 +81,7 @@ export class CultureController {
   }
 
   @Patch(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the culture' })
   @ApiOperation({
     operationId: 'updateCulture',
     description:
@@ -99,6 +101,7 @@ export class CultureController {
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the culture' })
   @ApiOperation({
     operationId: 'deleteCulture',
     description: 'Deletes a culture. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
@@ -114,6 +117,7 @@ export class CultureController {
 
   @Post(':id/skill-ranks')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the culture' })
   @ApiOperation({
     operationId: 'addCultureSkillRank',
     description:
@@ -132,6 +136,7 @@ export class CultureController {
 
   @Delete(':id/skill-ranks/:index')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the culture' })
   @ApiOperation({
     operationId: 'deleteCultureSkillRank',
     description:

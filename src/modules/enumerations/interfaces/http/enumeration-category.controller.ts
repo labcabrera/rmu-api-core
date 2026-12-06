@@ -13,7 +13,7 @@ export class EnumerationCategoryController {
     description: 'Returns the categories an enumeration can belong to. The list is fixed.',
     summary: 'Find enumeration categories',
   })
-  @ApiOkResponse({ type: [String] })
+  @ApiOkResponse({ type: [String], description: 'The enumeration categories' })
   find(): string[] {
     return [...ENUMERATION_CATEGORIES];
   }

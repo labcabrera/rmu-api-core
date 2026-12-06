@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
 import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
@@ -54,6 +54,7 @@ export class RealmController {
   }
 
   @Get(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the realm' })
   @ApiOperation({
     operationId: 'findRealmById',
     description:
@@ -105,6 +106,7 @@ export class RealmController {
   }
 
   @Patch(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the realm' })
   @ApiOperation({
     operationId: 'updateRealm',
     description:
@@ -122,6 +124,7 @@ export class RealmController {
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the realm' })
   @ApiOperation({
     operationId: 'deleteRealm',
     description:
@@ -135,6 +138,7 @@ export class RealmController {
   }
 
   @Get(':id/shares')
+  @ApiParam({ name: 'id', description: 'Identifier of the realm' })
   @ApiOperation({
     operationId: 'findRealmShares',
     description: 'Returns the users the realm is shared with and the level each one has. Only who manages the realm reads them.',
@@ -150,6 +154,8 @@ export class RealmController {
   }
 
   @Get(':id/access/:userId')
+  @ApiParam({ name: 'id', description: 'Identifier of the realm' })
+  @ApiParam({ name: 'userId', description: 'Identifier of the user' })
   @ApiOperation({
     operationId: 'findRealmAccess',
     description: 'Returns the access a user has to the realm. It is meant for the other RMU APIs, which call it with their service token.',
@@ -164,6 +170,8 @@ export class RealmController {
 
   @Put(':id/shares/:userId')
   @ApiBody({ type: ShareRealmDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the realm' })
+  @ApiParam({ name: 'userId', description: 'Identifier of the user' })
   @ApiOperation({
     operationId: 'shareRealm',
     description:
@@ -189,6 +197,9 @@ export class RealmController {
   }
 
   @Delete(':id/shares/:userId')
+  @ApiParam({ name: 'id', description: 'Identifier of the realm' })
+  @ApiParam({ name: 'userId', description: 'Identifier of the user' })
+  @ApiQuery({ name: 'version', type: Number, required: false, description: 'Version of the realm that was read; a stale one is rejected' })
   @ApiOperation({
     operationId: 'unshareRealm',
     description: 'Stops sharing the realm with a user. It may be done by who manages the realm, or by that user to give up the access.',

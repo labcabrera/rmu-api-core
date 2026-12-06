@@ -19,32 +19,68 @@ export class UpdateEffectTypeDto {
   @IsOptional()
   isStackable: boolean | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['required'], required: false })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['required'],
+    required: false,
+    description: 'Whether an effect of this type carries a value: required, optional or forbidden',
+  })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   value: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'], required: false })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['optional'],
+    required: false,
+    description: 'Whether an effect of this type carries a modifier: required, optional or forbidden',
+  })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   modifier: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: false })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['forbidden'],
+    required: false,
+    description: 'Whether an effect of this type carries a number of rounds: required, optional or forbidden',
+  })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   rounds: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'], required: false })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['optional'],
+    required: false,
+    description: 'Whether an effect of this type carries a text: required, optional or forbidden',
+  })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   text: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: false })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['forbidden'],
+    required: false,
+    description: 'Whether an effect of this type carries a body location: required, optional or forbidden',
+  })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   location: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: false })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['forbidden'],
+    required: false,
+    description: 'Whether an effect of this type carries a delay before it starts: required, optional or forbidden',
+  })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   delay: EffectPropertyRequirement | undefined;

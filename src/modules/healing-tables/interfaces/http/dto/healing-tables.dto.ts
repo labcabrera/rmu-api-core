@@ -25,13 +25,13 @@ import {
 } from '../../../domain/value-objects/healing-tables.vo.js';
 
 export class TreatmentDifficultyDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['stitches'] })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['stitches'], description: 'Treatment procedure' })
   procedure: TreatmentProcedure;
 
-  @ApiProperty({ type: String, enum: TREATMENT_INJURY_TYPES, examples: ['cut-burn'] })
+  @ApiProperty({ type: String, enum: TREATMENT_INJURY_TYPES, examples: ['cut-burn'], description: 'Type of injury treated' })
   injuryType: TreatmentInjuryType;
 
-  @ApiProperty({ type: String, enum: INJURY_SEVERITIES, examples: ['light'] })
+  @ApiProperty({ type: String, enum: INJURY_SEVERITIES, examples: ['light'], description: 'Severity of the injury treated' })
   severity: InjurySeverity;
 
   @ApiProperty({ type: String, enum: DIFFICULTY_KEYS, description: 'Maneuver difficulty key (Table 5-1)', examples: ['m'] })
@@ -53,7 +53,7 @@ export class TreatmentRulesDto {
 }
 
 export class TreatmentDurationDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['tourniquet'] })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['tourniquet'], description: 'Treatment procedure' })
   procedure: TreatmentProcedure;
 
   @ApiProperty({ type: Number, nullable: true, description: 'Rounds in tactical combat; null: not offered there', examples: [2] })
@@ -70,7 +70,7 @@ export class CauterizationRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Highest roll of the band (null is open)' })
   max: number | null;
 
-  @ApiProperty({ type: String, enum: MANEUVER_RESULTS })
+  @ApiProperty({ type: String, enum: MANEUVER_RESULTS, description: 'Result of the maneuver in this band' })
   result: ManeuverResult;
 
   @ApiProperty({ type: String, enum: CAUTERIZATION_BLEEDING, description: 'Effect on the bleeding of the wound' })
@@ -84,10 +84,20 @@ export class CauterizationRowDto {
 }
 
 export class SurgeryRequirementDto {
-  @ApiProperty({ type: String, enum: TREATMENT_INJURY_TYPES.filter(t => t !== 'unknown'), examples: ['bone'] })
+  @ApiProperty({
+    type: String,
+    enum: TREATMENT_INJURY_TYPES.filter(t => t !== 'unknown'),
+    examples: ['bone'],
+    description: 'Type of injury that needs surgery',
+  })
   injuryType: RecoveryInjuryType;
 
-  @ApiProperty({ type: String, enum: INJURY_SEVERITIES, examples: ['severe'] })
+  @ApiProperty({
+    type: String,
+    enum: INJURY_SEVERITIES,
+    examples: ['severe'],
+    description: 'Severity from which that type of injury needs surgery',
+  })
   severity: InjurySeverity;
 }
 
@@ -102,10 +112,10 @@ export class LimbUnusableDto {
 }
 
 export class SplintLimitsDto {
-  @ApiProperty({ type: PaceLimitDto })
+  @ApiProperty({ type: PaceLimitDto, description: 'Limits of a splinted leg' })
   leg: PaceLimitDto;
 
-  @ApiProperty({ type: LimbUnusableDto })
+  @ApiProperty({ type: LimbUnusableDto, description: 'Limits of a splinted arm' })
   arm: LimbUnusableDto;
 }
 
@@ -121,7 +131,7 @@ export class CastLegLimitsDto {
 }
 
 export class CastLimitsDto {
-  @ApiProperty({ type: CastLegLimitsDto })
+  @ApiProperty({ type: CastLegLimitsDto, description: 'Limits of a leg in a cast' })
   leg: CastLegLimitsDto;
 
   @ApiProperty({ description: 'Factor of the maneuver penalty of the injury (not of the recovery)', examples: [0.5] })
@@ -129,10 +139,10 @@ export class CastLimitsDto {
 }
 
 export class TreatmentLimitsDto {
-  @ApiProperty({ type: SplintLimitsDto })
+  @ApiProperty({ type: SplintLimitsDto, description: 'Limits while a limb is splinted' })
   splint: SplintLimitsDto;
 
-  @ApiProperty({ type: CastLimitsDto })
+  @ApiProperty({ type: CastLimitsDto, description: 'Limits while a limb is in a cast' })
   cast: CastLimitsDto;
 }
 

@@ -1,5 +1,5 @@
 import { Controller, Get, Param, Query, UseGuards, Post, Body, Patch, HttpCode, Delete } from '@nestjs/common';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam } from '@nestjs/swagger';
 import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { SkillDto, SkillPageDto } from './dto/skill.dto.js';
@@ -28,6 +28,7 @@ export class SkillController {
   ) {}
 
   @Get(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the skill' })
   @ApiOperation({ operationId: 'findSkillById', description: 'Returns one skill.', summary: 'Find skill by id' })
   @ApiOkResponse({ type: SkillDto, description: 'Success' })
   @ApiErrors({ 404: 'Skill not found' })
@@ -76,6 +77,7 @@ export class SkillController {
 
   @Patch(':id')
   @ApiBody({ type: UpdateSkillDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the skill' })
   @ApiOperation({
     operationId: 'updateSkill',
     description:
@@ -95,6 +97,7 @@ export class SkillController {
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the skill' })
   @ApiOperation({
     operationId: 'deleteSkill',
     description: 'Deletes a skill. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',

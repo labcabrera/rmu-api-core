@@ -1,6 +1,6 @@
 import { ENUMERATION_GUARD, type EnumerationGuardPort } from '../../application/ports/enumeration-guard.port.js';
 import { Controller, Get, Param, Query, UseGuards, Post, Body, Delete, HttpCode, Patch, Inject } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam } from '@nestjs/swagger';
 import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { EnumerationDto, EnumerationPageDto } from './dto/enumeration.dto.js';
@@ -39,12 +39,13 @@ export class EnumerationController {
   }
 
   @Get(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the enumeration' })
   @ApiOperation({
     operationId: 'findEnumerationById',
     description: 'Returns one enumeration. A global one is read by every signed-in user, and one of a realm by who reads the realm.',
     summary: 'Find enumeration by id',
   })
-  @ApiOkResponse({ type: EnumerationDto })
+  @ApiOkResponse({ type: EnumerationDto, description: 'The enumeration' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
     const roles: string[] = user.roles;
@@ -61,7 +62,7 @@ export class EnumerationController {
       'Returns a page of the enumerations the user reads. `q` is an RSQL expression, and `page` and `size` select the page. Up to 1000 items fit in a page, so a client can load a whole category.',
     summary: 'Find enumerations by RSQL',
   })
-  @ApiOkResponse({ type: EnumerationPageDto })
+  @ApiOkResponse({ type: EnumerationPageDto, description: 'The page of enumerations asked for' })
   async find(@Query() dto: CatalogPagedQueryDto, @CurrentUser() user: AuthenticatedUser): Promise<EnumerationPageDto> {
     const userId: string = user.id;
     const roles: string[] = user.roles;
@@ -94,13 +95,14 @@ export class EnumerationController {
   }
 
   @Patch(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the enumeration' })
   @ApiOperation({
     operationId: 'updateEnumeration',
     description:
       'Changes an enumeration. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. A global one is changed only by an administrator, and one of a realm by who changes the realm.',
     summary: 'Update enumeration',
   })
-  @ApiOkResponse({ type: EnumerationDto })
+  @ApiOkResponse({ type: EnumerationDto, description: 'The enumeration after the change' })
   @ApiErrors({ 403: FORBIDDEN_CHANGE })
   async update(@Param('id') id: string, @Body() dto: UpdateEnumerationDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -113,6 +115,7 @@ export class EnumerationController {
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the enumeration' })
   @ApiOperation({
     operationId: 'deleteEnumeration',
     description: 'Deletes an enumeration. A global one is deleted only by an administrator, and one of a realm by who changes the realm.',

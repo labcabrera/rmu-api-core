@@ -75,22 +75,27 @@ export class ManeuverProfileDto {
 
 /** Effective maneuver profile: category values overridden by the skill and completed with defaults. */
 export class EffectiveManeuverProfileDto {
-  @ApiProperty({ enum: MANEUVER_TYPES, examples: ['absolute'] })
+  @ApiProperty({ enum: MANEUVER_TYPES, examples: ['absolute'], description: 'Maneuver type proposed when declaring' })
   defaultType: ManeuverType;
 
-  @ApiProperty({ examples: ['generic'] })
+  @ApiProperty({ examples: ['generic'], description: 'Absolute maneuver result table' })
   resultTable: string;
 
-  @ApiProperty({ type: String, enum: MANEUVER_RESULT_KINDS, examples: ['standard'] })
+  @ApiProperty({
+    type: String,
+    enum: MANEUVER_RESULT_KINDS,
+    examples: ['standard'],
+    description: 'How the result is read: standard tables, morale and rally tables, or a price',
+  })
   resultKind: ManeuverResultKind;
 
-  @ApiProperty({ examples: [false] })
+  @ApiProperty({ examples: [false], description: 'Requires freedom of movement (armor and encumbrance apply)' })
   movement: boolean;
 
-  @ApiProperty({ enum: MANEUVER_LIGHT_USAGES, examples: ['none'] })
+  @ApiProperty({ enum: MANEUVER_LIGHT_USAGES, examples: ['none'], description: 'Light usage' })
   light: ManeuverLightUsage;
 
-  @ApiProperty({ type: ManeuverActionPointsDto, required: false })
+  @ApiProperty({ type: ManeuverActionPointsDto, required: false, description: 'Action point range' })
   actionPoints?: ManeuverActionPointsDto;
 
   static fromProfile(profile: EffectiveManeuverProfile): EffectiveManeuverProfileDto {

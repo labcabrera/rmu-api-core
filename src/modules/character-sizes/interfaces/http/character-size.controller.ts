@@ -1,5 +1,5 @@
 import { Controller, Get, Inject, Param, UseGuards } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { CharacterSizeDto } from './dto/character-size.dto.js';
 import { NotFoundError } from '../../../shared/domain/errors/errors.js';
@@ -12,12 +12,13 @@ export class CharacterSizeController {
   constructor(@Inject(CHARACTER_SIZE_REPOSITORY) private readonly characterSizeRepository: CharacterSizeRepository) {}
 
   @Get(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the size category' })
   @ApiOperation({
     operationId: 'findCharacterSizeById',
     description: 'Returns one size category. The size categories are fixed and are not stored.',
     summary: 'Find character size by id',
   })
-  @ApiOkResponse({ type: CharacterSizeDto })
+  @ApiOkResponse({ type: CharacterSizeDto, description: 'The size category' })
   findById(@Param('id') id: string) {
     const entity = this.characterSizeRepository.findById(id);
     if (!entity) {
@@ -27,7 +28,7 @@ export class CharacterSizeController {
   }
 
   @Get('')
-  @ApiOkResponse({ type: [CharacterSizeDto] })
+  @ApiOkResponse({ type: [CharacterSizeDto], description: 'Every size category' })
   @ApiOperation({
     operationId: 'findCharacterSizes',
     description: 'Returns every size category. The size categories are fixed and are not stored.',

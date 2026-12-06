@@ -1,7 +1,7 @@
 import { RACE_GUARD, type RaceGuardPort } from '../../application/ports/race-guard.port.js';
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards, Inject } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam } from '@nestjs/swagger';
 import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { Race } from '../../domain/aggregates/race.js';
@@ -48,12 +48,13 @@ export class RaceController {
   }
 
   @Get(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the race' })
   @ApiOperation({
     operationId: 'findRaceById',
     description: 'Returns one race. A race is read by who reads its realm.',
     summary: 'Find race by id',
   })
-  @ApiOkResponse({ type: RaceDto })
+  @ApiOkResponse({ type: RaceDto, description: 'The race' })
   @ApiErrors({ 404: 'Race not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -69,7 +70,7 @@ export class RaceController {
     description: 'Returns a page of the races the user reads. `q` is an RSQL expression, and `page` and `size` select the page.',
     summary: 'Find races by RSQL',
   })
-  @ApiOkResponse({ type: RacePageDto })
+  @ApiOkResponse({ type: RacePageDto, description: 'The page of races asked for' })
   @ApiErrors({ 400: 'Invalid RSQL query' })
   async find(@Query() dto: PagedQueryDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -101,6 +102,7 @@ export class RaceController {
   }
 
   @Post(':id/copy')
+  @ApiParam({ name: 'id', description: 'Identifier of the race' })
   @ApiOperation({
     operationId: 'copyRace',
     description:
@@ -120,6 +122,7 @@ export class RaceController {
   }
 
   @Patch(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the race' })
   @ApiOperation({
     operationId: 'updateRace',
     description:
@@ -139,6 +142,7 @@ export class RaceController {
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the race' })
   @ApiOperation({
     operationId: 'deleteRace',
     description: 'Deletes a race. It may be done by who changes its realm, and only by an administrator when it is a system entity.',
@@ -154,6 +158,7 @@ export class RaceController {
 
   @Post(':id/traits')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the race' })
   @ApiOperation({
     operationId: 'addTrait',
     description: 'Adds a trait to the race and returns the race. It may be done by who changes the race.',
@@ -171,6 +176,7 @@ export class RaceController {
 
   @Post(':id/skill-bonuses')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the race' })
   @ApiOperation({
     operationId: 'addSkillBonus',
     description: 'Adds a bonus to a skill to the race and returns the race. It may be done by who changes the race.',
@@ -188,6 +194,8 @@ export class RaceController {
 
   @Delete(':id/traits/:traitId')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the race' })
+  @ApiParam({ name: 'traitId', description: 'Identifier of the trait' })
   @ApiOperation({
     operationId: 'removeTrait',
     description: 'Removes a trait from the race and returns the race. It may be done by who changes the race.',
@@ -205,6 +213,8 @@ export class RaceController {
 
   @Delete(':id/skill-bonuses/:skillId')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the race' })
+  @ApiParam({ name: 'skillId', description: 'Identifier of the skill' })
   @ApiOperation({
     operationId: 'removeSkillBonus',
     description: 'Removes the bonus to a skill from the race and returns the race. It may be done by who changes the race.',

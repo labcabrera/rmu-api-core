@@ -54,10 +54,14 @@ export class ManeuverModifierDto {
   @ApiProperty({ description: 'Unique key, also used as translation key', examples: ['some-modifier'] })
   key: string;
 
-  @ApiProperty({ type: ManeuverModifierScopeDto })
+  @ApiProperty({ type: ManeuverModifierScopeDto, description: 'Maneuvers the modifier applies to' })
   scope: ManeuverModifierScopeDto;
 
-  @ApiProperty({ enum: MANEUVER_MODIFIER_TYPES, examples: ['choice'] })
+  @ApiProperty({
+    enum: MANEUVER_MODIFIER_TYPES,
+    examples: ['choice'],
+    description: 'How the modifier is applied: flag (on or off), choice (one of its options) or number (a value per unit)',
+  })
   type: ManeuverModifierType;
 
   @ApiProperty({ description: 'flag: value added when selected', required: false })
@@ -75,16 +79,20 @@ export class ManeuverModifierDto {
   @ApiProperty({ description: 'number: maximum units', required: false })
   max?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Explanation of the modifier' })
   description?: string;
 
   @ApiProperty({ description: 'Reference only: listed, never added to a maneuver roll (OB/DB modifiers)', examples: [false] })
   reference: boolean;
 
-  @ApiProperty({ type: String, examples: ['public'] })
+  @ApiProperty({
+    type: String,
+    examples: ['public'],
+    description: 'Who reads the modifier: public (every signed-in user) or private (its owner)',
+  })
   accessType: AccessType;
 
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the user who owns the modifier' })
   owner: string;
 
   @ApiProperty({
@@ -117,47 +125,47 @@ export class ManeuverModifierDto {
 }
 
 export class ManeuverModifierPageDto {
-  @ApiProperty({ type: [ManeuverModifierDto] })
+  @ApiProperty({ type: [ManeuverModifierDto], description: 'Maneuver modifiers of the page' })
   content: ManeuverModifierDto[];
 
-  @ApiProperty({ type: PaginationDto })
+  @ApiProperty({ type: PaginationDto, description: 'Pagination information' })
   pagination: PaginationDto;
 }
 
 export class ManeuverModifierDefinitionFields {
-  @ApiProperty({ type: ManeuverModifierScopeDto })
+  @ApiProperty({ type: ManeuverModifierScopeDto, description: 'Maneuvers the modifier applies to' })
   @ValidateNested()
   @Type(() => ManeuverModifierScopeDto)
   scope: ManeuverModifierScopeDto;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'flag: value added when selected' })
   @IsNumber()
   @IsOptional()
   value?: number;
 
-  @ApiProperty({ type: [ManeuverModifierOptionDto], required: false })
+  @ApiProperty({ type: [ManeuverModifierOptionDto], required: false, description: 'choice: options' })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => ManeuverModifierOptionDto)
   @IsOptional()
   options?: ManeuverModifierOptionDto[];
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'number: value added per unit' })
   @IsNumber()
   @IsOptional()
   perUnit?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'number: minimum units' })
   @IsNumber()
   @IsOptional()
   min?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'number: maximum units' })
   @IsNumber()
   @IsOptional()
   max?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Explanation of the modifier' })
   @IsString()
   @IsOptional()
   description?: string;

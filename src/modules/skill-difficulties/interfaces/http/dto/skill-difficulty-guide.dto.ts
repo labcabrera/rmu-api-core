@@ -14,7 +14,7 @@ export class DifficultyExampleDto {
   @ApiProperty({ type: String, enum: DIFFICULTY_KEYS, description: 'Maneuver difficulty key (Table 5-1)', examples: ['h'] })
   difficulty: DifficultyKey;
 
-  @ApiProperty({ type: LocalizedTextDto })
+  @ApiProperty({ type: LocalizedTextDto, description: 'Example of a maneuver of that difficulty, by language' })
   text: LocalizedTextDto;
 }
 

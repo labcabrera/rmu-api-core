@@ -1,6 +1,6 @@
 import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import type { AuthenticatedUser } from '../../../shared/interfaces/http/authenticated-request.js';
 import { CurrentUser } from '../../../shared/interfaces/http/current-user.decorator.js';
@@ -31,6 +31,7 @@ export class SkillDifficultyController {
   }
 
   @Get(':skillId')
+  @ApiParam({ name: 'skillId', description: 'Identifier of the skill' })
   @ApiOperation({
     operationId: 'getSkillDifficulty',
     summary: 'Get the difficulty guide of a skill',

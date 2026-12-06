@@ -30,7 +30,7 @@ export class FearResultRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Highest failure margin of the band (null is open)' })
   max: number | null;
 
-  @ApiProperty({ type: String, enum: FAILURE_SEVERITIES })
+  @ApiProperty({ type: String, enum: FAILURE_SEVERITIES, description: 'Severity of the failure of the fear resistance roll' })
   severity: FailureSeverity;
 
   @ApiProperty({ type: String, enum: FEAR_RESULTS, description: 'Fear state' })
@@ -47,7 +47,7 @@ export class MoraleRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Highest roll of the band (null is open)' })
   max: number | null;
 
-  @ApiProperty({ type: String, enum: MANEUVER_RESULTS })
+  @ApiProperty({ type: String, enum: MANEUVER_RESULTS, description: 'Result of the morale maneuver in this band' })
   result: ManeuverResult;
 
   @ApiProperty({ type: String, enum: MORALE_OUTCOMES, description: 'What the follower does' })
@@ -75,7 +75,7 @@ export class RallyRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Highest roll of the band (null is open)' })
   max: number | null;
 
-  @ApiProperty({ type: String, enum: MANEUVER_RESULTS })
+  @ApiProperty({ type: String, enum: MANEUVER_RESULTS, description: 'Result of the rally maneuver in this band' })
   result: ManeuverResult;
 
   @ApiProperty({ description: 'Steps the fear state moves (negative calms down, positive worsens)', examples: [-1] })
@@ -114,10 +114,10 @@ export class ResistanceRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Highest failure margin of the band (null is open)' })
   max: number | null;
 
-  @ApiProperty({ type: String, enum: RESISTANCE_RESULTS })
+  @ApiProperty({ type: String, enum: RESISTANCE_RESULTS, description: 'Result of the resistance roll in this band' })
   result: ResistanceResult;
 
-  @ApiProperty({ type: String, enum: FAILURE_SEVERITIES })
+  @ApiProperty({ type: String, enum: FAILURE_SEVERITIES, description: 'Severity of the failure' })
   severity: FailureSeverity;
 }
 
@@ -174,13 +174,13 @@ export class PsychologyTablesDto {
   @ApiProperty({ description: 'Morale maneuver (Table 14-3b)', type: [MoraleRowDto] })
   morale: MoraleRowDto[];
 
-  @ApiProperty({ type: MoraleUnusualEventDto })
+  @ApiProperty({ type: MoraleUnusualEventDto, description: 'Unusual event of a morale maneuver' })
   moraleUnusualEvent: MoraleUnusualEventDto;
 
   @ApiProperty({ description: 'Rally maneuver (Table 14-3c)', type: [RallyRowDto] })
   rally: RallyRowDto[];
 
-  @ApiProperty({ type: RallyUnusualEventDto })
+  @ApiProperty({ type: RallyUnusualEventDto, description: 'Unusual event of a rally maneuver' })
   rallyUnusualEvent: RallyUnusualEventDto;
 
   @ApiProperty({ description: 'Modifier for rallying several followers at once', type: RallyGroupModifierDto })

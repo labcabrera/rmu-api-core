@@ -1,5 +1,5 @@
 import { Controller, Get, Inject, Param, ParseIntPipe, UseGuards } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { ArmorTypeDto } from './dto/armor-type.dto.js';
 import { NotFoundError } from '../../../shared/domain/errors/errors.js';
@@ -13,7 +13,8 @@ export class ArmorTypeController {
   constructor(@Inject(ARMOR_TYPE_REPOSITORY) private readonly armorTypeRepository: ArmorTypeRepository) {}
 
   @Get(':id')
-  @ApiOkResponse({ type: ArmorTypeDto })
+  @ApiOkResponse({ type: ArmorTypeDto, description: 'The armor type' })
+  @ApiParam({ name: 'id', description: 'Identifier of the armor type' })
   @ApiOperation({
     operationId: 'findArmorTypeById',
     description: 'Returns one armor type. The armor types are fixed and are not stored.',
@@ -35,7 +36,7 @@ export class ArmorTypeController {
     description: 'Returns every armor type. The armor types are fixed and are not stored.',
     summary: 'Find all armor types',
   })
-  @ApiOkResponse({ type: [ArmorTypeDto] })
+  @ApiOkResponse({ type: [ArmorTypeDto], description: 'Every armor type' })
   find() {
     const list = this.armorTypeRepository.find();
     return list.map(e => ArmorTypeDto.fromEntity(e));

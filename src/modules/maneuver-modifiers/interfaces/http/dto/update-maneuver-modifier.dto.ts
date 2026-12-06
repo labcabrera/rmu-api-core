@@ -8,18 +8,26 @@ import { ManeuverModifierDefinitionFields } from './maneuver-modifier.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class UpdateManeuverModifierDto extends PartialType(ManeuverModifierDefinitionFields) {
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Key of the modifier' })
   @IsString()
   @IsNotEmpty()
   @IsOptional()
   key?: string;
 
-  @ApiProperty({ enum: MANEUVER_MODIFIER_TYPES, required: false })
+  @ApiProperty({
+    enum: MANEUVER_MODIFIER_TYPES,
+    required: false,
+    description: 'How the modifier is applied: flag (on or off), choice (one of its options) or number (a value per unit)',
+  })
   @IsIn(MANEUVER_MODIFIER_TYPES)
   @IsOptional()
   type?: ManeuverModifierType;
 
-  @ApiProperty({ type: String, required: false })
+  @ApiProperty({
+    type: String,
+    required: false,
+    description: 'Who reads the modifier: public (every signed-in user) or private (its owner)',
+  })
   @IsIn(['public', 'private'])
   @IsOptional()
   accessType?: AccessType;

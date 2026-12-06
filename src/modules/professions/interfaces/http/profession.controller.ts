@@ -1,6 +1,6 @@
 import { Controller, Get, Param, UseGuards, Query, Post, Body, HttpCode, Delete, Patch } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam } from '@nestjs/swagger';
 import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { ProfessionDto, ProfessionPageDto } from './dto/profession.dto.js';
@@ -28,7 +28,8 @@ export class ProfessionController {
   ) {}
 
   @Get(':id')
-  @ApiOkResponse({ type: ProfessionDto })
+  @ApiOkResponse({ type: ProfessionDto, description: 'The profession' })
+  @ApiParam({ name: 'id', description: 'Identifier of the profession' })
   @ApiOperation({
     operationId: 'findProfessionById',
     description: 'Returns one profession. A public one is read by every signed-in user, a private one by its owner and by administrators.',
@@ -44,7 +45,7 @@ export class ProfessionController {
   }
 
   @Get('')
-  @ApiOkResponse({ type: ProfessionPageDto })
+  @ApiOkResponse({ type: ProfessionPageDto, description: 'The page of professions asked for' })
   @ApiOperation({
     operationId: 'findProfessions',
     description: 'Returns a page of the professions the user reads. `q` is an RSQL expression, and `page` and `size` select the page.',
@@ -77,6 +78,7 @@ export class ProfessionController {
   }
 
   @Patch(':id')
+  @ApiParam({ name: 'id', description: 'Identifier of the profession' })
   @ApiOperation({
     operationId: 'updateProfession',
     description:
@@ -96,6 +98,7 @@ export class ProfessionController {
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the profession' })
   @ApiOperation({
     operationId: 'deleteProfession',
     description:

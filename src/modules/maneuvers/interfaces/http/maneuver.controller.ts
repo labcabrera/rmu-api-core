@@ -1,5 +1,5 @@
 import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags, ApiParam } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { PercentManeuverResultDto } from './dto/percent-maneuver-result.dto.js';
@@ -45,9 +45,15 @@ export class ManeuverController {
   @ApiOperation({
     operationId: 'absoluteManeuver',
     summary: 'Get absolute maneuver result',
-    description: 'The table is looked up in code first and then in the maneuver-tables collection (default generic).',
+    description: 'Resolves an absolute maneuver from the roll sent, with the table named or the generic one, and returns its result.',
   })
-  @ApiQuery({ name: 'table', type: String, required: false, example: 'generic' })
+  @ApiQuery({
+    name: 'table',
+    type: String,
+    required: false,
+    description: 'Name of the table to resolve with; generic when missing',
+    example: 'generic',
+  })
   @ApiOkResponse({ type: AbsoluteManeuverResultDto, description: 'Success' })
   @ApiErrors({ 400: 'Missing or non-integer roll, or an unusualEvent that is not true or false', 404: 'Unknown absolute maneuver table' })
   async absoluteManeuver(
@@ -61,6 +67,7 @@ export class ManeuverController {
   }
 
   @Get('/absolute/tables/:tableName')
+  @ApiParam({ name: 'tableName', description: 'Name of the table' })
   @ApiOperation({
     operationId: 'absoluteManeuverTable',
     description: 'Returns one table of absolute maneuvers with its rows.',

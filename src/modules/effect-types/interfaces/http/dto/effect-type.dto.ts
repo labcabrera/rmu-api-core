@@ -21,22 +21,58 @@ export class EffectTypeDto {
   @ApiProperty({ description: 'Indicates if the effect can be stacked', examples: [false], required: true })
   isStackable: boolean;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['required'], required: true })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['required'],
+    required: true,
+    description: 'Whether an effect of this type carries a value: required, optional or forbidden',
+  })
   value: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'], required: true })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['optional'],
+    required: true,
+    description: 'Whether an effect of this type carries a modifier: required, optional or forbidden',
+  })
   modifier: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: true })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['forbidden'],
+    required: true,
+    description: 'Whether an effect of this type carries a number of rounds: required, optional or forbidden',
+  })
   rounds: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'], required: true })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['optional'],
+    required: true,
+    description: 'Whether an effect of this type carries a text: required, optional or forbidden',
+  })
   text: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: true })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['forbidden'],
+    required: true,
+    description: 'Whether an effect of this type carries a body location: required, optional or forbidden',
+  })
   location: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: true })
+  @ApiProperty({
+    enum: EFFECT_PROPERTY_REQUIREMENTS,
+    enumName: 'EffectPropertyRequirement',
+    examples: ['forbidden'],
+    required: true,
+    description: 'Whether an effect of this type carries a delay before it starts: required, optional or forbidden',
+  })
   delay: EffectPropertyRequirement;
 
   @ApiProperty({ description: 'Owner of the effect type', examples: ['user123'], required: true })
