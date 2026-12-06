@@ -1,5 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { CreateTraitCommand } from '../../application/cqrs/commands/create-trait.command.js';
@@ -62,7 +63,7 @@ export class TraitController {
     description: 'Creates a trait owned by the user. Only an administrator creates a system one.',
     summary: 'Create a new Trait',
   })
-  @ApiCreatedResponse({ type: TraitDto, description: 'Success' })
+  @ApiCreated(TraitDto)
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, Trait already exists' })
   async create(@Body() dto: CreateTraitDto, @CurrentUser() user: AuthenticatedUser) {
     const command = CreateTraitDto.toCommand(dto, user.id, user.roles);

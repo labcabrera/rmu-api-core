@@ -1,5 +1,6 @@
 import { Controller, Get, Param, UseGuards, Query, Post, Body } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiTags, ApiCreatedResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { Page } from '../../../shared/application/pagination/page.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
@@ -57,7 +58,7 @@ export class SkillCategoryController {
     description: 'Creates a skill category. The identifier is part of the request and must not exist yet.',
     summary: 'Create a new skill category',
   })
-  @ApiCreatedResponse({ type: SkillCategoryDto, description: 'Success' })
+  @ApiCreated(SkillCategoryDto)
   @ApiErrors({
     400: 'Bad request, invalid data',
     403: 'Only an admin creates skill categories',

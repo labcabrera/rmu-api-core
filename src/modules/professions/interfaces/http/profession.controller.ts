@@ -1,6 +1,7 @@
 import { Controller, Get, Param, UseGuards, Query, Post, Body, HttpCode, Delete, Patch } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiTags, ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { ProfessionDto, ProfessionPageDto } from './dto/profession.dto.js';
 import { GetProfessionQuery } from '../../application/cqrs/queries/get-profession.query.js';
@@ -65,7 +66,7 @@ export class ProfessionController {
     description: 'Creates a profession owned by the user. Only an administrator creates a system one.',
     summary: 'Create a new profession',
   })
-  @ApiCreatedResponse({ type: ProfessionDto, description: 'Success' })
+  @ApiCreated(ProfessionDto)
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, profession already exists' })
   async create(@Body() createProfessionDto: CreateProfessionDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;

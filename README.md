@@ -258,6 +258,9 @@ data/scripts/run.sh data/scripts/import-skill-difficulties.js data/character-com
   moved on, the answer is 409 `version-conflict` and nothing changes. Without it, the update is applied to the current
   version (image changes do that). Documents stored before versions existed count as version 0. A `PATCH` that leaves
   the entity as it was answers 200 with the stored entity, the same `version` and no event.
+- **Created entities:** a `POST` that creates an entity answers 201 with `Location`, the address of the new entity as
+  a reference relative to the address of the request (`races/<id>` for `POST /v1/races`), because the gateway serves
+  the API under a prefix it strips. `@ApiCreated(Dto)` documents the response and sends the header.
 - **Request limit:** `RMU_THROTTLE_LIMIT` requests per client IP and `RMU_THROTTLE_TTL_MS` window (429 with
   `Retry-After`); `/v1/health` and the Kafka handlers are never limited.
 

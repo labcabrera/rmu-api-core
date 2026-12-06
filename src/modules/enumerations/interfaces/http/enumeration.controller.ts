@@ -1,6 +1,7 @@
 import { ENUMERATION_GUARD, type EnumerationGuardPort } from '../../application/ports/enumeration-guard.port.js';
 import { Controller, Get, Param, Query, UseGuards, Post, Body, Delete, HttpCode, Patch, Inject } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiCreatedResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { EnumerationDto, EnumerationPageDto } from './dto/enumeration.dto.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
@@ -78,7 +79,7 @@ export class EnumerationController {
       'Creates an enumeration, global or of a realm. A global one is created only by an administrator, and one of a realm by who changes the realm.',
     summary: 'Create enumeration',
   })
-  @ApiCreatedResponse({ type: EnumerationDto })
+  @ApiCreated(EnumerationDto)
   @ApiErrors({
     400: 'Bad request, invalid data or unknown realm',
     403: `${FORBIDDEN_CREATE}, or no permission to change the realm`,

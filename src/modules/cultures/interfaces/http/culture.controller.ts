@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiParam, ApiTags, ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiParam, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { CultureDto, CulturePageDto } from './dto/culture.dto.js';
 import { CreateCultureDto } from './dto/create-culture.dto.js';
@@ -68,7 +69,7 @@ export class CultureController {
     description: 'Creates a culture owned by the user. Only an administrator creates a system one.',
     summary: 'Create a new culture',
   })
-  @ApiCreatedResponse({ type: CultureDto, description: 'Success' })
+  @ApiCreated(CultureDto)
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, culture already exists' })
   async create(@Body() createCultureDto: CreateCultureDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;

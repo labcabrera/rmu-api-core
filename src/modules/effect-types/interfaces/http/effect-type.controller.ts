@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiCreatedResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { Page } from '../../../shared/application/pagination/page.js';
 import { PagedQueryDto } from '../../../shared/interfaces/http/dto/paged-rsql-query.js';
@@ -60,7 +61,7 @@ export class EffectTypeController {
     description: 'Creates a type of effect. Only an administrator creates a system one.',
     summary: 'Create effect type',
   })
-  @ApiCreatedResponse({ type: EffectTypeDto })
+  @ApiCreated(EffectTypeDto)
   @ApiErrors({ 403: FORBIDDEN_CREATE })
   async create(@Body() dto: CreateEffectTypeDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;

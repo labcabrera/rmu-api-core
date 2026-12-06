@@ -1,5 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { GetRealmQuery } from '../../application/cqrs/queries/get-realm.query.js';
@@ -91,7 +92,7 @@ export class RealmController {
     description: 'Creates a realm owned by the user. Only an administrator creates a system one.',
     summary: 'Create a new realm',
   })
-  @ApiCreatedResponse({ type: RealmDto, description: 'Success' })
+  @ApiCreated(RealmDto)
   @ApiErrors({
     400: 'Bad request, invalid data',
     403: `${FORBIDDEN_CREATE}, or generic set by a non-admin`,

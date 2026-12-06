@@ -1,5 +1,6 @@
 import { Controller, Get, Param, Query, UseGuards, Post, Body, Patch, HttpCode, Delete } from '@nestjs/common';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { SkillDto, SkillPageDto } from './dto/skill.dto.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
@@ -63,7 +64,7 @@ export class SkillController {
     description: 'Creates a skill. The identifier is part of the request and must not exist yet.',
     summary: 'Create skill',
   })
-  @ApiCreatedResponse({ type: SkillDto, description: 'Success' })
+  @ApiCreated(SkillDto)
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, skill already exists' })
   async create(@Body() createSkillDto: CreateSkillDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;

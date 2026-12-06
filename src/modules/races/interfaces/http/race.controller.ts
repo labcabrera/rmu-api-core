@@ -1,7 +1,8 @@
 import { RACE_GUARD, type RaceGuardPort } from '../../application/ports/race-guard.port.js';
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards, Inject } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiTags, ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { Race } from '../../domain/aggregates/race.js';
 import { RaceDto, RacePageDto } from './dto/race.dto.js';
@@ -85,7 +86,7 @@ export class RaceController {
     description: 'Creates a race in a realm the user can change. Only an administrator creates a system one.',
     summary: 'Create a new race',
   })
-  @ApiCreatedResponse({ type: RaceDto, description: 'Success' })
+  @ApiCreated(RaceDto)
   @ApiErrors({
     400: 'Bad request, invalid data or unknown realm',
     403: `${FORBIDDEN_CREATE}, or no permission to change the realm`,
@@ -106,7 +107,7 @@ export class RaceController {
       'Creates a new race with the content of one the user reads, in a realm the user can change. The new race belongs to the user.',
     summary: 'Copy a race into a realm the user can change (spec 074)',
   })
-  @ApiCreatedResponse({ type: RaceDto, description: 'The new race' })
+  @ApiCreated(RaceDto, 'The new race')
   @ApiErrors({
     400: 'Bad request, invalid data or unknown realm',
     403: `${FORBIDDEN_CREATE}, or no permission to change the realm`,

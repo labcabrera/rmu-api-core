@@ -394,7 +394,13 @@ paths:
               $ref: "#/components/schemas/CreateSkillCategoryDto"
       responses:
         "201":
-          description: Success
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -620,7 +626,13 @@ paths:
               $ref: "#/components/schemas/CreateSkillDto"
       responses:
         "201":
-          description: Success
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -840,7 +852,13 @@ paths:
               $ref: "#/components/schemas/CreateProfessionDto"
       responses:
         "201":
-          description: Success
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -1066,7 +1084,13 @@ paths:
               $ref: "#/components/schemas/CreateRaceDto"
       responses:
         "201":
-          description: Success
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -1120,6 +1144,12 @@ paths:
       responses:
         "201":
           description: The new race
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -1597,7 +1627,13 @@ paths:
               $ref: "#/components/schemas/CreateRealmDto"
       responses:
         "201":
-          description: Success
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -2230,7 +2266,13 @@ paths:
               $ref: "#/components/schemas/CreateTraitDto"
       responses:
         "201":
-          description: Success
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -2420,7 +2462,13 @@ paths:
               $ref: "#/components/schemas/CreateEnumerationDto"
       responses:
         "201":
-          description: ""
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -2648,7 +2696,13 @@ paths:
               $ref: "#/components/schemas/CreateEffectTypeDto"
       responses:
         "201":
-          description: ""
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -2898,7 +2952,13 @@ paths:
               $ref: "#/components/schemas/CreateCultureDto"
       responses:
         "201":
-          description: Success
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
@@ -3252,7 +3312,13 @@ paths:
               $ref: "#/components/schemas/CreateManeuverModifierDto"
       responses:
         "201":
-          description: ""
+          description: Created
+          headers:
+            Location:
+              description: Address of the new entity, as a reference relative to the address of the request
+              schema:
+                type: string
+                example: races/elf
           content:
             application/json:
               schema:
