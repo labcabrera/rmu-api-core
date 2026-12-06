@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
@@ -8,25 +8,27 @@ import { MANEUVER_MODIFIER_CONTEXTS, MANEUVER_MODIFIER_TYPES } from '../../../do
 import type { ManeuverModifierContext, ManeuverModifierType } from '../../../domain/value-objects/maneuver-modifier-type.vo.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'One of the options of a modifier of type choice.' })
 export class ManeuverModifierOptionDto {
-  @ApiProperty({ description: 'Option key', example: 'option-a' })
+  @ApiProperty({ description: 'Key of the option, unique within the modifier', examples: ['option-a'] })
   @IsString()
   @IsNotEmpty()
   key: string;
 
-  @ApiProperty({ description: 'Value added when the option is selected', example: 10 })
+  @ApiProperty({ description: 'Value added when the option is selected', examples: [10] })
   @IsNumber()
   value: number;
 }
 
+@ApiSchema({ description: 'The maneuvers a modifier applies to.' })
 export class ManeuverModifierScopeDto {
-  @ApiProperty({ description: 'Skills the modifier applies to', example: ['some-skill'], required: false })
+  @ApiProperty({ description: 'Skills the modifier applies to', examples: [['some-skill']], required: false })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
   skillIds?: string[];
 
-  @ApiProperty({ description: 'Skill categories the modifier applies to', example: ['some-category'], required: false })
+  @ApiProperty({ description: 'Skill categories the modifier applies to', examples: [['some-category']], required: false })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
@@ -44,20 +46,25 @@ export class ManeuverModifierScopeDto {
   contexts?: ManeuverModifierContext[];
 }
 
+@ApiSchema({ description: 'A modifier that may apply to a maneuver roll.' })
 export class ManeuverModifierDto {
-  @ApiProperty({ description: 'Identifier', example: '0f0e3c1a-2b7c-4c1e-9f62-3f1d2c3b4a5d' })
+  @ApiProperty({ description: 'Identifier of the modifier', examples: ['0f0e3c1a-2b7c-4c1e-9f62-3f1d2c3b4a5d'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Unique key, also used as translation key', example: 'some-modifier' })
+  @ApiProperty({ description: 'Unique key, also used as translation key', examples: ['some-modifier'] })
   key: string;
 
-  @ApiProperty({ type: ManeuverModifierScopeDto })
+  @ApiProperty({ type: ManeuverModifierScopeDto, description: 'Maneuvers the modifier applies to' })
   scope: ManeuverModifierScopeDto;
 
-  @ApiProperty({ enum: MANEUVER_MODIFIER_TYPES, example: 'choice' })
+  @ApiProperty({
+    enum: MANEUVER_MODIFIER_TYPES,
+    examples: ['choice'],
+    description: 'How the modifier is applied: flag (on or off), choice (one of its options) or number (a value per unit)',
+  })
   type: ManeuverModifierType;
 
   @ApiProperty({ description: 'flag: value added when selected', required: false })
@@ -75,23 +82,27 @@ export class ManeuverModifierDto {
   @ApiProperty({ description: 'number: maximum units', required: false })
   max?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Explanation of the modifier' })
   description?: string;
 
-  @ApiProperty({ description: 'Reference only: listed, never added to a maneuver roll (OB/DB modifiers)', example: false })
+  @ApiProperty({ description: 'Reference only: listed, never added to a maneuver roll (OB/DB modifiers)', examples: [false] })
   reference: boolean;
 
-  @ApiProperty({ type: String, example: 'public' })
+  @ApiProperty({
+    type: String,
+    examples: ['public'],
+    description: 'Who reads the modifier: public (every signed-in user) or private (its owner)',
+  })
   accessType: AccessType;
 
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the user who owns the modifier' })
   owner: string;
 
   @ApiProperty({
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 
@@ -116,48 +127,49 @@ export class ManeuverModifierDto {
   }
 }
 
+@ApiSchema({ description: 'A page of maneuver modifiers.' })
 export class ManeuverModifierPageDto {
-  @ApiProperty({ type: [ManeuverModifierDto] })
+  @ApiProperty({ type: [ManeuverModifierDto], description: 'Maneuver modifiers of the page' })
   content: ManeuverModifierDto[];
 
-  @ApiProperty({ type: PaginationDto })
+  @ApiProperty({ type: PaginationDto, description: 'Position of the page within the results' })
   pagination: PaginationDto;
 }
 
 export class ManeuverModifierDefinitionFields {
-  @ApiProperty({ type: ManeuverModifierScopeDto })
+  @ApiProperty({ type: ManeuverModifierScopeDto, description: 'Maneuvers the modifier applies to' })
   @ValidateNested()
   @Type(() => ManeuverModifierScopeDto)
   scope: ManeuverModifierScopeDto;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'flag: value added when selected' })
   @IsNumber()
   @IsOptional()
   value?: number;
 
-  @ApiProperty({ type: [ManeuverModifierOptionDto], required: false })
+  @ApiProperty({ type: [ManeuverModifierOptionDto], required: false, description: 'choice: options' })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => ManeuverModifierOptionDto)
   @IsOptional()
   options?: ManeuverModifierOptionDto[];
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'number: value added per unit' })
   @IsNumber()
   @IsOptional()
   perUnit?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'number: minimum units' })
   @IsNumber()
   @IsOptional()
   min?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'number: maximum units' })
   @IsNumber()
   @IsOptional()
   max?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Explanation of the modifier' })
   @IsString()
   @IsOptional()
   description?: string;

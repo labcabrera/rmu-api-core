@@ -1,18 +1,19 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsOptional, IsString, ValidateIf, IsInt, Min, IsBoolean } from 'class-validator';
 import { UpdateRealmCommand } from '../../../application/cqrs/commands/update-realm.command.js';
 import type { MagicPresence } from '../../../domain/value-objects/realm-magic-type.vo.js';
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a realm to change. A missing field keeps its value.' })
 export class UpdateRealmDto {
-  @ApiProperty({ type: String, description: 'Name of the realm', example: 'Lord of the Rings', required: false })
+  @ApiProperty({ type: String, description: 'Name of the realm', examples: ['Lord of the Rings'], required: false })
   @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
   name: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Magic presence in the realm', example: 'limited', required: false })
+  @ApiProperty({ type: String, description: 'Magic presence in the realm', examples: ['limited'], required: false })
   @IsString()
   @IsIn(['unlimited', 'limited', 'none'])
   @ValidateIf((_, value) => value !== undefined)
@@ -23,7 +24,7 @@ export class UpdateRealmDto {
     description: 'Short description of the realm; empty or null clears it',
     required: false,
     nullable: true,
-    example: 'A fantasy world created by J.R.R. Tolkien',
+    examples: ['A fantasy world created by J.R.R. Tolkien'],
   })
   @IsString()
   @IsOptional()
@@ -34,7 +35,7 @@ export class UpdateRealmDto {
     description: 'Description of the realm; empty or null clears it',
     required: false,
     nullable: true,
-    example: 'A fantasy world created by J.R.R. Tolkien with too much text later',
+    examples: ['A fantasy world created by J.R.R. Tolkien with too much text later'],
   })
   @IsString()
   @IsOptional()
@@ -45,13 +46,18 @@ export class UpdateRealmDto {
     description: 'Image URL of the realm; empty or null clears it',
     required: false,
     nullable: true,
-    example: 'https://example.com/images/realms/lotr.jpg',
+    examples: ['https://example.com/images/realms/lotr.jpg'],
   })
   @IsString()
   @IsOptional()
   imageUrl: string | null | undefined;
 
-  @ApiProperty({ type: String, description: 'Access type', example: 'public', required: false })
+  @ApiProperty({
+    type: String,
+    description: 'Who reads it: public (every signed-in user) or private (its owner)',
+    examples: ['public'],
+    required: false,
+  })
   @IsIn(ACCESS_TYPES)
   @IsOptional()
   accessType: AccessType | undefined;
@@ -61,7 +67,11 @@ export class UpdateRealmDto {
   @IsOptional()
   generic?: boolean;
 
-  @ApiProperty({ description: 'Version the client read (from the GET); a different stored version is a 409', required: false, example: 3 })
+  @ApiProperty({
+    description: 'Version the client read (from the GET); a different stored version is a 409',
+    required: false,
+    examples: [3],
+  })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -71,7 +81,7 @@ export class UpdateRealmDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

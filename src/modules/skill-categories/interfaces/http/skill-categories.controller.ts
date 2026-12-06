@@ -1,5 +1,6 @@
 import { Controller, Get, Param, UseGuards, Query, Post, Body } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiParam } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { Page } from '../../../shared/application/pagination/page.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
@@ -24,8 +25,9 @@ export class SkillCategoryController {
   ) {}
 
   @Get(':id')
-  @ApiOkResponse({ type: SkillCategoryDto })
-  @ApiOperation({ operationId: 'findSkillCategory', summary: 'Find skill category by id' })
+  @ApiOkResponse({ type: SkillCategoryDto, description: 'The skill category' })
+  @ApiParam({ name: 'id', description: 'Identifier of the skill category' })
+  @ApiOperation({ operationId: 'findSkillCategory', description: 'Returns one skill category.', summary: 'Find skill category by id' })
   @ApiErrors({ 404: 'Skill category not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -36,8 +38,12 @@ export class SkillCategoryController {
   }
 
   @Get('')
-  @ApiOperation({ operationId: 'findSkillCategories', summary: 'Find skill categories by RSQL' })
-  @ApiOkResponse({ type: SkillCategoryPageDto })
+  @ApiOperation({
+    operationId: 'findSkillCategories',
+    description: 'Returns a page of skill categories. `q` is an RSQL expression, and `page` and `size` select the page.',
+    summary: 'Find skill categories by RSQL',
+  })
+  @ApiOkResponse({ type: SkillCategoryPageDto, description: 'The page of skill categories asked for' })
   @ApiErrors({ 400: 'Invalid RSQL query' })
   async find(@Query() dto: CatalogPagedQueryDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -48,8 +54,12 @@ export class SkillCategoryController {
   }
 
   @Post('')
-  @ApiOperation({ operationId: 'createSkillCategory', summary: 'Create a new skill category' })
-  @ApiOkResponse({ type: SkillCategoryDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'createSkillCategory',
+    description: 'Creates a skill category. The identifier is part of the request and must not exist yet.',
+    summary: 'Create a new skill category',
+  })
+  @ApiCreated(SkillCategoryDto, 'The skill category created')
   @ApiErrors({
     400: 'Bad request, invalid data',
     403: 'Only an admin creates skill categories',

@@ -15,6 +15,8 @@ describe('Realms (e2e)', () => {
 
   const create = async (user: UserName, overrides: Record<string, unknown> = {}) => {
     const res = await request(e2e.server).post('/v1/realms').set('Authorization', e2e.auth(user)).send(realmBody(overrides)).expect(201);
+    // The address of the new realm, relative to the one of the request.
+    expect(res.headers.location).toBe(`realms/${(res.body as { id: string }).id}`);
     return res.body as { id: string; name: string };
   };
 

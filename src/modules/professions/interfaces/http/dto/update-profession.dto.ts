@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ProfessionSkillCostsDto } from './profession-skill-cost.dto.js';
 import { IsArray, IsObject, IsOptional, IsString, IsInt, Min, IsIn, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -8,20 +8,21 @@ import type { ProfessionArchetype } from '../../../domain/value-objects/professi
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a profession to change. A missing field keeps its value.' })
 export class UpdateProfessionDto {
-  @ApiProperty({ description: 'Available realm types for the profession', required: false, example: ['channeling'] })
+  @ApiProperty({ type: [String], description: 'Available realm types for the profession', required: false, examples: [['channeling']] })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
   availableRealmTypes: RealmType[] | undefined;
 
-  @ApiProperty({ description: 'Fixed realm types for the profession', required: false, example: ['channeling'] })
+  @ApiProperty({ type: [String], description: 'Fixed realm types for the profession', required: false, examples: [['channeling']] })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
   fixedRealmTypes: RealmType[] | undefined;
 
-  @ApiProperty({ type: String, description: 'Archetype for the profession', required: false, example: 'non-spellcaster' })
+  @ApiProperty({ type: String, description: 'Archetype for the profession', required: false, examples: ['non-spellcaster'] })
   @IsString()
   @IsOptional()
   archetype: ProfessionArchetype | undefined;
@@ -33,7 +34,12 @@ export class UpdateProfessionDto {
   @IsOptional()
   skillCosts: ProfessionSkillCostsDto | undefined;
 
-  @ApiProperty({ description: 'List of available professional skills', required: false, example: ['riding', 'perception'] })
+  @ApiProperty({
+    type: [String],
+    description: 'List of available professional skills',
+    required: false,
+    examples: [['riding', 'perception']],
+  })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
@@ -42,24 +48,33 @@ export class UpdateProfessionDto {
   @ApiProperty({
     type: String,
     description: 'Description of the profession',
-    example: 'A brave warrior skilled in combat.',
+    examples: ['A brave warrior skilled in combat.'],
     required: false,
   })
   @IsString()
   @IsOptional()
   description: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Image URL for the profession', example: 'https://example.com/warrior.png', required: false })
+  @ApiProperty({
+    type: String,
+    description: 'Image URL for the profession',
+    examples: ['https://example.com/warrior.png'],
+    required: false,
+  })
   @IsString()
   @IsOptional()
   imageUrl: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Access type for the profession', example: 'public', required: false })
+  @ApiProperty({ type: String, description: 'Access type for the profession', examples: ['public'], required: false })
   @IsIn(ACCESS_TYPES)
   @IsOptional()
   accessType: AccessType | undefined;
 
-  @ApiProperty({ description: 'Version the client read (from the GET); a different stored version is a 409', required: false, example: 3 })
+  @ApiProperty({
+    description: 'Version the client read (from the GET); a different stored version is a 409',
+    required: false,
+    examples: [3],
+  })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -69,9 +84,8 @@ export class UpdateProfessionDto {
     type: Number,
     nullable: true,
     required: false,
-    description:
-      'Most base lists of the profession a character develops as base lists (spec 064). null removes the limit; missing leaves it',
-    example: 6,
+    description: 'Most base lists of the profession a character develops as base lists. null removes the limit; missing leaves it',
+    examples: [6],
   })
   @IsOptional()
   @IsInt()
@@ -82,7 +96,7 @@ export class UpdateProfessionDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

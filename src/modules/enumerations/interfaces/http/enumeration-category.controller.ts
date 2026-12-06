@@ -8,8 +8,12 @@ import { ENUMERATION_CATEGORIES } from '../../domain/value-objects/enumeration-c
 @ApiTags('Enumeration categories')
 export class EnumerationCategoryController {
   @Get('')
-  @ApiOperation({ operationId: 'findEnumerationCategories', summary: 'Find enumeration categories' })
-  @ApiOkResponse({ type: [String] })
+  @ApiOperation({
+    operationId: 'findEnumerationCategories',
+    description: 'Returns the categories an enumeration can belong to. The list is fixed.',
+    summary: 'Find enumeration categories',
+  })
+  @ApiOkResponse({ type: [String], description: 'The enumeration categories' })
   find(): string[] {
     return [...ENUMERATION_CATEGORIES];
   }

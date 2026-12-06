@@ -1,5 +1,5 @@
 import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags, ApiParam } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { PercentManeuverResultDto } from './dto/percent-maneuver-result.dto.js';
@@ -25,8 +25,12 @@ export class ManeuverController {
   ) {}
 
   @Get('/percent')
-  @ApiOperation({ operationId: 'percentManeuver', summary: 'Get percent maneuver result' })
-  @ApiOkResponse({ type: PercentManeuverResultDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'percentManeuver',
+    description: 'Resolves a percent maneuver from the roll sent and returns the percentage achieved.',
+    summary: 'Get percent maneuver result',
+  })
+  @ApiOkResponse({ type: PercentManeuverResultDto, description: 'The result of the maneuver' })
   @ApiErrors({ 400: 'Missing or non-integer roll' })
   async percentManeuver(
     @Query() rollQuery: ManeuverRollQueryDto,
@@ -41,10 +45,16 @@ export class ManeuverController {
   @ApiOperation({
     operationId: 'absoluteManeuver',
     summary: 'Get absolute maneuver result',
-    description: 'The table is looked up in code first and then in the maneuver-tables collection (default generic).',
+    description: 'Resolves an absolute maneuver from the roll sent, with the table named or the generic one, and returns its result.',
   })
-  @ApiQuery({ name: 'table', type: String, required: false, example: 'generic' })
-  @ApiOkResponse({ type: AbsoluteManeuverResultDto, description: 'Success' })
+  @ApiQuery({
+    name: 'table',
+    type: String,
+    required: false,
+    description: 'Name of the table to resolve with; generic when missing',
+    example: 'generic',
+  })
+  @ApiOkResponse({ type: AbsoluteManeuverResultDto, description: 'The result of the maneuver' })
   @ApiErrors({ 400: 'Missing or non-integer roll, or an unusualEvent that is not true or false', 404: 'Unknown absolute maneuver table' })
   async absoluteManeuver(
     @Query() rollQuery: UnusualEventManeuverRollQueryDto,
@@ -57,8 +67,13 @@ export class ManeuverController {
   }
 
   @Get('/absolute/tables/:tableName')
-  @ApiOperation({ operationId: 'absoluteManeuverTable', summary: 'Get absolute maneuver table' })
-  @ApiOkResponse({ type: AbsoluteManeuverTableDto, description: 'Success' })
+  @ApiParam({ name: 'tableName', description: 'Name of the table' })
+  @ApiOperation({
+    operationId: 'absoluteManeuverTable',
+    description: 'Returns one table of absolute maneuvers with its rows.',
+    summary: 'Get absolute maneuver table',
+  })
+  @ApiOkResponse({ type: AbsoluteManeuverTableDto, description: 'The table' })
   @ApiErrors({ 404: 'Unknown absolute maneuver table' })
   async absoluteManeuverTable(@Param('tableName') tableName: string): Promise<AbsoluteManeuverTableDto> {
     const table = await this.tableProvider.getTable(tableName);
@@ -66,16 +81,24 @@ export class ManeuverController {
   }
 
   @Get('/absolute/tables')
-  @ApiOperation({ operationId: 'getAbsoluteManeuverTables', summary: 'Get absolute maneuver tables' })
-  @ApiOkResponse({ type: [String], description: 'Success' })
+  @ApiOperation({
+    operationId: 'getAbsoluteManeuverTables',
+    description: 'Returns the names of the tables of absolute maneuvers.',
+    summary: 'Get absolute maneuver tables',
+  })
+  @ApiOkResponse({ type: [String], description: 'The names of the tables' })
   @ApiErrors()
   async getAbsoluteManeuverTables(): Promise<string[]> {
     return await this.tableProvider.getTableNames();
   }
 
   @Get('/endurance')
-  @ApiOperation({ operationId: 'enduranceManeuver', summary: 'Get endurance maneuver result' })
-  @ApiOkResponse({ type: EnduranceManeuverResultDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'enduranceManeuver',
+    description: 'Resolves an endurance maneuver from the roll sent and returns its result.',
+    summary: 'Get endurance maneuver result',
+  })
+  @ApiOkResponse({ type: EnduranceManeuverResultDto, description: 'The result of the maneuver' })
   @ApiErrors({ 400: 'Missing or non-integer roll, or an unusualEvent that is not true or false' })
   async enduranceManeuver(
     @Query() rollQuery: UnusualEventManeuverRollQueryDto,

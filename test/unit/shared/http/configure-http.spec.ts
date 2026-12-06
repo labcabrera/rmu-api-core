@@ -41,7 +41,7 @@ describe('configureHttp', () => {
 
     configureHttp(app as unknown as NestExpressApplication);
 
-    expect(app.enableCors).toHaveBeenCalledWith({ origin: ['http://a.test', 'http://b.test'] });
+    expect(app.enableCors).toHaveBeenCalledWith({ origin: ['http://a.test', 'http://b.test'], exposedHeaders: ['Location'] });
   });
 });
 

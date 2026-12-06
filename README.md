@@ -1,48 +1,45 @@
-= RMU Engine Core API
-:linkattrs:
-:icons: font
+# RMU Engine Core API
 
-image:https://img.shields.io/badge/license-GPL3.0-green.svg[License,link="https://www.gnu.org/licenses/gpl-3.0.html"]
-image:https://img.shields.io/badge/rolemaster-rmu-green.svg[Rolemaster,link="http://ironcrown.co.uk/unified-rolemaster/"]
+[![License](https://img.shields.io/badge/license-GPL3.0-green.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![Rolemaster](https://img.shields.io/badge/rolemaster-rmu-green.svg)](http://ironcrown.co.uk/unified-rolemaster/)
 
-++++
 <a href="https://www.postman.com/labcabrera/workspace/rmu-engine/collection/5547717-39d04dee-7325-4251-86e5-e1f250cd99f2?action=share&creator=5547717&active-environment=5547717-f0da278a-5cc7-4d6c-8a82-8739ae0d1b0b" target="_blank">
   <img src="https://run.pstmn.io/button.svg" alt="Run in Postman"/>
 </a>
-++++
 
 REST API for Rolemaster Unified Core services.
 
 This project is part of RMU Online: https://github.com/labcabrera/rmu-platform
 
-WARNING: *This application is an independent project developed by fans of Rolemaster Unified. It is not affiliated with, endorsed by, or licensed by Iron Crown Enterprises (ICE), the owners of the Rolemaster intellectual property.*
-*All Rolemaster trademarks, game systems, and materials are the property of Iron Crown Enterprises. This software is provided for personal, non-commercial use only. If you enjoy Rolemaster, please support the official publications and content from ICE.*
+> [!WARNING]
+> **This application is an independent project developed by fans of Rolemaster Unified. It is not affiliated with, endorsed by, or licensed by Iron Crown Enterprises (ICE), the owners of the Rolemaster intellectual property.**
+> **All Rolemaster trademarks, game systems, and materials are the property of Iron Crown Enterprises. This software is provided for personal, non-commercial use only. If you enjoy Rolemaster, please support the official publications and content from ICE.**
 
-== Overview
+## Overview
 
 This API exposes endpoints to manage the common entities of the RMU ecosystem: realms, races, professions, cultures,
 skills (and categories), traits, enumerations and other related entities.
 
-image::diagrams/c4-context.png[API Core Context System]
+![System context](docs/diagrams/c4-context.svg)
 
 The main aggregates are:
 
-image::diagrams/class-diagram.png[Class diagram]
+![Class diagram](docs/diagrams/class-diagram.png)
 
-== Getting started
+## Getting started
 
-=== Requirements
+### Requirements
 
 - Node.js 24 (`.nvmrc`; `nvm use`).
 - pnpm 10, pinned by the `packageManager` field of `package.json`. `corepack enable` installs that exact version.
 - Docker (20.10+) for the infrastructure and the image.
 
-=== Infrastructure
+### Infrastructure
 
 The API connects to MongoDB, Kafka and the Keycloak JWKS at startup. Start them from
-https://github.com/labcabrera/rmu-platform[rmu-platform] with `make up-infra` (Compose files in `compose/`).
+[rmu-platform](https://github.com/labcabrera/rmu-platform) with `make up-infra` (Compose files in `compose/`).
 
-=== Configuration
+### Configuration
 
 Configuration is read from `.env` at the repository root. Copy `.env.example`, which already points to the
 infrastructure ports seen from the host. Set `RMU_IAM_CLIENT_SECRET` there only to run `scripts/smoke.sh`:
@@ -53,24 +50,21 @@ cp .env.example .env
 
 The Joi schema in `src/config/env.schema.ts` fails startup on a missing required variable.
 
-[cols="2,1,3"]
-|===
-| Variable | Required | Purpose
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `PORT` | no (`3001`) | HTTP port |
+| `LOG_LEVEL` | no (`info`) | Nest logger level |
+| `RMU_MONGO_CORE_URI` | yes | MongoDB connection string |
+| `RMU_IAM_JWK_URI`, `RMU_IAM_ISSUER_URI`, `RMU_IAM_AUDIENCE` | yes | JWT validation |
+| `RMU_IAM_URI`, `RMU_IAM_REALM` | no (`http://localhost/sso`, `rmu`) | browser-facing OAuth URLs of the Swagger UI (`/api-docs`) |
+| `RMU_KAFKA_BROKERS`, `RMU_KAFKA_CLIENT_ID` | yes | Kafka connection |
+| `RMU_KAFKA_CONSUMER_GROUP_ID` | no (`rmu-api-core-consumer`) | consumer group of the realm events that keep the races in step |
+| `RMU_KAFKA_DEFAULT_PARTITIONS` | no (`1`) | number of partitions the producer spreads messages over (by key hash) |
+| `RMU_CORS_ORIGINS` | no (empty) | comma-separated origins allowed by CORS; empty turns CORS off, as browsers come through the gateway on the same origin |
+| `RMU_THROTTLE_LIMIT`, `RMU_THROTTLE_TTL_MS` | no (`300`, `60000`) | requests per client IP and window; `0` turns the limit off. `/v1/health` is never limited |
+| `RMU_TRUST_PROXY` | no (`loopback, linklocal, uniquelocal`) | Express `trust proxy`: the client IP comes from `X-Forwarded-For` when the request arrives from these addresses (Caddy) |
 
-| `PORT` | no (`3001`) | HTTP port
-| `LOG_LEVEL` | no (`info`) | Nest logger level
-| `RMU_MONGO_CORE_URI` | yes | MongoDB connection string
-| `RMU_IAM_JWK_URI`, `RMU_IAM_ISSUER_URI`, `RMU_IAM_AUDIENCE` | yes | JWT validation
-| `RMU_IAM_URI`, `RMU_IAM_REALM` | no (`http://localhost/sso`, `rmu`) | browser-facing OAuth URLs of the Swagger UI (`/api-docs`)
-| `RMU_KAFKA_BROKERS`, `RMU_KAFKA_CLIENT_ID` | yes | Kafka connection
-| `RMU_KAFKA_CONSUMER_GROUP_ID` | no (`rmu-api-core-consumer`) | consumer group of the realm events that keep the races in step
-| `RMU_KAFKA_DEFAULT_PARTITIONS` | no (`1`) | number of partitions the producer spreads messages over (by key hash)
-| `RMU_CORS_ORIGINS` | no (empty) | comma-separated origins allowed by CORS; empty turns CORS off, as browsers come through the gateway on the same origin
-| `RMU_THROTTLE_LIMIT`, `RMU_THROTTLE_TTL_MS` | no (`300`, `60000`) | requests per client IP and window; `0` turns the limit off. `/v1/health` is never limited
-| `RMU_TRUST_PROXY` | no (`loopback, linklocal, uniquelocal`) | Express `trust proxy`: the client IP comes from `X-Forwarded-For` when the request arrives from these addresses (Caddy)
-|===
-
-=== Running locally
+### Running locally
 
 ```bash
 pnpm install
@@ -84,26 +78,26 @@ pnpm build
 pnpm start:prod
 ```
 
-== Development
+## Development
 
-=== Scripts
+### Scripts
 
-[cols="1,3"]
-|===
-| Command | What it does
-
-| `pnpm start:dev` / `pnpm start:debug` | Nest in watch mode (with the inspector for `start:debug`)
-| `pnpm build` | SWC build to `dist/`, without type checking
-| `pnpm typecheck` | `tsc --noEmit`
-| `pnpm lint` / `pnpm lint:fix` | ESLint (typed `typescript-eslint` + Prettier) over `src` and `test`
-| `pnpm format` | Prettier over `src` and `test`
-| `pnpm test` / `pnpm test:watch` | unit tests (`test/unit`)
-| `pnpm test:cov` | unit and e2e tests with v8 coverage in `coverage/`; the thresholds of `vitest.config.ts` count both (what CI runs)
-| `pnpm test:e2e` | one file per resource booting `AppModule` against mongodb-memory-server, with RS256 tokens checked against a local JWKS (`test/e2e/support`); only the Kafka producer is replaced
-| `pnpm check:swc` | `scripts/check-swc-metadata.cjs`: fails on the decorators SWC cannot compile like tsc (see the SWC convention under <<Project layout>>); `--fix` adds the missing `type`
-| `pnpm check` | lint + typecheck + `check:swc` + unit tests
-| `make check` | `pnpm check` plus the e2e tests
-|===
+| Command | What it does |
+| --- | --- |
+| `pnpm start:dev` / `pnpm start:debug` | Nest in watch mode (with the inspector for `start:debug`) |
+| `pnpm build` | SWC build to `dist/`, without type checking |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm lint` / `pnpm lint:fix` | ESLint (typed `typescript-eslint` + Prettier) over `src` and `test` |
+| `pnpm format` | Prettier over `src` and `test` |
+| `pnpm test` / `pnpm test:watch` | unit tests (`test/unit`) |
+| `pnpm test:cov` | unit and e2e tests with v8 coverage in `coverage/`; the thresholds of `vitest.config.ts` count both (what CI runs) |
+| `pnpm test:e2e` | one file per resource booting `AppModule` against mongodb-memory-server, with RS256 tokens checked against a local JWKS (`test/e2e/support`); only the Kafka producer is replaced |
+| `pnpm check:swc` | `scripts/check-swc-metadata.cjs`: fails on the decorators SWC cannot compile like tsc (see the SWC convention under [Project layout](#project-layout)); `--fix` adds the missing `type` |
+| `pnpm check` | lint + typecheck + `check:swc` + unit tests |
+| `make check` | `pnpm check` plus the e2e tests |
+| `pnpm openapi:export` / `make contract-export` | builds and writes the OpenAPI contract to `docs/apis/provided/rmu-api-core-v1.yaml`, without starting the service or connecting to anything |
+| `pnpm openapi:check` / `make contract-check` | fails when that file differs from what the code generates (CI runs it) |
+| `pnpm openapi:lint` / `make contract-lint` | validates that file with Spectral and the rules of `.spectral.yaml` |
 
 Tests run on Vitest with SWC (`vitest.config.ts`, projects `unit` and `e2e`). The first `test:e2e` run downloads a
 `mongod` binary to `~/.cache/mongodb-binaries`, once, in the `globalSetup` of the e2e project
@@ -115,9 +109,9 @@ fails on any non-2xx answer (default `http://localhost:3001`; through the gatewa
 pnpm skips the install scripts of `@scarf/scarf`, `@swc/core` and `mongodb-memory-server` (`pnpm.ignoredBuiltDependencies`):
 none of them is needed, and mongodb-memory-server downloads `mongod` on first use.
 
-=== Project layout
+### Project layout
 
-----
+```
 src/
   main.ts                  bootstrap only: HTTP setup, OpenAPI, Kafka transport; a failed start exits with code 1
   bootstrap/               HTTP setup (trust proxy, helmet, CORS, validation, error filter), logger levels, OpenAPI
@@ -149,7 +143,7 @@ test/unit/domain/<feature>/  unit tests of each feature
 test/unit/shared/            unit tests of the shared module
 test/e2e/<resource>.e2e-spec.ts  the whole application against mongodb-memory-server, one file per resource
 test/e2e/support/            local JWKS and tokens, startApp(), request body fixtures
-----
+```
 
 Conventions:
 
@@ -209,7 +203,7 @@ Conventions:
     by `RealmsModule`): 400 if the realm does not exist, 403 if it belongs to someone else;
   * skill categories are a catalog without owner: only `rmu-admin` creates them, a check that lives in the handler.
 
-=== Rulebook data
+### Rulebook data
 
 The numbers of the rulebook tables are not in this repository (it is public). `healing-tables` and
 `psychology-tables` read one document (`_id: core-law`) from the collections of the same name, and they answer 404
@@ -241,13 +235,13 @@ data/scripts/run.sh data/scripts/import-skill-difficulties.js data/character-com
 - `specializationOptional` on a skill means the specialization may be left empty (the crafting skills); without it, a
   skill with a `specialization` category needs one.
 
-=== HTTP contract
+### HTTP contract
 
 - **Validation:** the global `ValidationPipe` uses `whitelist`, so unknown body fields are dropped without an error
   (no `forbidNonWhitelisted`). A client sending extra fields, like the `owner` of an entity, is not rejected; the field
   is ignored.
 - **Search:** `q` is RSQL (`==`, `!=`, `<`, `<=`, `>`, `>=`, `=in=`, `=out=`, `=re=`, `;` for and, `,` for or). `=re=` is a case-insensitive
-  *contains* over the literal text, not a regular expression: the value is escaped, so `name=re=fire` finds
+  **contains** over the literal text, not a regular expression: the value is escaped, so `name=re=fire` finds
   `Fireball` but `name=re=^Fire` looks for the characters `^Fire` and finds nothing.
 - **Paging:** `size` goes up to 100 (`PagedQueryDto`). Skills, skill categories, enumerations and traits, which the
   clients load whole, accept up to 1000 (`CatalogPagedQueryDto`).
@@ -264,10 +258,24 @@ data/scripts/run.sh data/scripts/import-skill-difficulties.js data/character-com
   moved on, the answer is 409 `version-conflict` and nothing changes. Without it, the update is applied to the current
   version (image changes do that). Documents stored before versions existed count as version 0. A `PATCH` that leaves
   the entity as it was answers 200 with the stored entity, the same `version` and no event.
+- **Created entities:** a `POST` that creates an entity answers 201 with `Location`, the address of the new entity as
+  a reference relative to the address of the request (`races/<id>` for `POST /v1/races`), because the gateway serves
+  the API under a prefix it strips. `@ApiCreated(Dto)` documents the response and sends the header.
 - **Request limit:** `RMU_THROTTLE_LIMIT` requests per client IP and `RMU_THROTTLE_TTL_MS` window (429 with
   `Retry-After`); `/v1/health` and the Kafka handlers are never limited.
 
-== Docker
+## API and contracts
+
+The contract of the API is [docs/apis/provided/rmu-api-core-v1.yaml](docs/apis/provided/rmu-api-core-v1.yaml). It is
+generated from the controllers and DTOs: after changing them, run `make contract-export` and commit the result. A
+running service also serves it at `/api-spec`, with the Swagger UI at `/api-docs`.
+
+## Documentation
+
+Architecture, configuration, security, testing and deployment: [docs/](docs/index.md). `make help` lists the Makefile
+targets.
+
+## Docker
 
 `make docker-build` builds `labcabrera/rmu-api-core:latest` and `make docker-run` runs it on the `rmu-network` Docker
 network (needs `.env.docker`, copied from `.env.docker.example`). The image (`node:24-bookworm-slim`, pnpm through
@@ -280,42 +288,38 @@ platform, and `supportedArchitectures` makes pnpm install the optional native bi
 
 The whole stack (APIs, MFEs, gateway, infrastructure) runs from the Compose files of rmu-platform.
 
-== Releases
+## Releases
 
 `make create-release` runs semantic-release from a clean `develop`: it merges into `master`, derives the version from the
 Conventional Commits (force one with `RELEASE_BUMP=patch|minor|major`), tags it without `v`, updates `CHANGELOG.md`, and
 bumps `develop` to the next `-SNAPSHOT`. Commit messages are checked by commitlint in a husky hook.
 
-== API template
+## API template
 
 `rmu-api-core` is the reference for the other NestJS APIs (spec 014). To bring an API to the same platform, copy these
 files and adapt names, ports and the Mongo variable:
 
-[cols="1,3"]
-|===
-| File | What it sets
+| File | What it sets |
+| --- | --- |
+| `Dockerfile`, `.dockerignore` | `node:24-bookworm-slim`, pnpm through corepack, build and production dependencies on the builder's platform, `node` user, `HEALTHCHECK` on `/v1/health`, `--enable-source-maps` |
+| `nest-cli.json`, `.swcrc` | SWC builder (`stripLeadingPaths`, decorator metadata, ES modules), no type check during the build |
+| `tsconfig.json`, `tsconfig.build.json` | `nodenext`, ES2024, `strict`, `verbatimModuleSyntax`, no declarations, build info in `node_modules/.cache` |
+| `vitest.config.ts` | Vitest + `unplugin-swc`, `unit` and `e2e` projects, v8 coverage |
+| `eslint.config.mjs` | typed `typescript-eslint`, Prettier, ESM, Vitest globals, `no-unsafe-*` as errors |
+| `package.json`, `pnpm-lock.yaml` | `"type": "module"`, `engines.node >=24`, `packageManager` (pnpm), `pnpm.ignoredBuiltDependencies`, scripts `build`, `typecheck`, `lint`, `lint:fix`, `test`, `test:cov`, `test:e2e`, `check`, `start:prod` |
+| `commitlint.config.cjs`, `release.config.cjs` | CommonJS configs in an ESM package |
+| `.github/workflows/ci.yml` | pnpm install, lint, typecheck, `check:swc`, unit, e2e and build on Node 24, plus a `docker build` without push |
+| `scripts/check-swc-metadata.cjs` | the SWC decorator check (`pnpm check:swc`) |
+| `test/e2e/support/mongod-binary.ts` | `globalSetup` of the e2e project: downloads `mongod` once before the files |
+| `src/main.ts`, `src/bootstrap/`, `src/config/env.schema.ts` | short bootstrap with shutdown hooks, logger levels, OpenAPI and the Joi schema |
+| `src/modules/shared/` | JWT strategy and guard, `AuthModule`, `DomainEventPublisher`, `RsqlParser`, `@CurrentUser()`, `@ApiErrors()`, `BaseAggregateRoot` (`#storedVersion`, `hasChanges()`), `MongoBaseRepository` and the conventions under [Project layout](#project-layout) (Symbol DI tokens, file names) |
+| `test/e2e/app.e2e-spec.ts`, `scripts/smoke.sh` | smoke test with `mongodb-memory-server`, and the same calls against a running API with a real token |
 
-| `Dockerfile`, `.dockerignore` | `node:24-bookworm-slim`, pnpm through corepack, build and production dependencies on the builder's platform, `node` user, `HEALTHCHECK` on `/v1/health`, `--enable-source-maps`
-| `nest-cli.json`, `.swcrc` | SWC builder (`stripLeadingPaths`, decorator metadata, ES modules), no type check during the build
-| `tsconfig.json`, `tsconfig.build.json` | `nodenext`, ES2024, `strict`, `verbatimModuleSyntax`, no declarations, build info in `node_modules/.cache`
-| `vitest.config.ts` | Vitest + `unplugin-swc`, `unit` and `e2e` projects, v8 coverage
-| `eslint.config.mjs` | typed `typescript-eslint`, Prettier, ESM, Vitest globals, `no-unsafe-*` as errors
-| `package.json`, `pnpm-lock.yaml` | `"type": "module"`, `engines.node >=24`, `packageManager` (pnpm), `pnpm.ignoredBuiltDependencies`, scripts `build`, `typecheck`, `lint`, `lint:fix`, `test`, `test:cov`, `test:e2e`, `check`, `start:prod`
-| `commitlint.config.cjs`, `release.config.cjs` | CommonJS configs in an ESM package
-| `.github/workflows/ci.yml` | pnpm install, lint, typecheck, `check:swc`, unit, e2e and build on Node 24, plus a `docker build` without push
-| `scripts/check-swc-metadata.cjs` | the SWC decorator check (`pnpm check:swc`)
-| `test/e2e/support/mongod-binary.ts` | `globalSetup` of the e2e project: downloads `mongod` once before the files
-| `src/main.ts`, `src/bootstrap/`, `src/config/env.schema.ts` | short bootstrap with shutdown hooks, logger levels, OpenAPI and the Joi schema
-| `src/modules/shared/` | JWT strategy and guard, `AuthModule`, `DomainEventPublisher`, `RsqlParser`, `@CurrentUser()`, `@ApiErrors()`, `BaseAggregateRoot` (`#storedVersion`, `hasChanges()`), `MongoBaseRepository` and the conventions under <<Project layout>> (Symbol DI tokens, file names)
-| `test/e2e/app.e2e-spec.ts`, `scripts/smoke.sh` | smoke test with `mongodb-memory-server`, and the same calls against a running API with a real token
-|===
-
-Run the API with `init: true` in compose. The SWC caveats under <<Project layout>> apply to every API: an explicit
+Run the API with `init: true` in compose. The SWC caveats under [Project layout](#project-layout) apply to every API: an explicit
 `type: String` for string union aliases in `@ApiProperty`/`@Prop`, and no bare `@Inject()`; `pnpm check:swc` finds
 both.
 
-Core calls no other API, so it has no HTTP client. The APIs that do (items, strategic, tactical, users) share two files
-that are not in core:
+The APIs that call other APIs (core, items, strategic, tactical, users) share two files:
 
 - `shared/infrastructure/http/http-client.ts`: `fetch` with a timeout (`RMU_HTTP_TIMEOUT_MS`, 10000 by default). A
   timeout is a 504 `upstream-timeout`, a network failure a 502, an upstream 400/422 a 400 and an upstream 404/5xx a 502,
@@ -325,7 +329,7 @@ that are not in core:
   credentials, cached until it expires, with `rmu-admin`); tactical forwards the caller's own token instead while it
   handles an HTTP request, so the other API checks that user's permissions.
 
-== Contributing
+## Contributing
 
 If you want to contribute:
 

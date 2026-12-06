@@ -1,20 +1,21 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsString, IsOptional, ValidateIf } from 'class-validator';
 import { CreateEnumerationCommand } from '../../../application/cqrs/commands/create-enumeration.command.js';
 import { ENUMERATION_CATEGORIES, type EnumerationCategory } from '../../../domain/value-objects/enumeration-category.vo.js';
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create an enumeration.' })
 export class CreateEnumerationDto {
-  @ApiProperty({ description: 'Name as the user writes it', example: 'Black Speech', required: false })
+  @ApiProperty({ description: 'Name as the user writes it', examples: ['Black Speech'], required: false })
   @ValidateIf((dto: CreateEnumerationDto) => !dto.key || dto.name !== undefined)
   @IsString()
   @IsNotEmpty()
   name?: string;
 
   @ApiProperty({
-    description: 'Key; normalized to kebab-case (spec 050). Derived from the name when missing',
-    example: 'black-speech',
+    description: 'Key; normalized to kebab-case. Derived from the name when missing',
+    examples: ['black-speech'],
     required: false,
   })
   @ValidateIf((dto: CreateEnumerationDto) => !dto.name || dto.key !== undefined)
@@ -24,7 +25,7 @@ export class CreateEnumerationDto {
 
   @ApiProperty({
     description: 'Enumeration category',
-    example: 'animal',
+    examples: ['animal'],
     enum: ENUMERATION_CATEGORIES,
     enumName: 'EnumerationCategory',
     required: true,
@@ -33,22 +34,27 @@ export class CreateEnumerationDto {
   @IsNotEmpty()
   category: EnumerationCategory;
 
-  @ApiProperty({ type: String, description: 'Optional realm id for the enumeration', example: 'realm-123', required: false })
+  @ApiProperty({ type: String, description: 'Optional realm id for the enumeration', examples: ['realm-123'], required: false })
   @IsString()
   @IsOptional()
   realmId?: string | null;
 
-  @ApiProperty({ type: String, description: 'Description', example: 'A large hoofed mammal', required: false })
+  @ApiProperty({ type: String, description: 'Explanation of the value', examples: ['A large hoofed mammal'], required: false })
   @IsString()
   @IsOptional()
   description?: string | null;
 
-  @ApiProperty({ type: String, description: 'Image URL', example: 'https://example.com/horse.png', required: false })
+  @ApiProperty({
+    type: String,
+    description: 'Address of the image of the value',
+    examples: ['https://example.com/horse.png'],
+    required: false,
+  })
   @IsString()
   @IsOptional()
   imageUrl?: string | null;
 
-  @ApiProperty({ type: String, description: 'Access type of the skill', example: 'public' })
+  @ApiProperty({ type: String, description: 'Access type of the skill', examples: ['public'] })
   @IsIn(ACCESS_TYPES)
   accessType: AccessType;
 
@@ -56,7 +62,7 @@ export class CreateEnumerationDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, only an admin sets it) or user. Missing on create means user',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

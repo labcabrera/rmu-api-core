@@ -22,7 +22,7 @@ export class FightingStylesController {
     summary: 'Get the fighting styles',
     description: 'Fighting styles with their abilities, rank costs and requirements. Requires Core Law access.',
   })
-  @ApiOkResponse({ type: FightingStylesDto, description: 'Success' })
+  @ApiOkResponse({ type: FightingStylesDto, description: 'The fighting styles and their abilities' })
   @ApiErrors({ 403: 'The user has no Core Law access', 404: 'The fighting styles have not been imported' })
   async getFightingStyles(@CurrentUser() user: AuthenticatedUser): Promise<FightingStylesDto> {
     const query = new GetFightingStylesQuery(user.id, user.roles);

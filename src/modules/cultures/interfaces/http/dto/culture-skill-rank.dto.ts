@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ArrayNotEmpty, IsArray, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Min } from 'class-validator';
 import {
   CULTURE_REGIONS,
@@ -13,12 +13,13 @@ import type { CultureRegion, CultureSkillRankType } from '../../../domain/value-
  * 'skill' (skillId, optional specialization), 'skill-choice' (skillIds), 'category-pool' (categoryIds),
  * 'languages' (no skill fields) and 'region' (skillId and region).
  */
+@ApiSchema({ description: 'An entry of the skill ranks a culture gives: ranks in a skill, or ranks to spread among several.' })
 export class CultureSkillRankDto {
-  @ApiProperty({ description: 'Entry type', enum: CULTURE_SKILL_RANK_TYPES, example: 'skill' })
+  @ApiProperty({ description: 'What the entry gives ranks in', enum: CULTURE_SKILL_RANK_TYPES, examples: ['skill'] })
   @IsIn(CULTURE_SKILL_RANK_TYPES)
   type: CultureSkillRankType;
 
-  @ApiProperty({ description: "Skill identifier. Required for 'skill' and 'region'", required: false, example: 'body-development' })
+  @ApiProperty({ description: "Skill identifier. Required for 'skill' and 'region'", required: false, examples: ['body-development'] })
   @IsString()
   @IsNotEmpty()
   @IsOptional()
@@ -28,7 +29,7 @@ export class CultureSkillRankDto {
     description: "Skills to choose from. Required for 'skill-choice'; the player picks the specialization",
     required: false,
     type: [String],
-    example: ['skill-a', 'skill-b'],
+    examples: [['skill-a', 'skill-b']],
   })
   @IsArray()
   @ArrayNotEmpty()
@@ -36,7 +37,7 @@ export class CultureSkillRankDto {
   @IsOptional()
   skillIds?: string[];
 
-  @ApiProperty({ description: "Fixed specialization. Only for 'skill'", required: false, example: 'blade' })
+  @ApiProperty({ description: "Fixed specialization. Only for 'skill'", required: false, examples: ['blade'] })
   @IsString()
   @IsOptional()
   specialization?: string;
@@ -45,7 +46,7 @@ export class CultureSkillRankDto {
     description: "Skill categories the ranks can be spread over. Required for 'category-pool'",
     required: false,
     type: [String],
-    example: ['crafting', 'vocation'],
+    examples: [['crafting', 'vocation']],
   })
   @IsArray()
   @ArrayNotEmpty()
@@ -53,12 +54,12 @@ export class CultureSkillRankDto {
   @IsOptional()
   categoryIds?: string[];
 
-  @ApiProperty({ description: 'Ranks given by the entry (greater than 0)', example: 2 })
+  @ApiProperty({ description: 'Ranks given by the entry (greater than 0)', examples: [2] })
   @IsInt()
   @Min(1)
   ranks: number;
 
-  @ApiProperty({ description: 'Maximum ranks per skill when spreading the ranks (greater than 0)', required: false, example: 2 })
+  @ApiProperty({ description: 'Maximum ranks per skill when spreading the ranks (greater than 0)', required: false, examples: [2] })
   @IsInt()
   @Min(1)
   @IsOptional()

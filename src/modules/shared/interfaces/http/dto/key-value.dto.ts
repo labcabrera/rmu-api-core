@@ -1,14 +1,15 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
 import { KeyValue } from '../../../domain/entities/key-value.js';
 
+@ApiSchema({ description: 'A named number.' })
 export class KeyValueDto {
-  @ApiProperty({ description: 'Key code', example: 'foo' })
+  @ApiProperty({ description: 'Key that names the value', examples: ['foo'] })
   @IsString()
   @IsNotEmpty()
   key: string;
 
-  @ApiProperty({ description: 'Value', example: 0 })
+  @ApiProperty({ description: 'The number', examples: [0] })
   @IsNumber()
   value: number;
 

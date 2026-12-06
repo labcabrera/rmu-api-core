@@ -21,7 +21,7 @@ export class HealingTablesController {
     summary: 'Get the healing tables',
     description: 'Recovery days, severity, type of healing modifiers and permanent injury tables. Requires Core Law access.',
   })
-  @ApiOkResponse({ type: HealingTablesDto, description: 'Success' })
+  @ApiOkResponse({ type: HealingTablesDto, description: 'The healing tables' })
   @ApiErrors({ 403: 'The user has no Core Law access', 404: 'The healing tables have not been imported' })
   async getHealingTables(@CurrentUser() user: AuthenticatedUser): Promise<HealingTablesDto> {
     const query = new GetHealingTablesQuery(user.id, user.roles);
