@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { SHARE_LEVELS, type EntityShare, type ShareLevel } from '../../../domain/entities/entity-share.js';
 
 /** One access given by the owner of an entity (spec 069). */
+@ApiSchema({ description: 'A user an entity is shared with, and the level given.' })
 export class EntityShareDto {
   @ApiProperty({ description: 'User the entity is shared with', examples: ['7b1c…'] })
   userId: string;

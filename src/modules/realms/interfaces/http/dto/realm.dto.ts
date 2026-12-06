@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Realm } from '../../../domain/aggregates/realm.js';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
@@ -9,6 +9,7 @@ import { EntityShareDto } from '../../../../shared/interfaces/http/dto/entity-sh
 /** What the caller can do with the entity (spec 069). A response never carries 'none'. */
 export const RESPONSE_ACCESS_LEVELS = ['read', 'write', 'manage'] as const;
 
+@ApiSchema({ description: 'A game world.' })
 export class RealmDto {
   @ApiProperty({ description: 'Unique identifier for the realm', examples: ['lotr'] })
   id: string;
@@ -34,7 +35,7 @@ export class RealmDto {
   @ApiProperty({ description: 'Owner of the realm', examples: ['user123'] })
   owner: string;
 
-  @ApiProperty({ type: String, description: 'Access type', examples: ['public'] })
+  @ApiProperty({ type: String, description: 'Who reads it: public (every signed-in user) or private (its owner)', examples: ['public'] })
   accessType: AccessType;
 
   @ApiProperty({
@@ -78,15 +79,16 @@ export class RealmDto {
   }
 }
 
+@ApiSchema({ description: 'A page of realms.' })
 export class RealmPageDto {
   @ApiProperty({
     type: [RealmDto],
-    description: 'Realms',
+    description: 'Realms of the page',
   })
   content: RealmDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

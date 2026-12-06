@@ -1,8 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ACCESS_LEVELS, type AccessLevel } from '../../../../shared/domain/services/entity-access.js';
 
+@ApiSchema({ description: 'The access a user has to a realm.' })
 export class RealmAccessDto {
-  @ApiProperty({ description: 'Realm id' })
+  @ApiProperty({ description: 'Identifier of the realm' })
   realmId: string;
 
   @ApiProperty({ description: 'User the access is about' })

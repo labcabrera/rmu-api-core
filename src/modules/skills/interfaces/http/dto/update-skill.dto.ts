@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsOptional, IsString, ValidateNested, IsInt, Min, IsIn } from 'class-validator';
 import { ManeuverProfileDto } from '../../../../skill-categories/interfaces/http/dto/maneuver-profile.dto.js';
@@ -7,6 +7,7 @@ import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entitie
 import { UpdateSkillCommand } from '../../../application/cqrs/commands/update-skill.command.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a skill to change. A missing field keeps its value.' })
 export class UpdateSkillDto {
   @ApiProperty({ type: String, description: 'Category identifier of the skill', examples: ['animal'], required: false })
   @IsString()

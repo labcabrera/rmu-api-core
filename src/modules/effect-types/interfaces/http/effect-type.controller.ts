@@ -62,7 +62,7 @@ export class EffectTypeController {
     description: 'Creates a type of effect. Only an administrator creates a system one.',
     summary: 'Create effect type',
   })
-  @ApiCreated(EffectTypeDto)
+  @ApiCreated(EffectTypeDto, 'The type of effect created')
   @ApiErrors({ 403: FORBIDDEN_CREATE })
   async create(@Body() dto: CreateEffectTypeDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -92,7 +92,7 @@ export class EffectTypeController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiNoContentResponse({ description: 'The type of effect is deleted' })
   @ApiParam({ name: 'id', description: 'Identifier of the type of effect' })
   @ApiOperation({
     operationId: 'deleteEffectType',

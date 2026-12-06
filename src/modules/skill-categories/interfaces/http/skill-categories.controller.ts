@@ -59,7 +59,7 @@ export class SkillCategoryController {
     description: 'Creates a skill category. The identifier is part of the request and must not exist yet.',
     summary: 'Create a new skill category',
   })
-  @ApiCreated(SkillCategoryDto)
+  @ApiCreated(SkillCategoryDto, 'The skill category created')
   @ApiErrors({
     400: 'Bad request, invalid data',
     403: 'Only an admin creates skill categories',

@@ -1,5 +1,5 @@
 import { type AccessLevel } from '../../../../shared/domain/services/entity-access.js';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Race } from '../../../domain/aggregates/race.js';
 import { RaceResistancesDto } from './race-resistances.dto.js';
 import { RaceStatsDto } from './race-stats.dto.js';
@@ -10,6 +10,7 @@ import type { AccessType } from '../../../../shared/domain/entities/access-type.
 import { RaceSkillBonusDto } from './race-skill-bonus.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'A race of a realm, with its statistics, traits and skill bonuses.' })
 export class RaceDto {
   @ApiProperty({ description: 'Unique identifier for the race', examples: ['elf'] })
   id: string;
@@ -23,7 +24,7 @@ export class RaceDto {
   @ApiProperty({ description: 'Archetype of the race', examples: ['wood-elf'] })
   archetype: string;
 
-  @ApiProperty({ description: 'Realm identifier', examples: ['lotr'] })
+  @ApiProperty({ description: 'Identifier of the realm the race belongs to', examples: ['lotr'] })
   realmId: string;
 
   @ApiProperty({ description: 'Size of the race', examples: ['Medium'] })
@@ -82,10 +83,10 @@ export class RaceDto {
   })
   imageUrl: string | null;
 
-  @ApiProperty({ description: 'Owner identifier', examples: ['user123'] })
+  @ApiProperty({ description: 'Identifier of the user who owns it', examples: ['user123'] })
   owner: string;
 
-  @ApiProperty({ type: String, description: 'Access type', required: true })
+  @ApiProperty({ type: String, description: 'Who reads it: public (every signed-in user) or private (its owner)', required: true })
   accessType: AccessType;
 
   @ApiProperty({
@@ -136,15 +137,16 @@ export class RaceDto {
   }
 }
 
+@ApiSchema({ description: 'A page of races.' })
 export class RacePageDto {
   @ApiProperty({
     type: [RaceDto],
-    description: 'Races',
+    description: 'Races of the page',
   })
   content: RaceDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

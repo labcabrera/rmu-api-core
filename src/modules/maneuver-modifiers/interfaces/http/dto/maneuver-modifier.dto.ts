@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
@@ -8,8 +8,9 @@ import { MANEUVER_MODIFIER_CONTEXTS, MANEUVER_MODIFIER_TYPES } from '../../../do
 import type { ManeuverModifierContext, ManeuverModifierType } from '../../../domain/value-objects/maneuver-modifier-type.vo.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'One of the options of a modifier of type choice.' })
 export class ManeuverModifierOptionDto {
-  @ApiProperty({ description: 'Option key', examples: ['option-a'] })
+  @ApiProperty({ description: 'Key of the option, unique within the modifier', examples: ['option-a'] })
   @IsString()
   @IsNotEmpty()
   key: string;
@@ -19,6 +20,7 @@ export class ManeuverModifierOptionDto {
   value: number;
 }
 
+@ApiSchema({ description: 'The maneuvers a modifier applies to.' })
 export class ManeuverModifierScopeDto {
   @ApiProperty({ description: 'Skills the modifier applies to', examples: [['some-skill']], required: false })
   @IsArray()
@@ -44,8 +46,9 @@ export class ManeuverModifierScopeDto {
   contexts?: ManeuverModifierContext[];
 }
 
+@ApiSchema({ description: 'A modifier that may apply to a maneuver roll.' })
 export class ManeuverModifierDto {
-  @ApiProperty({ description: 'Identifier', examples: ['0f0e3c1a-2b7c-4c1e-9f62-3f1d2c3b4a5d'] })
+  @ApiProperty({ description: 'Identifier of the modifier', examples: ['0f0e3c1a-2b7c-4c1e-9f62-3f1d2c3b4a5d'] })
   id: string;
 
   @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
@@ -124,11 +127,12 @@ export class ManeuverModifierDto {
   }
 }
 
+@ApiSchema({ description: 'A page of maneuver modifiers.' })
 export class ManeuverModifierPageDto {
   @ApiProperty({ type: [ManeuverModifierDto], description: 'Maneuver modifiers of the page' })
   content: ManeuverModifierDto[];
 
-  @ApiProperty({ type: PaginationDto, description: 'Pagination information' })
+  @ApiProperty({ type: PaginationDto, description: 'Position of the page within the results' })
   pagination: PaginationDto;
 }
 

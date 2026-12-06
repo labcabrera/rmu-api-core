@@ -1,6 +1,7 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNumber } from 'class-validator';
 
+@ApiSchema({ description: 'Bonuses of a race to each stat.' })
 export class RaceStatsDto {
   @ApiProperty({ description: 'Agility bonus', examples: [5] })
   @IsNumber()
@@ -14,15 +15,15 @@ export class RaceStatsDto {
   @IsNumber()
   em: number;
 
-  @ApiProperty({ description: 'Intelligence bonus', examples: [5] })
+  @ApiProperty({ description: 'Intuition bonus', examples: [5] })
   @IsNumber()
   in: number;
 
-  @ApiProperty({ description: 'Mental endurance bonus', examples: [0] })
+  @ApiProperty({ description: 'Memory bonus', examples: [0] })
   @IsNumber()
   me: number;
 
-  @ApiProperty({ description: 'Physical prowess bonus', examples: [5] })
+  @ApiProperty({ description: 'Presence bonus', examples: [5] })
   @IsNumber()
   pr: number;
 
@@ -30,11 +31,11 @@ export class RaceStatsDto {
   @IsNumber()
   qu: number;
 
-  @ApiProperty({ description: 'Resistance bonus', examples: [5] })
+  @ApiProperty({ description: 'Reasoning bonus', examples: [5] })
   @IsNumber()
   re: number;
 
-  @ApiProperty({ description: 'Stealth bonus', examples: [5] })
+  @ApiProperty({ description: 'Self discipline bonus', examples: [5] })
   @IsNumber()
   sd: number;
 

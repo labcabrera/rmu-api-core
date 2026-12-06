@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ArrayNotEmpty, IsArray, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Min } from 'class-validator';
 import {
   CULTURE_REGIONS,
@@ -13,8 +13,9 @@ import type { CultureRegion, CultureSkillRankType } from '../../../domain/value-
  * 'skill' (skillId, optional specialization), 'skill-choice' (skillIds), 'category-pool' (categoryIds),
  * 'languages' (no skill fields) and 'region' (skillId and region).
  */
+@ApiSchema({ description: 'An entry of the skill ranks a culture gives: ranks in a skill, or ranks to spread among several.' })
 export class CultureSkillRankDto {
-  @ApiProperty({ description: 'Entry type', enum: CULTURE_SKILL_RANK_TYPES, examples: ['skill'] })
+  @ApiProperty({ description: 'What the entry gives ranks in', enum: CULTURE_SKILL_RANK_TYPES, examples: ['skill'] })
   @IsIn(CULTURE_SKILL_RANK_TYPES)
   type: CultureSkillRankType;
 

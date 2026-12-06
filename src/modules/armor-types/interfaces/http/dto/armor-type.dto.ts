@@ -1,6 +1,7 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import type { ArmorType } from '../../../domain/entities/armor-type.js';
 
+@ApiSchema({ description: 'An armor type, with its penalties.' })
 export class ArmorTypeDto {
   @ApiProperty({ description: 'Unique identifier of the armor type', examples: [3] })
   id: number;

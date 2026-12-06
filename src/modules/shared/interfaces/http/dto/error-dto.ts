@@ -1,10 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 
+@ApiSchema({ description: 'Body of every error response.' })
 export class ErrorDto {
   @ApiProperty({ description: 'HTTP status code', examples: [404] })
   statusCode: number;
 
-  @ApiProperty({ description: 'Error class', examples: ['NotFoundError'] })
+  @ApiProperty({ description: 'Name of the kind of error', examples: ['NotFoundError'] })
   error: string;
 
   @ApiProperty({
@@ -21,9 +22,9 @@ export class ErrorDto {
   })
   message: string | string[];
 
-  @ApiProperty({ description: 'Timestamp', examples: ['2023-01-01T00:00:00Z'] })
+  @ApiProperty({ description: 'When the error happened, as an ISO 8601 date and time', examples: ['2023-01-01T00:00:00Z'] })
   timestamp: string;
 
-  @ApiProperty({ description: 'Request path', examples: ['/v1/races/1'] })
+  @ApiProperty({ description: 'Path of the request, without the query string', examples: ['/v1/races/1'] })
   path: string;
 }

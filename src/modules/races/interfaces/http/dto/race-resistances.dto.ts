@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNumber } from 'class-validator';
 import { RaceResistances } from '../../../domain/value-objects/race-resistances.vo.js';
 
+@ApiSchema({ description: 'Bonuses of a race to each resistance roll.' })
 export class RaceResistancesDto {
   @ApiProperty({ description: 'Channeling resistance', examples: [0] })
   @IsNumber()

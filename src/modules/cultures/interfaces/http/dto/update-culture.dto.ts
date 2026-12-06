@@ -1,11 +1,12 @@
 import { IsArray, IsOptional, IsString, ValidateNested, IsInt, Min, IsIn, IsNotEmpty, ValidateIf } from 'class-validator';
 import { Type } from 'class-transformer';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { UpdateCultureCommand } from '../../../application/cqrs/commands/update-culture.command.js';
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { CultureSkillRankDto } from './culture-skill-rank.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a culture to change. A missing field keeps its value.' })
 export class UpdateCultureDto {
   @ApiProperty({ description: 'Name of the culture', examples: ['Nomad'], required: false })
   // Absent keeps the name; null or '' is a 400 (a name cannot be cleared).
@@ -24,7 +25,12 @@ export class UpdateCultureDto {
   @IsOptional()
   imageUrl?: string;
 
-  @ApiProperty({ type: String, description: 'Access type', required: false, examples: ['private'] })
+  @ApiProperty({
+    type: String,
+    description: 'Who reads it: public (every signed-in user) or private (its owner)',
+    required: false,
+    examples: ['private'],
+  })
   @IsIn(ACCESS_TYPES)
   @IsOptional()
   accessType?: AccessType;

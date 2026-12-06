@@ -1,6 +1,7 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNumber } from 'class-validator';
 
+@ApiSchema({ description: 'A value that differs between male and female characters.' })
 export class SexBasedAttributeDto {
   @ApiProperty({ description: 'Average height for males', examples: [180] })
   @IsNumber()

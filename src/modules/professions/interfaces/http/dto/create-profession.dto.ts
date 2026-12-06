@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ProfessionSkillCostsDto } from './profession-skill-cost.dto.js';
 import { CreateProfessionCommand } from '../../../application/cqrs/commands/create-profession.command.js';
 import { IsArray, IsObject, IsOptional, IsString, IsIn, IsInt, Min, ValidateNested } from 'class-validator';
@@ -8,8 +8,9 @@ import type { ProfessionArchetype } from '../../../domain/value-objects/professi
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create a profession.' })
 export class CreateProfessionDto {
-  @ApiProperty({ description: 'Profession ID', examples: ['warrior'] })
+  @ApiProperty({ description: 'Identifier of the profession, unique', examples: ['warrior'] })
   @IsString()
   id: string;
 
@@ -48,7 +49,12 @@ export class CreateProfessionDto {
   @IsOptional()
   imageUrl?: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Access type', required: true, examples: ['public'] })
+  @ApiProperty({
+    type: String,
+    description: 'Who reads it: public (every signed-in user) or private (its owner)',
+    required: true,
+    examples: ['public'],
+  })
   @IsIn(ACCESS_TYPES)
   accessType: AccessType;
 

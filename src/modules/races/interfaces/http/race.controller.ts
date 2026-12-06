@@ -87,7 +87,7 @@ export class RaceController {
     description: 'Creates a race in a realm the user can change. Only an administrator creates a system one.',
     summary: 'Create a new race',
   })
-  @ApiCreated(RaceDto)
+  @ApiCreated(RaceDto, 'The race created')
   @ApiErrors({
     400: 'Bad request, invalid data or unknown realm',
     403: `${FORBIDDEN_CREATE}, or no permission to change the realm`,
@@ -129,7 +129,7 @@ export class RaceController {
       'Changes a race. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. It may be done by who changes its realm, and only by an administrator when it is a system entity.',
     summary: 'Update race by id',
   })
-  @ApiOkResponse({ type: RaceDto, description: 'Success' })
+  @ApiOkResponse({ type: RaceDto, description: 'The race after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CHANGE, 404: 'Race not found' })
   async updateSettings(@Param('id') id: string, @Body() updateRaceDto: UpdateRaceDto, @CurrentUser() user: AuthenticatedUser) {
     const userId = user.id;
@@ -141,7 +141,7 @@ export class RaceController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiNoContentResponse({ description: 'The race is deleted' })
   @ApiParam({ name: 'id', description: 'Identifier of the race' })
   @ApiOperation({
     operationId: 'deleteRace',
@@ -164,7 +164,7 @@ export class RaceController {
     description: 'Adds a trait to the race and returns the race. It may be done by who changes the race.',
     summary: 'Add a trait to a race',
   })
-  @ApiOkResponse({ type: RaceDto, description: 'Success' })
+  @ApiOkResponse({ type: RaceDto, description: 'The race with the trait added' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CHANGE, 409: 'Conflict, race already exists' })
   async addTrait(@Param('id') id: string, @Body() addRaceTraitDto: AddRaceTraitDto, @CurrentUser() user: AuthenticatedUser) {
     const userId = user.id;
@@ -182,7 +182,7 @@ export class RaceController {
     description: 'Adds a bonus to a skill to the race and returns the race. It may be done by who changes the race.',
     summary: 'Add a skill bonus to a race',
   })
-  @ApiOkResponse({ type: RaceDto, description: 'Success' })
+  @ApiOkResponse({ type: RaceDto, description: 'The race with the skill bonus added' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CHANGE, 409: 'Conflict, race already exists' })
   async addSkillBonus(@Param('id') id: string, @Body() dto: AddRaceSkillBonusDto, @CurrentUser() user: AuthenticatedUser) {
     const userId = user.id;
@@ -201,7 +201,7 @@ export class RaceController {
     description: 'Removes a trait from the race and returns the race. It may be done by who changes the race.',
     summary: 'Remove a trait from a race',
   })
-  @ApiOkResponse({ type: RaceDto, description: 'Success' })
+  @ApiOkResponse({ type: RaceDto, description: 'The race without the trait' })
   @ApiErrors({ 403: FORBIDDEN_CHANGE, 404: 'Race or trait not found' })
   async removeTrait(@Param('id') id: string, @Param('traitId') traitId: string, @CurrentUser() user: AuthenticatedUser) {
     const userId = user.id;
@@ -220,7 +220,7 @@ export class RaceController {
     description: 'Removes the bonus to a skill from the race and returns the race. It may be done by who changes the race.',
     summary: 'Remove a skill bonus from a race',
   })
-  @ApiOkResponse({ type: RaceDto, description: 'Success' })
+  @ApiOkResponse({ type: RaceDto, description: 'The race without the skill bonus' })
   @ApiErrors({ 403: FORBIDDEN_CHANGE, 404: 'Race or skill bonus not found' })
   async removeSkillBonus(
     @Param('id') id: string,

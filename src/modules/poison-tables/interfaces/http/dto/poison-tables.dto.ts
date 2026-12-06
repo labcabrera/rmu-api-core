@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import {
   POISON_CATEGORIES,
   POISON_CONDITIONS,
@@ -11,6 +11,7 @@ import {
   type TimeUnit,
 } from '../../../domain/value-objects/poison-tables.vo.js';
 
+@ApiSchema({ description: 'A range of time.' })
 export class TimeRangeDto {
   @ApiProperty({ examples: [1], description: 'Shortest time' })
   min: number;
@@ -22,6 +23,7 @@ export class TimeRangeDto {
   unit: TimeUnit;
 }
 
+@ApiSchema({ description: 'A range of values.' })
 export class ValueRangeDto {
   @ApiProperty({ examples: [-50], description: 'Lowest value' })
   min: number;
@@ -30,6 +32,7 @@ export class ValueRangeDto {
   max: number;
 }
 
+@ApiSchema({ description: 'What a poison of a category does at one severity.' })
 export class PoisonSeverityRowDto {
   @ApiProperty({ type: String, enum: POISON_CATEGORIES, examples: ['circulatory'], description: 'Category of the poison' })
   category: PoisonCategory;
@@ -65,6 +68,7 @@ export class PoisonSeverityRowDto {
   permanent: boolean;
 }
 
+@ApiSchema({ description: 'The poison tables.' })
 export class PoisonTablesDto {
   @ApiProperty({ type: [PoisonSeverityRowDto], description: 'General effects by poison category and severity' })
   rows: PoisonSeverityRowDto[];

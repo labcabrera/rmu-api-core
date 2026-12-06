@@ -22,7 +22,7 @@ export class SkillDifficultyController {
     summary: 'Get every difficulty guide',
     description: 'The example difficulties of every skill and the general scale (skillId general). Requires Core Law access.',
   })
-  @ApiOkResponse({ type: [SkillDifficultyGuideDto], description: 'Success' })
+  @ApiOkResponse({ type: [SkillDifficultyGuideDto], description: 'The difficulty guide of every skill' })
   @ApiErrors({ 403: 'The user has no Core Law access' })
   async findAll(@CurrentUser() user: AuthenticatedUser): Promise<SkillDifficultyGuideDto[]> {
     const query = new GetSkillDifficultiesQuery(user.id, user.roles);
@@ -38,7 +38,7 @@ export class SkillDifficultyController {
     description:
       'The example difficulties of the skill. A skill without examples gets the general scale with fallback true. Requires Core Law access.',
   })
-  @ApiOkResponse({ type: SkillDifficultyGuideDto, description: 'Success' })
+  @ApiOkResponse({ type: SkillDifficultyGuideDto, description: 'The difficulty guide of the skill' })
   @ApiErrors({ 403: 'The user has no Core Law access', 404: 'The guides have not been imported' })
   async findBySkill(@Param('skillId') skillId: string, @CurrentUser() user: AuthenticatedUser): Promise<SkillDifficultyGuideDto> {
     const query = new GetSkillDifficultyQuery(skillId, user.id, user.roles);

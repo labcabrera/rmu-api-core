@@ -1,10 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsString, IsNotEmpty, IsOptional, IsIn, IsBoolean } from 'class-validator';
 import { CreateRealmCommand } from '../../../application/cqrs/commands/create-realm.command.js';
 import type { MagicPresence } from '../../../domain/value-objects/realm-magic-type.vo.js';
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create a realm.' })
 export class CreateRealmDto {
   @ApiProperty({ description: 'Name of the realm', examples: ['Lord of the Rings'] })
   @IsString()
@@ -46,7 +47,7 @@ export class CreateRealmDto {
   @IsOptional()
   imageUrl: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Access type', examples: ['public'] })
+  @ApiProperty({ type: String, description: 'Who reads it: public (every signed-in user) or private (its owner)', examples: ['public'] })
   @IsIn(ACCESS_TYPES)
   accessType: AccessType;
 

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ProfessionSkillCostsDto } from './profession-skill-cost.dto.js';
 import { IsArray, IsObject, IsOptional, IsString, IsInt, Min, IsIn, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -8,6 +8,7 @@ import type { ProfessionArchetype } from '../../../domain/value-objects/professi
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a profession to change. A missing field keeps its value.' })
 export class UpdateProfessionDto {
   @ApiProperty({ type: [String], description: 'Available realm types for the profession', required: false, examples: [['channeling']] })
   @IsArray()

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsIn, IsOptional, IsString, ValidateNested } from 'class-validator';
 import {
@@ -8,6 +8,7 @@ import {
   type TraitSource,
 } from '../../../domain/value-objects/trait-details.vo.js';
 
+@ApiSchema({ description: 'A prerequisite of a trait.' })
 export class TraitPrerequisiteDto {
   @ApiProperty({ description: 'How a tier can be acquired', enum: TRAIT_PREREQUISITE_TYPES, examples: ['training'] })
   @IsIn(TRAIT_PREREQUISITE_TYPES)

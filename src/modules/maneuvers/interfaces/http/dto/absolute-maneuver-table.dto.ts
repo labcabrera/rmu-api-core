@@ -1,27 +1,29 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNumber, IsString } from 'class-validator';
 import { AbsoluteManeuverTable } from '../../../domain/value-objects/absolute-maneuver-table.vo.js';
 import { AbsoluteManeuverResultDto } from './absolute-maneuver-result.dto.js';
 
+@ApiSchema({ description: 'A row of a table of absolute maneuvers: a band of rolls and its result.' })
 export class AbsoluteManeuverTableEntryDto {
-  @ApiProperty({ description: 'Min roll', type: Number, examples: [12], required: false })
+  @ApiProperty({ description: 'Lowest roll of the band; null is open', type: Number, examples: [12], required: false })
   @IsNumber()
   min: number | null;
 
-  @ApiProperty({ description: 'Max roll', type: Number, examples: [42], required: false })
+  @ApiProperty({ description: 'Highest roll of the band; null is open', type: Number, examples: [42], required: false })
   @IsNumber()
   max: number | null;
 
-  @ApiProperty({ description: 'Table result', type: AbsoluteManeuverResultDto, required: false })
+  @ApiProperty({ description: 'Result of the maneuver for a roll in the band', type: AbsoluteManeuverResultDto, required: false })
   result: AbsoluteManeuverResultDto;
 }
 
+@ApiSchema({ description: 'A table of absolute maneuvers.' })
 export class AbsoluteManeuverTableDto {
-  @ApiProperty({ description: 'Table name', examples: ['generic'], required: true })
+  @ApiProperty({ description: 'Name of the table', examples: ['generic'], required: true })
   @IsString()
   name: string;
 
-  @ApiProperty({ description: 'Table entries', type: [AbsoluteManeuverTableEntryDto] })
+  @ApiProperty({ description: 'Rows of the table, one per band of rolls', type: [AbsoluteManeuverTableEntryDto] })
   table: AbsoluteManeuverTableEntryDto[];
 
   @ApiProperty({ description: 'Unusual event description', examples: ['Some effect.'], required: true })

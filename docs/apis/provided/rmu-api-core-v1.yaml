@@ -150,7 +150,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -158,7 +158,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -168,7 +168,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 1000
@@ -213,7 +213,7 @@ paths:
               $ref: "#/components/schemas/CreateSkillCategoryDto"
       responses:
         "201":
-          description: Created
+          description: The skill category created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -268,7 +268,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The skill
           content:
             application/json:
               schema:
@@ -309,7 +309,7 @@ paths:
               $ref: "#/components/schemas/UpdateSkillDto"
       responses:
         "200":
-          description: Success
+          description: The skill after the change
           content:
             application/json:
               schema:
@@ -356,7 +356,7 @@ paths:
             type: string
       responses:
         "204":
-          description: Deleted
+          description: The skill is deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -389,7 +389,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -397,7 +397,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -407,7 +407,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 1000
@@ -417,7 +417,7 @@ paths:
               - 10
       responses:
         "200":
-          description: Success
+          description: The page of skills asked for
           content:
             application/json:
               schema:
@@ -452,7 +452,7 @@ paths:
               $ref: "#/components/schemas/CreateSkillDto"
       responses:
         "201":
-          description: Created
+          description: The skill created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -548,7 +548,7 @@ paths:
               $ref: "#/components/schemas/UpdateProfessionDto"
       responses:
         "200":
-          description: Success
+          description: The profession after the change
           content:
             application/json:
               schema:
@@ -595,7 +595,7 @@ paths:
             type: string
       responses:
         "204":
-          description: Deleted
+          description: The profession is deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -628,7 +628,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -636,7 +636,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -646,7 +646,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 100
@@ -685,7 +685,7 @@ paths:
               $ref: "#/components/schemas/CreateProfessionDto"
       responses:
         "201":
-          description: Created
+          description: The profession created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -781,7 +781,7 @@ paths:
               $ref: "#/components/schemas/UpdateRaceDto"
       responses:
         "200":
-          description: Success
+          description: The race after the change
           content:
             application/json:
               schema:
@@ -828,7 +828,7 @@ paths:
             type: string
       responses:
         "204":
-          description: Deleted
+          description: The race is deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -861,7 +861,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -869,7 +869,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -879,7 +879,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 100
@@ -924,7 +924,7 @@ paths:
               $ref: "#/components/schemas/CreateRaceDto"
       responses:
         "201":
-          description: Created
+          description: The race created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -1046,7 +1046,7 @@ paths:
               $ref: "#/components/schemas/AddRaceTraitDto"
       responses:
         "200":
-          description: Success
+          description: The race with the trait added
           content:
             application/json:
               schema:
@@ -1100,7 +1100,7 @@ paths:
               $ref: "#/components/schemas/AddRaceSkillBonusDto"
       responses:
         "200":
-          description: Success
+          description: The race with the skill bonus added
           content:
             application/json:
               schema:
@@ -1154,7 +1154,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The race without the trait
           content:
             application/json:
               schema:
@@ -1202,7 +1202,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The race without the skill bonus
           content:
             application/json:
               schema:
@@ -1244,7 +1244,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The realms the user reads, each with its level of access
           content:
             application/json:
               schema:
@@ -1288,7 +1288,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The realm
           content:
             application/json:
               schema:
@@ -1329,7 +1329,7 @@ paths:
               $ref: "#/components/schemas/UpdateRealmDto"
       responses:
         "200":
-          description: Success
+          description: The realm after the change
           content:
             application/json:
               schema:
@@ -1376,7 +1376,7 @@ paths:
             type: string
       responses:
         "204":
-          description: Deleted
+          description: The realm is deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -1409,7 +1409,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -1417,7 +1417,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -1427,7 +1427,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 100
@@ -1447,7 +1447,7 @@ paths:
               - public
       responses:
         "200":
-          description: Success
+          description: The page of realms asked for
           content:
             application/json:
               schema:
@@ -1482,7 +1482,7 @@ paths:
               $ref: "#/components/schemas/CreateRealmDto"
       responses:
         "201":
-          description: Created
+          description: The realm created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -1537,7 +1537,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The users the realm is shared with
           content:
             application/json:
               schema:
@@ -1587,7 +1587,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The access of the user to the realm
           content:
             application/json:
               schema:
@@ -1641,7 +1641,7 @@ paths:
               $ref: "#/components/schemas/ShareRealmDto"
       responses:
         "200":
-          description: Success
+          description: The realm with the access given
           content:
             application/json:
               schema:
@@ -1706,7 +1706,7 @@ paths:
             type: number
       responses:
         "200":
-          description: Success
+          description: The realm without the access of the user
           content:
             application/json:
               schema:
@@ -1756,7 +1756,7 @@ paths:
               - 75
       responses:
         "200":
-          description: Success
+          description: The result of the maneuver
           content:
             application/json:
               schema:
@@ -1809,7 +1809,7 @@ paths:
               - generic
       responses:
         "200":
-          description: Success
+          description: The result of the maneuver
           content:
             application/json:
               schema:
@@ -1851,7 +1851,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The table
           content:
             application/json:
               schema:
@@ -1881,7 +1881,7 @@ paths:
       parameters: []
       responses:
         "200":
-          description: Success
+          description: The names of the tables
           content:
             application/json:
               schema:
@@ -1922,7 +1922,7 @@ paths:
             type: boolean
       responses:
         "200":
-          description: Success
+          description: The result of the maneuver
           content:
             application/json:
               schema:
@@ -1958,7 +1958,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The trait
           content:
             application/json:
               schema:
@@ -1999,7 +1999,7 @@ paths:
               $ref: "#/components/schemas/UpdateTraitDto"
       responses:
         "200":
-          description: Success
+          description: The trait after the change
           content:
             application/json:
               schema:
@@ -2046,7 +2046,7 @@ paths:
             type: string
       responses:
         "204":
-          description: Deleted
+          description: The trait is deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2079,7 +2079,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -2087,7 +2087,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -2097,7 +2097,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 1000
@@ -2107,7 +2107,7 @@ paths:
               - 10
       responses:
         "200":
-          description: Success
+          description: The page of traits asked for
           content:
             application/json:
               schema:
@@ -2142,7 +2142,7 @@ paths:
               $ref: "#/components/schemas/CreateTraitDto"
       responses:
         "201":
-          description: Created
+          description: The trait created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -2261,7 +2261,7 @@ paths:
             type: string
       responses:
         "204":
-          description: Deleted
+          description: The enumeration is deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2294,7 +2294,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -2302,7 +2302,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -2312,7 +2312,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 1000
@@ -2345,7 +2345,7 @@ paths:
               $ref: "#/components/schemas/CreateEnumerationDto"
       responses:
         "201":
-          description: Created
+          description: The enumeration created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -2502,7 +2502,7 @@ paths:
             type: string
       responses:
         "204":
-          description: Deleted
+          description: The type of effect is deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2535,7 +2535,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -2543,7 +2543,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -2553,7 +2553,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 100
@@ -2586,7 +2586,7 @@ paths:
               $ref: "#/components/schemas/CreateEffectTypeDto"
       responses:
         "201":
-          description: Created
+          description: The type of effect created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -2629,7 +2629,7 @@ paths:
               $ref: "#/components/schemas/ResistanceRollQueryDto"
       responses:
         "200":
-          description: Success
+          description: The result of the resistance roll
           content:
             application/json:
               schema:
@@ -2706,7 +2706,7 @@ paths:
               $ref: "#/components/schemas/UpdateCultureDto"
       responses:
         "200":
-          description: Success
+          description: The culture after the change
           content:
             application/json:
               schema:
@@ -2753,7 +2753,7 @@ paths:
             type: string
       responses:
         "204":
-          description: Deleted
+          description: The culture is deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2786,7 +2786,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -2794,7 +2794,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -2804,7 +2804,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 100
@@ -2849,7 +2849,7 @@ paths:
               $ref: "#/components/schemas/CreateCultureDto"
       responses:
         "201":
-          description: Created
+          description: The culture created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -2910,7 +2910,7 @@ paths:
               $ref: "#/components/schemas/AddCultureSkillRankDto"
       responses:
         "200":
-          description: Success
+          description: The culture with the entry added
           content:
             application/json:
               schema:
@@ -2964,7 +2964,7 @@ paths:
             type: number
       responses:
         "200":
-          description: Success
+          description: The culture without the entry
           content:
             application/json:
               schema:
@@ -3100,7 +3100,7 @@ paths:
             type: string
       responses:
         "204":
-          description: Deleted
+          description: The maneuver modifier is deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -3133,7 +3133,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: RSQL search expression
+          description: RSQL expression that filters the results; every item when missing
           schema:
             type: string
             examples:
@@ -3141,7 +3141,7 @@ paths:
         - name: page
           required: true
           in: query
-          description: Page
+          description: Number of the page, from 0
           schema:
             minimum: 0
             default: 0
@@ -3151,7 +3151,7 @@ paths:
         - name: size
           required: true
           in: query
-          description: Size
+          description: Number of items in a page
           schema:
             minimum: 1
             maximum: 100
@@ -3218,7 +3218,7 @@ paths:
               $ref: "#/components/schemas/CreateManeuverModifierDto"
       responses:
         "201":
-          description: Created
+          description: The maneuver modifier created
           headers:
             Location:
               description: Address of the new entity, as a reference relative to the address of the request
@@ -3267,7 +3267,7 @@ paths:
       parameters: []
       responses:
         "200":
-          description: Success
+          description: The healing tables
           content:
             application/json:
               schema:
@@ -3303,7 +3303,7 @@ paths:
       parameters: []
       responses:
         "200":
-          description: Success
+          description: The poison tables
           content:
             application/json:
               schema:
@@ -3339,7 +3339,7 @@ paths:
       parameters: []
       responses:
         "200":
-          description: Success
+          description: The psychology tables
           content:
             application/json:
               schema:
@@ -3375,7 +3375,7 @@ paths:
       parameters: []
       responses:
         "200":
-          description: Success
+          description: The fighting styles and their abilities
           content:
             application/json:
               schema:
@@ -3411,7 +3411,7 @@ paths:
       parameters: []
       responses:
         "200":
-          description: Success
+          description: The difficulty guide of every skill
           content:
             application/json:
               schema:
@@ -3449,7 +3449,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Success
+          description: The difficulty guide of the skill
           content:
             application/json:
               schema:
@@ -3609,6 +3609,7 @@ components:
           description: Hit multiplier for the character size
           examples:
             - 1
+      description: A size category.
       required:
         - id
         - index
@@ -3627,6 +3628,7 @@ components:
           description: Name of the armor type
           examples:
             - Soft Leather
+      description: An armor type, with its penalties.
       required:
         - id
         - name
@@ -3640,7 +3642,7 @@ components:
             - 404
         error:
           type: string
-          description: Error class
+          description: Name of the kind of error
           examples:
             - NotFoundError
         code:
@@ -3659,14 +3661,15 @@ components:
             - Race 1 not found
         timestamp:
           type: string
-          description: Timestamp
+          description: When the error happened, as an ISO 8601 date and time
           examples:
             - 2023-01-01T00:00:00Z
         path:
           type: string
-          description: Request path
+          description: Path of the request, without the query string
           examples:
             - /v1/races/1
+      description: Body of every error response.
       required:
         - statusCode
         - error
@@ -3687,6 +3690,7 @@ components:
           description: Maximum action points (no penalty when the maneuver uses them all)
           examples:
             - 4
+      description: Action points a maneuver takes, as a range.
       required:
         - min
         - max
@@ -3716,7 +3720,7 @@ components:
           description: Requires freedom of movement (armor and encumbrance apply)
         light:
           type: string
-          description: Light usage
+          description: How the maneuver depends on light, so that darkness penalizes it or not
           enum:
             - none
             - helpful
@@ -3726,12 +3730,13 @@ components:
           description: Action point range
           allOf:
             - $ref: "#/components/schemas/ManeuverActionPointsDto"
+      description: "How the maneuvers of a skill or a category are declared and resolved. Every field is optional: a missing one takes the default."
     SkillCategoryDto:
       type: object
       properties:
         id:
           type: string
-          description: Category name
+          description: Identifier of the category
           examples:
             - animals
         bonus:
@@ -3753,6 +3758,7 @@ components:
           description: Own maneuver profile of the category (no defaults applied)
           allOf:
             - $ref: "#/components/schemas/ManeuverProfileDto"
+      description: A category that groups skills.
       required:
         - id
         - bonus
@@ -3780,6 +3786,7 @@ components:
           description: Total number of pages
           examples:
             - 5
+      description: Position of a page within the results of a search.
       required:
         - page
         - size
@@ -3789,14 +3796,15 @@ components:
       type: object
       properties:
         content:
-          description: Skill Categories
+          description: Skill categories of the page
           type: array
           items:
             $ref: "#/components/schemas/SkillCategoryDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of skill categories.
       required:
         - content
         - pagination
@@ -3820,6 +3828,7 @@ components:
           description: Maneuver profile of the category
           allOf:
             - $ref: "#/components/schemas/ManeuverProfileDto"
+      description: Data to create a skill category.
       required:
         - id
         - bonus
@@ -3863,11 +3872,12 @@ components:
             - hiding
           examples:
             - none
-          description: Light usage
+          description: How the maneuver depends on light, so that darkness penalizes it or not
         actionPoints:
           description: Action point range
           allOf:
             - $ref: "#/components/schemas/ManeuverActionPointsDto"
+      description: How the maneuvers of a skill are declared and resolved, with the values of its category and the defaults already applied.
       required:
         - defaultType
         - resultTable
@@ -3938,6 +3948,7 @@ components:
           description: Maneuver values stored on the skill itself (overrides of the category profile). Omitted when none.
           allOf:
             - $ref: "#/components/schemas/ManeuverProfileDto"
+      description: A skill a character develops.
       required:
         - id
         - version
@@ -3953,14 +3964,15 @@ components:
       type: object
       properties:
         content:
-          description: Skills
+          description: Skills of the page
           type: array
           items:
             $ref: "#/components/schemas/SkillDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of skills.
       required:
         - content
         - pagination
@@ -4012,6 +4024,7 @@ components:
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
           examples:
             - user
+      description: Data to create a skill.
       required:
         - id
         - categoryId
@@ -4066,6 +4079,7 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+      description: Fields of a skill to change. A missing field keeps its value.
     ProfessionSkillCostsDto:
       type: object
       properties:
@@ -4325,6 +4339,7 @@ components:
           type: array
           items:
             type: number
+      description: Development costs of a profession, by skill category.
     ProfessionDto:
       type: object
       properties:
@@ -4401,9 +4416,10 @@ components:
             - user123
         accessType:
           type: string
-          description: Access type
+          description: "Who reads it: public (every signed-in user) or private (its owner)"
           examples:
             - public
+      description: A profession, with its realms of magic and skill costs.
       required:
         - id
         - version
@@ -4420,14 +4436,15 @@ components:
       type: object
       properties:
         content:
-          description: Professions
+          description: Professions of the page
           type: array
           items:
             $ref: "#/components/schemas/ProfessionDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of professions.
       required:
         - content
         - pagination
@@ -4436,7 +4453,7 @@ components:
       properties:
         id:
           type: string
-          description: Profession ID
+          description: Identifier of the profession, unique
           examples:
             - warrior
         availableRealmTypes:
@@ -4482,7 +4499,7 @@ components:
             - https://example.com/warrior.png
         accessType:
           type: string
-          description: Access type
+          description: "Who reads it: public (every signed-in user) or private (its owner)"
           examples:
             - public
         baseListLimit:
@@ -4500,6 +4517,7 @@ components:
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
           examples:
             - user
+      description: Data to create a profession.
       required:
         - id
         - availableRealmTypes
@@ -4578,6 +4596,7 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+      description: Fields of a profession to change. A missing field keeps its value.
     RaceStatsDto:
       type: object
       properties:
@@ -4598,17 +4617,17 @@ components:
             - 0
         in:
           type: number
-          description: Intelligence bonus
+          description: Intuition bonus
           examples:
             - 5
         me:
           type: number
-          description: Mental endurance bonus
+          description: Memory bonus
           examples:
             - 0
         pr:
           type: number
-          description: Physical prowess bonus
+          description: Presence bonus
           examples:
             - 5
         qu:
@@ -4618,12 +4637,12 @@ components:
             - 5
         re:
           type: number
-          description: Resistance bonus
+          description: Reasoning bonus
           examples:
             - 5
         sd:
           type: number
-          description: Stealth bonus
+          description: Self discipline bonus
           examples:
             - 5
         st:
@@ -4631,6 +4650,7 @@ components:
           description: Strength bonus
           examples:
             - 5
+      description: Bonuses of a race to each stat.
       required:
         - ag
         - co
@@ -4680,6 +4700,7 @@ components:
           description: Fear resistance
           examples:
             - 0
+      description: Bonuses of a race to each resistance roll.
       required:
         - channeling
         - mentalism
@@ -4701,6 +4722,7 @@ components:
           description: Average height for females
           examples:
             - 170
+      description: A value that differs between male and female characters.
       required:
         - male
         - female
@@ -4737,6 +4759,7 @@ components:
           description: Description of the race trait
           examples:
             - Grants improved reaction speed.
+      description: A trait every character of a race has.
       required:
         - id
         - traitId
@@ -4751,14 +4774,15 @@ components:
             - animal-handling
         specialization:
           type: string
-          description: Skill specialziation
+          description: Specialization of the skill the bonus applies to; missing applies to the whole skill
           examples:
             - cat
         bonus:
           type: number
-          description: Race bonus
+          description: Bonus the race adds to the skill
           examples:
             - 10
+      description: A bonus of a race to a skill.
       required:
         - skillId
         - bonus
@@ -4787,7 +4811,7 @@ components:
             - wood-elf
         realmId:
           type: string
-          description: Realm identifier
+          description: Identifier of the realm the race belongs to
           examples:
             - lotr
         sizeId:
@@ -4862,12 +4886,12 @@ components:
             - https://example.com/images/races/elf.jpg
         owner:
           type: string
-          description: Owner identifier
+          description: Identifier of the user who owns it
           examples:
             - user123
         accessType:
           type: string
-          description: Access type
+          description: "Who reads it: public (every signed-in user) or private (its owner)"
         entitySource:
           type: string
           enum:
@@ -4885,6 +4909,7 @@ components:
           description: "What the caller can do: read, or write (change and delete it); follows the realm when it has one"
           examples:
             - write
+      description: A race of a realm, with its statistics, traits and skill bonuses.
       required:
         - id
         - version
@@ -4913,14 +4938,15 @@ components:
       type: object
       properties:
         content:
-          description: Races
+          description: Races of the page
           type: array
           items:
             $ref: "#/components/schemas/RaceDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of races.
       required:
         - content
         - pagination
@@ -4939,7 +4965,7 @@ components:
             - wood-elf
         realmId:
           type: string
-          description: Realm identifier
+          description: Identifier of the realm the race belongs to
         sizeId:
           type: string
           description: Size of the race
@@ -4993,7 +5019,7 @@ components:
             $ref: "#/components/schemas/RaceTraitDto"
         defaultLanguage:
           type: string
-          description: Default language
+          description: Language the characters of the race speak by default
         description:
           type: string
           description: Description of the race
@@ -5010,6 +5036,7 @@ components:
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
           examples:
             - user
+      description: Data to create a race in a realm.
       required:
         - name
         - archetype
@@ -5041,6 +5068,7 @@ components:
           description: "Realm of the new race: the user must be able to change it"
           examples:
             - middle-earth
+      description: Where to copy a race to.
       required:
         - name
         - realmId
@@ -5132,6 +5160,7 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+      description: Fields of a race to change. A missing field keeps its value.
     AddRaceTraitDto:
       type: object
       properties:
@@ -5160,6 +5189,7 @@ components:
           description: Optional description for the trait
           examples:
             - Elves have keen senses
+      description: A trait to add to a race.
       required:
         - traitId
         - specialization
@@ -5175,14 +5205,15 @@ components:
             - animal-handling
         specialization:
           type: string
-          description: Skill specialziation
+          description: Specialization of the skill the bonus applies to; missing applies to the whole skill
           examples:
             - cat
         bonus:
           type: number
-          description: Race bonus
+          description: Bonus the race adds to the skill
           examples:
             - 10
+      description: A skill bonus to add to a race.
       required:
         - skillId
         - bonus
@@ -5191,7 +5222,7 @@ components:
       properties:
         realmId:
           type: string
-          description: Realm id
+          description: Identifier of the realm
         level:
           type: string
           enum:
@@ -5200,6 +5231,7 @@ components:
             - write
             - manage
           description: Access of the user as a non-admin, with the strategic games
+      description: The access a user has to one realm.
       required:
         - realmId
         - level
@@ -5230,6 +5262,7 @@ components:
           description: When it was shared
           examples:
             - 2026-11-02T10:00:00.000Z
+      description: A user an entity is shared with, and the level given.
       required:
         - userId
         - userName
@@ -5280,7 +5313,7 @@ components:
             - user123
         accessType:
           type: string
-          description: Access type
+          description: "Who reads it: public (every signed-in user) or private (its owner)"
           examples:
             - public
         entitySource:
@@ -5310,6 +5343,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/EntityShareDto"
+      description: A game world.
       required:
         - id
         - version
@@ -5324,14 +5358,15 @@ components:
       type: object
       properties:
         content:
-          description: Realms
+          description: Realms of the page
           type: array
           items:
             $ref: "#/components/schemas/RealmDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of realms.
       required:
         - content
         - pagination
@@ -5365,7 +5400,7 @@ components:
             - https://example.com/images/realms/lotr.jpg
         accessType:
           type: string
-          description: Access type
+          description: "Who reads it: public (every signed-in user) or private (its owner)"
           examples:
             - public
         generic:
@@ -5380,6 +5415,7 @@ components:
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
           examples:
             - user
+      description: Data to create a realm.
       required:
         - name
         - magicPresence
@@ -5420,7 +5456,7 @@ components:
             - https://example.com/images/realms/lotr.jpg
         accessType:
           type: string
-          description: Access type
+          description: "Who reads it: public (every signed-in user) or private (its owner)"
           examples:
             - public
         generic:
@@ -5439,12 +5475,13 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+      description: Fields of a realm to change. A missing field keeps its value.
     RealmAccessDto:
       type: object
       properties:
         realmId:
           type: string
-          description: Realm id
+          description: Identifier of the realm
         userId:
           type: string
           description: User the access is about
@@ -5456,6 +5493,7 @@ components:
             - write
             - manage
           description: Access of the user as a non-admin, with the strategic games
+      description: The access a user has to a realm.
       required:
         - realmId
         - userId
@@ -5474,6 +5512,7 @@ components:
           description: "Version of the realm the client read: a stale one answers 409"
           examples:
             - 3
+      description: The level of access to give a user.
       required:
         - level
     PercentManeuverResultDto:
@@ -5494,6 +5533,7 @@ components:
           description: A message describing the result
           examples:
             - Completed at 50%
+      description: Result of a percent maneuver.
       required:
         - percent
     ManeuverEffectDto:
@@ -5501,17 +5541,17 @@ components:
       properties:
         status:
           type: string
-          description: Effect status
+          description: What the effect does to the character
           examples:
             - retryBonus
         value:
           type: number
-          description: Effect value
+          description: Amount of the effect, when it has one
           examples:
             - 10
         modifier:
           type: string
-          description: Affected modifier
+          description: Modifier the effect changes, when it changes one
         rounds:
           type: number
           description: Duration in rounds
@@ -5522,6 +5562,7 @@ components:
           description: Rounds before the effect applies
           examples:
             - 1
+      description: An effect a maneuver result has on the character.
       required:
         - status
     AbsoluteManeuverResultDto:
@@ -5543,7 +5584,7 @@ components:
           examples:
             - es: Éxito.
         effects:
-          description: Result effects
+          description: Effects of the result on the character
           type: array
           items:
             $ref: "#/components/schemas/ManeuverEffectDto"
@@ -5563,6 +5604,7 @@ components:
         unusualEventTranslations:
           type: object
           description: Translations of unusualEvent by language code
+      description: Result of an absolute maneuver.
       required:
         - result
         - message
@@ -5571,28 +5613,29 @@ components:
       properties:
         min:
           type: number
-          description: Min roll
+          description: Lowest roll of the band; null is open
           examples:
             - 12
         max:
           type: number
-          description: Max roll
+          description: Highest roll of the band; null is open
           examples:
             - 42
         result:
-          description: Table result
+          description: Result of the maneuver for a roll in the band
           allOf:
             - $ref: "#/components/schemas/AbsoluteManeuverResultDto"
+      description: "A row of a table of absolute maneuvers: a band of rolls and its result."
     AbsoluteManeuverTableDto:
       type: object
       properties:
         name:
           type: string
-          description: Table name
+          description: Name of the table
           examples:
             - generic
         table:
-          description: Table entries
+          description: Rows of the table, one per band of rolls
           type: array
           items:
             $ref: "#/components/schemas/AbsoluteManeuverTableEntryDto"
@@ -5606,6 +5649,7 @@ components:
           description: Translations of unusualEvent by language code
           examples:
             - es: Algún efecto.
+      description: A table of absolute maneuvers.
       required:
         - name
         - table
@@ -5639,6 +5683,7 @@ components:
           description: The bonus points. Values over 0 indicate additional benefits
           examples:
             - 1
+      description: Result of an endurance maneuver.
       required:
         - result
         - message
@@ -5668,6 +5713,7 @@ components:
         description:
           type: string
           description: The milestone or any other condition
+      description: A prerequisite of a trait.
       required:
         - type
     TraitDto:
@@ -5759,6 +5805,7 @@ components:
           description: "Source: system (rulebook, admin-only changes) or user"
           examples:
             - user
+      description: A talent or a flaw.
       required:
         - id
         - version
@@ -5773,14 +5820,15 @@ components:
       type: object
       properties:
         content:
-          description: Traits
+          description: Traits of the page
           type: array
           items:
             $ref: "#/components/schemas/TraitDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of traits.
       required:
         - content
         - pagination
@@ -5840,7 +5888,7 @@ components:
           type:
             - string
             - "null"
-          description: Trait specialization
+          description: Enumeration category of the specializations of the trait
           examples:
             - skill
           enum:
@@ -5895,6 +5943,7 @@ components:
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
           examples:
             - user
+      description: Data to create a trait.
       required:
         - name
         - category
@@ -6017,6 +6066,7 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+      description: Fields of a trait to change. A missing field keeps its value.
     EnumerationCategory:
       type: string
       enum:
@@ -6095,12 +6145,12 @@ components:
             - realm-123
         description:
           type: string
-          description: Description
+          description: Explanation of the value
           examples:
             - A large hoofed mammal
         imageUrl:
           type: string
-          description: Image URL
+          description: Address of the image of the value
           examples:
             - https://example.com/horse.png
         owner:
@@ -6130,6 +6180,7 @@ components:
           description: "What the caller can do: read, or write (change and delete it); follows the realm when it has one"
           examples:
             - write
+      description: A value of a list other entities refer to, global or of a realm.
       required:
         - id
         - version
@@ -6143,14 +6194,15 @@ components:
       type: object
       properties:
         content:
-          description: Enumerations
+          description: Enumerations of the page
           type: array
           items:
             $ref: "#/components/schemas/EnumerationDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of enumerations.
       required:
         - content
         - pagination
@@ -6180,12 +6232,12 @@ components:
             - realm-123
         description:
           type: string
-          description: Description
+          description: Explanation of the value
           examples:
             - A large hoofed mammal
         imageUrl:
           type: string
-          description: Image URL
+          description: Address of the image of the value
           examples:
             - https://example.com/horse.png
         accessType:
@@ -6201,6 +6253,7 @@ components:
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
           examples:
             - user
+      description: Data to create an enumeration.
       required:
         - category
         - accessType
@@ -6260,6 +6313,7 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+      description: Fields of an enumeration to change. A missing field keeps its value.
       required:
         - category
         - accessType
@@ -6347,6 +6401,7 @@ components:
           description: "Source: system (rulebook, admin-only changes) or user"
           examples:
             - user
+      description: A type of effect an actor can be under, with the data an effect of that type carries.
       required:
         - id
         - version
@@ -6365,14 +6420,15 @@ components:
       type: object
       properties:
         content:
-          description: Effect types
+          description: Effect types of the page
           type: array
           items:
             $ref: "#/components/schemas/EffectTypeDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of types of effect.
       required:
         - content
         - pagination
@@ -6443,6 +6499,7 @@ components:
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
           examples:
             - user
+      description: Data to create a type of effect.
       required:
         - id
         - isPersistent
@@ -6521,19 +6578,21 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+      description: Fields of a type of effect to change. A missing field keeps its value.
     KeyValueDto:
       type: object
       properties:
         key:
           type: string
-          description: Key code
+          description: Key that names the value
           examples:
             - foo
         value:
           type: number
-          description: Value
+          description: The number
           examples:
             - 0
+      description: A named number.
       required:
         - key
         - value
@@ -6542,16 +6601,16 @@ components:
       properties:
         attackLevel:
           type: number
-          description: Roll
+          description: Level of the attack resisted
           examples:
-            - 42
+            - 5
         targetLevel:
           type: number
-          description: Roll
+          description: Level of who resists
           examples:
-            - 42
+            - 3
         modifiers:
-          description: Modifiers
+          description: Modifiers added to the roll, each with the key that names it
           examples:
             - - key: modifier1
                 value: 2
@@ -6560,9 +6619,10 @@ components:
             $ref: "#/components/schemas/KeyValueDto"
         roll:
           type: number
-          description: Roll
+          description: Roll of the dice, before modifiers
           examples:
             - 42
+      description: Data of a resistance roll to resolve.
       required:
         - attackLevel
         - targetLevel
@@ -6572,7 +6632,7 @@ components:
       properties:
         result:
           type: string
-          description: Result code
+          description: Outcome of the roll
           examples:
             - success
         modifiers:
@@ -6593,6 +6653,7 @@ components:
           description: Failure result (lt 0).
           examples:
             - 15
+      description: Result of a resistance roll.
       required:
         - result
         - modifiers
@@ -6603,7 +6664,7 @@ components:
       properties:
         type:
           type: string
-          description: Entry type
+          description: What the entry gives ranks in
           enum:
             - skill
             - skill-choice
@@ -6654,6 +6715,7 @@ components:
           enum:
             - own
             - neighboring
+      description: "An entry of the skill ranks a culture gives: ranks in a skill, or ranks to spread among several."
       required:
         - type
         - ranks
@@ -6707,12 +6769,12 @@ components:
             - images/cultures/nomad.png
         owner:
           type: string
-          description: Owner identifier
+          description: Identifier of the user who owns it
           examples:
             - user-123
         accessType:
           type: string
-          description: Access type
+          description: "Who reads it: public (every signed-in user) or private (its owner)"
           examples:
             - private
         entitySource:
@@ -6723,6 +6785,7 @@ components:
           description: "Source: system (rulebook, admin-only changes) or user"
           examples:
             - user
+      description: A culture a character grows up in, with the skill ranks it gives.
       required:
         - id
         - version
@@ -6737,14 +6800,15 @@ components:
       type: object
       properties:
         content:
-          description: Cultures
+          description: Cultures of the page
           type: array
           items:
             $ref: "#/components/schemas/CultureDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of cultures.
       required:
         - content
         - pagination
@@ -6766,7 +6830,7 @@ components:
             - images/cultures/nomad.png
         accessType:
           type: string
-          description: Access type
+          description: "Who reads it: public (every signed-in user) or private (its owner)"
           examples:
             - private
         skillRanks:
@@ -6793,6 +6857,7 @@ components:
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
           examples:
             - user
+      description: Data to create a culture.
       required:
         - name
         - accessType
@@ -6814,7 +6879,7 @@ components:
             - images/cultures/nomad.png
         accessType:
           type: string
-          description: Access type
+          description: "Who reads it: public (every signed-in user) or private (its owner)"
           examples:
             - private
         skillRanks:
@@ -6846,12 +6911,13 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+      description: Fields of a culture to change. A missing field keeps its value.
     AddCultureSkillRankDto:
       type: object
       properties:
         type:
           type: string
-          description: Entry type
+          description: What the entry gives ranks in
           enum:
             - skill
             - skill-choice
@@ -6902,6 +6968,7 @@ components:
           enum:
             - own
             - neighboring
+      description: An entry to add to the skill ranks of a culture.
       required:
         - type
         - ranks
@@ -6930,12 +6997,13 @@ components:
             enum:
               - purchase
               - sale
+      description: The maneuvers a modifier applies to.
     ManeuverModifierOptionDto:
       type: object
       properties:
         key:
           type: string
-          description: Option key
+          description: Key of the option, unique within the modifier
           examples:
             - option-a
         value:
@@ -6943,6 +7011,7 @@ components:
           description: Value added when the option is selected
           examples:
             - 10
+      description: One of the options of a modifier of type choice.
       required:
         - key
         - value
@@ -6951,7 +7020,7 @@ components:
       properties:
         id:
           type: string
-          description: Identifier
+          description: Identifier of the modifier
           examples:
             - 0f0e3c1a-2b7c-4c1e-9f62-3f1d2c3b4a5d
         version:
@@ -7018,6 +7087,7 @@ components:
           description: "Source: system (rulebook, admin-only changes) or user"
           examples:
             - user
+      description: A modifier that may apply to a maneuver roll.
       required:
         - id
         - version
@@ -7037,9 +7107,10 @@ components:
           items:
             $ref: "#/components/schemas/ManeuverModifierDto"
         pagination:
-          description: Pagination information
+          description: Position of the page within the results
           allOf:
             - $ref: "#/components/schemas/PaginationDto"
+      description: A page of maneuver modifiers.
       required:
         - content
         - pagination
@@ -7075,7 +7146,7 @@ components:
           description: "Reference only: listed, never added to a maneuver roll"
         key:
           type: string
-          description: Unique key
+          description: Key of the modifier, unique
           examples:
             - some-modifier
         type:
@@ -7100,6 +7171,7 @@ components:
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
           examples:
             - user
+      description: Data to create a maneuver modifier.
       required:
         - scope
         - key
@@ -7161,6 +7233,7 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+      description: Fields of a maneuver modifier to change. A missing field keeps its value.
     TreatmentDifficultyDto:
       type: object
       properties:
@@ -7222,6 +7295,7 @@ components:
           description: Maneuver difficulty key (Table 5-1)
           examples:
             - m
+      description: Difficulty of treating one type and severity of injury with a procedure.
       required:
         - procedure
         - injuryType
@@ -7266,6 +7340,7 @@ components:
           type: array
           items:
             type: string
+      description: Rules common to every treatment.
       required:
         - headDifficultySteps
         - cauterizePenaltyPerBleeding
@@ -7304,6 +7379,7 @@ components:
           description: The rounds are multiplied by the bleeding of the wound
           examples:
             - false
+      description: How long a treatment procedure takes.
       required:
         - procedure
         - rounds
@@ -7354,6 +7430,7 @@ components:
           description: Number of d10 hits taken
           examples:
             - 1
+      description: A band of rolls of a cauterization and what it does.
       required:
         - min
         - max
@@ -7385,6 +7462,7 @@ components:
           examples:
             - severe
           description: Severity from which that type of injury needs surgery
+      description: A type and severity of injury that needs surgery.
       required:
         - injuryType
         - severity
@@ -7401,6 +7479,7 @@ components:
             - sprint
             - dash
           description: Fastest pace
+      description: A limit to the pace of a character.
       required:
         - pace
     LimbUnusableDto:
@@ -7409,6 +7488,7 @@ components:
         limbUnusable:
           type: boolean
           description: The limb cannot be used while treated
+      description: Whether a treated limb can be used.
       required:
         - limbUnusable
     SplintLimitsDto:
@@ -7422,6 +7502,7 @@ components:
           description: Limits of a splinted arm
           allOf:
             - $ref: "#/components/schemas/LimbUnusableDto"
+      description: Limits of a character with a splinted limb.
       required:
         - leg
         - arm
@@ -7458,6 +7539,7 @@ components:
             - sprint
             - dash
           description: Fastest pace with crutches
+      description: Limits to the pace of a character with a leg in a cast.
       required:
         - pace
         - cane
@@ -7474,6 +7556,7 @@ components:
           description: Factor of the maneuver penalty of the injury (not of the recovery)
           examples:
             - 0.5
+      description: Limits of a character with a limb in a cast.
       required:
         - leg
         - maneuverPenaltyFactor
@@ -7488,6 +7571,7 @@ components:
           description: Limits while a limb is in a cast
           allOf:
             - $ref: "#/components/schemas/CastLimitsDto"
+      description: Limits a treatment puts on a character while it lasts.
       required:
         - splint
         - cast
@@ -7500,6 +7584,7 @@ components:
         graceRounds:
           type: number
           description: Rounds past that limit before the limb is lost
+      description: Rules of a tourniquet.
       required:
         - loosenEveryRounds
         - graceRounds
@@ -7528,6 +7613,7 @@ components:
         absoluteRounds:
           type: number
           description: Rounds of life gained on an absolute success
+      description: Rules of stabilizing a dying character.
       required:
         - difficulty
         - successRounds
@@ -7541,6 +7627,7 @@ components:
         max:
           type: number
           description: Highest recovery modifier of a salve
+      description: Range of the recovery modifier of a salve.
       required:
         - min
         - max
@@ -7640,6 +7727,7 @@ components:
             - number
             - "null"
           description: Action points of using a healing item in combat
+      description: The healing and treatment tables.
       required:
         - recoveryDays
         - severityMultipliers
@@ -7686,6 +7774,7 @@ components:
           examples:
             - round
           description: Unit of time of the range
+      description: A range of time.
       required:
         - min
         - max
@@ -7703,6 +7792,7 @@ components:
           examples:
             - -10
           description: Highest value
+      description: A range of values.
       required:
         - min
         - max
@@ -7781,6 +7871,7 @@ components:
         permanent:
           type: boolean
           description: The penalty does not heal
+      description: What a poison of a category does at one severity.
       required:
         - category
         - severity
@@ -7801,6 +7892,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/PoisonSeverityRowDto"
+      description: The poison tables.
       required:
         - rows
     FrightLevelDto:
@@ -7816,6 +7908,7 @@ components:
           description: Fright level (attack level of the fear RR), or the level it adds
           examples:
             - 3
+      description: A frightening situation and its fright level.
       required:
         - key
         - level
@@ -7853,6 +7946,7 @@ components:
           description: Modifier to rally a character in this state
           examples:
             - -20
+      description: The fear state a failed fear resistance roll leaves, by how badly it failed.
       required:
         - min
         - max
@@ -7900,6 +7994,7 @@ components:
             - number
             - "null"
           description: "Days the modifier lasts (null: until lifted)"
+      description: A band of rolls of a morale maneuver and its result.
       required:
         - min
         - max
@@ -7920,6 +8015,7 @@ components:
           description: Outcome key
           examples:
             - misunderstands-order
+      description: The unusual event of a morale maneuver.
       required:
         - roll
         - outcome
@@ -7950,6 +8046,7 @@ components:
           description: Steps the fear state moves (negative calms down, positive worsens)
           examples:
             - -1
+      description: A band of rolls of a rally maneuver and its result.
       required:
         - min
         - max
@@ -7977,6 +8074,7 @@ components:
         durationDays:
           type: number
           description: Days the bonus lasts
+      description: The unusual event of a rally maneuver.
       required:
         - roll
         - outcome
@@ -7996,6 +8094,7 @@ components:
           description: Modifier per step
           examples:
             - -10
+      description: Modifier to a rally maneuver by the number of followers.
       required:
         - followersPerStep
         - modifier
@@ -8028,6 +8127,7 @@ components:
             - severe
             - extreme
           description: Severity of the failure
+      description: The result of a failed resistance roll, by how badly it failed.
       required:
         - min
         - max
@@ -8064,6 +8164,7 @@ components:
         fearIgnoresInjuryPenalties:
           type: boolean
           description: Injury and fatigue penalties do not apply to fear RRs
+      description: Numbers a resistance roll is resolved with.
       required:
         - requiredTotal
         - attackLevelMultiplier
@@ -8089,6 +8190,7 @@ components:
           description: Fright level of the suggested fear check
           examples:
             - 5
+      description: A share of fallen allies from which a fear check is suggested.
       required:
         - minShare
         - exclusive
@@ -8101,6 +8203,7 @@ components:
           description: Level each bloody corpse in view counts as
           examples:
             - 10
+      description: Rules of revulsion.
       required:
         - corpseLevel
     PsychologyTablesDto:
@@ -8162,6 +8265,7 @@ components:
           anyOf:
             - $ref: "#/components/schemas/RevulsionRulesDto"
             - type: "null"
+      description: The fear and morale tables.
       required:
         - frightLevels
         - frightLevelModifiers
@@ -8205,6 +8309,7 @@ components:
           description: Value of the condition
           examples:
             - melee-weapon@pole-arm
+      description: A condition on the equipment of a character.
       required:
         - kind
     FightingStyleAbilityDto:
@@ -8220,6 +8325,7 @@ components:
           description: Ranks of the style it costs
           examples:
             - 2
+      description: An ability a fighting style offers, with its cost.
       required:
         - abilityId
         - cost
@@ -8262,6 +8368,7 @@ components:
             type: array
             items:
               $ref: "#/components/schemas/StyleConditionDto"
+      description: A fighting style, with the abilities it offers and what it requires.
       required:
         - id
         - skillId
@@ -8326,6 +8433,7 @@ components:
             - string
             - "null"
           description: Rule text of the ability (Markdown)
+      description: An ability of the fighting styles.
       required:
         - id
         - types
@@ -8349,6 +8457,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/StyleAbilityDto"
+      description: The fighting styles and their abilities.
       required:
         - styles
         - abilities
@@ -8361,6 +8470,7 @@ components:
         es:
           type: string
           description: Spanish translation
+      description: A text in each supported language.
       required:
         - en
     DifficultyExampleDto:
@@ -8388,6 +8498,7 @@ components:
           description: Example of a maneuver of that difficulty, by language
           allOf:
             - $ref: "#/components/schemas/LocalizedTextDto"
+      description: An example of a maneuver of a given difficulty.
       required:
         - difficulty
         - text
@@ -8418,6 +8529,7 @@ components:
           description: True when the skill has no examples and the general scale is returned
           examples:
             - false
+      description: Example maneuvers of a skill, by difficulty.
       required:
         - skillId
         - examples

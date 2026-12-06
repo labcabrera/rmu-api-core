@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsNotEmpty, IsOptional, IsString, ValidateNested, IsIn } from 'class-validator';
 import { ManeuverProfileDto } from '../../../../skill-categories/interfaces/http/dto/maneuver-profile.dto.js';
@@ -7,6 +7,7 @@ import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entitie
 import { CreateSkillCommand } from '../../../application/cqrs/commands/create-skill.command.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create a skill.' })
 export class CreateSkillDto {
   @ApiProperty({ description: 'Unique identifier of the skill', examples: ['animal-handling'] })
   @IsString()

@@ -24,7 +24,7 @@ export class ResistanceRollController {
     description: 'Resolves a resistance roll from the values sent and returns the result with the modifiers applied. Nothing is stored.',
     summary: 'Get resistance roll result',
   })
-  @ApiOkResponse({ type: ResistanceRollResultDto, description: 'Success' })
+  @ApiOkResponse({ type: ResistanceRollResultDto, description: 'The result of the resistance roll' })
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async resistanceRoll(@Body() dto: ResistanceRollQueryDto, @CurrentUser() user: AuthenticatedUser): Promise<ResistanceRollResultDto> {
     const userId = user.id;

@@ -1,10 +1,11 @@
 import { KeyValueDto } from '../../../../shared/interfaces/http/dto/key-value.dto.js';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import type { ResistanceRollResult, ResistanceRollResultCode } from '../../../domain/value-objects/resistance-roll-result.js';
 import { KeyValue } from '../../../../shared/domain/entities/key-value.js';
 
+@ApiSchema({ description: 'Result of a resistance roll.' })
 export class ResistanceRollResultDto {
-  @ApiProperty({ type: String, description: 'Result code', examples: ['success'], required: true })
+  @ApiProperty({ type: String, description: 'Outcome of the roll', examples: ['success'], required: true })
   result: ResistanceRollResultCode;
 
   @ApiProperty({ type: [KeyValueDto], description: 'Resistance roll modifiers', examples: [[{ key: 'bonus', value: 2 }]], required: true })

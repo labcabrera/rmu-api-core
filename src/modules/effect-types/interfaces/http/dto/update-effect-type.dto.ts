@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsBoolean, IsIn, IsOptional, IsInt, Min } from 'class-validator';
 import { UpdateEffectTypeCommand } from '../../../application/cqrs/commands/update-effect-type.command.js';
 import {
@@ -8,6 +8,7 @@ import {
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a type of effect to change. A missing field keeps its value.' })
 export class UpdateEffectTypeDto {
   @ApiProperty({ type: Boolean, description: 'Indicates if the effect persists over time', examples: [true], required: false })
   @IsBoolean()

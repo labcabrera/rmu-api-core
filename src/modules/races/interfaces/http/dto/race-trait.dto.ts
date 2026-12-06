@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsBoolean, IsNumber, IsOptional, IsString } from 'class-validator';
 import { RaceTrait } from '../../../domain/value-objects/race-trait.vo.js';
 
+@ApiSchema({ description: 'A trait every character of a race has.' })
 export class RaceTraitDto {
   @ApiProperty({ description: 'Identifier of the race trait', examples: ['race-trait-001'] })
   @IsString()

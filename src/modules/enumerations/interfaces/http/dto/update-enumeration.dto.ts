@@ -1,10 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsString, IsOptional, IsInt, IsNotEmpty, Min } from 'class-validator';
 import { UpdateEnumerationCommand } from '../../../application/cqrs/commands/update-enumeration.command.js';
 import { ENUMERATION_CATEGORIES, type EnumerationCategory } from '../../../domain/value-objects/enumeration-category.vo.js';
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of an enumeration to change. A missing field keeps its value.' })
 export class UpdateEnumerationDto {
   @ApiProperty({
     type: String,

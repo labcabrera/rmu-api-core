@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsArray, IsInt, IsOptional } from 'class-validator';
 import type { ProfessionSkillCosts } from '../../../domain/value-objects/profession-skill-cost.vo.js';
 
@@ -6,6 +6,7 @@ import type { ProfessionSkillCosts } from '../../../domain/value-objects/profess
  * Development point costs by skill category. Every category is optional; when present it is a list of integers
  * (one cost per rank bought in the same level).
  */
+@ApiSchema({ description: 'Development costs of a profession, by skill category.' })
 export class ProfessionSkillCostsDto {
   @ApiProperty({ type: [Number], required: false, description: 'Animal skill costs', examples: [[2, 4]] })
   @IsOptional()

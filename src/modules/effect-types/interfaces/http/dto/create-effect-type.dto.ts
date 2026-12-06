@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsBoolean, IsIn, IsNotEmpty, IsString, IsOptional } from 'class-validator';
 import { CreateEffectTypeCommand } from '../../../application/cqrs/commands/create-effect-type.command.js';
 import {
@@ -8,6 +8,7 @@ import {
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create a type of effect.' })
 export class CreateEffectTypeDto {
   @ApiProperty({ description: 'Effect type identifier', examples: ['bleeding'] })
   @IsString()

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Profession } from '../../../domain/aggregates/profession.js';
 import { ProfessionSkillCostsDto } from './profession-skill-cost.dto.js';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
@@ -6,6 +6,7 @@ import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/ent
 import type { ProfessionArchetype } from '../../../domain/value-objects/profession-archetype.vo.js';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 
+@ApiSchema({ description: 'A profession, with its realms of magic and skill costs.' })
 export class ProfessionDto {
   @ApiProperty({ description: 'Profession identifier', examples: ['rogue'], required: true })
   id: string;
@@ -63,7 +64,12 @@ export class ProfessionDto {
   @ApiProperty({ description: 'Owner of the profession', examples: ['user123'], required: true })
   owner: string;
 
-  @ApiProperty({ type: String, description: 'Access type', examples: ['public'], required: true })
+  @ApiProperty({
+    type: String,
+    description: 'Who reads it: public (every signed-in user) or private (its owner)',
+    examples: ['public'],
+    required: true,
+  })
   accessType: AccessType;
 
   static fromEntity(entity: Profession): ProfessionDto {
@@ -85,15 +91,16 @@ export class ProfessionDto {
   }
 }
 
+@ApiSchema({ description: 'A page of professions.' })
 export class ProfessionPageDto {
   @ApiProperty({
     type: [ProfessionDto],
-    description: 'Professions',
+    description: 'Professions of the page',
   })
   content: ProfessionDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

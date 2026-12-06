@@ -1,16 +1,17 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import type { AbsoluteManeuverResult } from '../../../domain/value-objects/absolute-maneuver-result.vo.js';
 import type { ManeuverEffect, ManeuverEffectStatus } from '../../../domain/value-objects/maneuver-effect.vo.js';
 import type { ResultCode } from '../../../domain/value-objects/maneuver-result.vo.js';
 
+@ApiSchema({ description: 'An effect a maneuver result has on the character.' })
 export class ManeuverEffectDto {
-  @ApiProperty({ type: String, description: 'Effect status', examples: ['retryBonus'] })
+  @ApiProperty({ type: String, description: 'What the effect does to the character', examples: ['retryBonus'] })
   status: ManeuverEffectStatus;
 
-  @ApiProperty({ description: 'Effect value', examples: [10], required: false })
+  @ApiProperty({ description: 'Amount of the effect, when it has one', examples: [10], required: false })
   value?: number;
 
-  @ApiProperty({ description: 'Affected modifier', required: false })
+  @ApiProperty({ description: 'Modifier the effect changes, when it changes one', required: false })
   modifier?: string;
 
   @ApiProperty({ description: 'Duration in rounds', examples: [1], required: false })
@@ -24,6 +25,7 @@ export class ManeuverEffectDto {
   }
 }
 
+@ApiSchema({ description: 'Result of an absolute maneuver.' })
 export class AbsoluteManeuverResultDto {
   @ApiProperty({ type: String, description: 'The result value', examples: ['success'], required: true })
   result: ResultCode;
@@ -34,7 +36,7 @@ export class AbsoluteManeuverResultDto {
   @ApiProperty({ description: 'Translations of message by language code', examples: [{ es: 'Éxito.' }], required: false })
   messageTranslations?: Record<string, string>;
 
-  @ApiProperty({ description: 'Result effects', type: [ManeuverEffectDto], required: false })
+  @ApiProperty({ description: 'Effects of the result on the character', type: [ManeuverEffectDto], required: false })
   effects?: ManeuverEffectDto[];
 
   @ApiProperty({

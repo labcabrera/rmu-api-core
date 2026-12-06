@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import {
   CAUTERIZATION_BLEEDING,
   CRITICAL_SEVERITIES,
@@ -24,6 +24,7 @@ import {
   type TreatmentProcedure,
 } from '../../../domain/value-objects/healing-tables.vo.js';
 
+@ApiSchema({ description: 'Difficulty of treating one type and severity of injury with a procedure.' })
 export class TreatmentDifficultyDto {
   @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['stitches'], description: 'Treatment procedure' })
   procedure: TreatmentProcedure;
@@ -38,6 +39,7 @@ export class TreatmentDifficultyDto {
   difficulty: DifficultyKey;
 }
 
+@ApiSchema({ description: 'Rules common to every treatment.' })
 export class TreatmentRulesDto {
   @ApiProperty({ description: 'Difficulty steps added on a head injury', examples: [1] })
   headDifficultySteps: number;
@@ -52,6 +54,7 @@ export class TreatmentRulesDto {
   tourniquetLocations: string[];
 }
 
+@ApiSchema({ description: 'How long a treatment procedure takes.' })
 export class TreatmentDurationDto {
   @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['tourniquet'], description: 'Treatment procedure' })
   procedure: TreatmentProcedure;
@@ -63,6 +66,7 @@ export class TreatmentDurationDto {
   perBleeding: boolean;
 }
 
+@ApiSchema({ description: 'A band of rolls of a cauterization and what it does.' })
 export class CauterizationRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Lowest roll of the band (null is open)' })
   min: number | null;
@@ -83,6 +87,7 @@ export class CauterizationRowDto {
   hitsDice: number;
 }
 
+@ApiSchema({ description: 'A type and severity of injury that needs surgery.' })
 export class SurgeryRequirementDto {
   @ApiProperty({
     type: String,
@@ -101,16 +106,19 @@ export class SurgeryRequirementDto {
   severity: InjurySeverity;
 }
 
+@ApiSchema({ description: 'A limit to the pace of a character.' })
 export class PaceLimitDto {
   @ApiProperty({ type: String, enum: PACES, description: 'Fastest pace' })
   pace: Pace;
 }
 
+@ApiSchema({ description: 'Whether a treated limb can be used.' })
 export class LimbUnusableDto {
   @ApiProperty({ description: 'The limb cannot be used while treated' })
   limbUnusable: boolean;
 }
 
+@ApiSchema({ description: 'Limits of a character with a splinted limb.' })
 export class SplintLimitsDto {
   @ApiProperty({ type: PaceLimitDto, description: 'Limits of a splinted leg' })
   leg: PaceLimitDto;
@@ -119,6 +127,7 @@ export class SplintLimitsDto {
   arm: LimbUnusableDto;
 }
 
+@ApiSchema({ description: 'Limits to the pace of a character with a leg in a cast.' })
 export class CastLegLimitsDto {
   @ApiProperty({ type: String, enum: PACES, description: 'Fastest pace without support' })
   pace: Pace;
@@ -130,6 +139,7 @@ export class CastLegLimitsDto {
   crutches: Pace;
 }
 
+@ApiSchema({ description: 'Limits of a character with a limb in a cast.' })
 export class CastLimitsDto {
   @ApiProperty({ type: CastLegLimitsDto, description: 'Limits of a leg in a cast' })
   leg: CastLegLimitsDto;
@@ -138,6 +148,7 @@ export class CastLimitsDto {
   maneuverPenaltyFactor: number;
 }
 
+@ApiSchema({ description: 'Limits a treatment puts on a character while it lasts.' })
 export class TreatmentLimitsDto {
   @ApiProperty({ type: SplintLimitsDto, description: 'Limits while a limb is splinted' })
   splint: SplintLimitsDto;
@@ -146,6 +157,7 @@ export class TreatmentLimitsDto {
   cast: CastLimitsDto;
 }
 
+@ApiSchema({ description: 'Rules of a tourniquet.' })
 export class TourniquetRulesDto {
   @ApiProperty({ description: 'Rounds a tourniquet stays tight before it must be loosened' })
   loosenEveryRounds: number;
@@ -154,6 +166,7 @@ export class TourniquetRulesDto {
   graceRounds: number;
 }
 
+@ApiSchema({ description: 'Rules of stabilizing a dying character.' })
 export class StabilizeRulesDto {
   @ApiProperty({ type: String, enum: DIFFICULTY_KEYS, description: 'Difficulty of the roll made each round' })
   difficulty: DifficultyKey;
@@ -165,6 +178,7 @@ export class StabilizeRulesDto {
   absoluteRounds: number;
 }
 
+@ApiSchema({ description: 'Range of the recovery modifier of a salve.' })
 export class SalveModifierRangeDto {
   @ApiProperty({ description: 'Lowest recovery modifier of a salve' })
   min: number;
@@ -173,6 +187,7 @@ export class SalveModifierRangeDto {
   max: number;
 }
 
+@ApiSchema({ description: 'The healing and treatment tables.' })
 export class HealingTablesDto {
   @ApiProperty({ description: 'Days for a light injury to fade by roll band and injury type', type: [Object] })
   recoveryDays: RecoveryDaysRow[];

@@ -5,9 +5,10 @@ import { SexBasedAttributeDto } from './sex-based-attribute.dto.js';
 import { UpdateRaceCommand } from '../../../application/cqrs/commands/update-race.command.js';
 import { RaceTraitDto } from './race-trait.dto.js';
 import { Type } from 'class-transformer';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a race to change. A missing field keeps its value.' })
 export class UpdateRaceDto {
   @ApiProperty({ description: 'Name of the race', examples: ['Elf'], required: false })
   // Absent keeps the name; null or '' is a 400 (a name cannot be cleared).

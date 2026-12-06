@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
 import { Trait } from '../../../domain/aggregates/trait.js';
 import type { TraitSource } from '../../../domain/value-objects/trait-details.vo.js';
@@ -6,6 +6,7 @@ import type { TraitSpecialization } from '../../../domain/value-objects/trait-sp
 import { TraitPrerequisiteDto } from './trait-details.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'A talent or a flaw.' })
 export class TraitDto {
   @ApiProperty({ description: 'Unique identifier for the trait', examples: ['ambidextrous'] })
   id: string;
@@ -86,15 +87,16 @@ export class TraitDto {
   }
 }
 
+@ApiSchema({ description: 'A page of traits.' })
 export class TraitPageDto {
   @ApiProperty({
     type: [TraitDto],
-    description: 'Traits',
+    description: 'Traits of the page',
   })
   content: TraitDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

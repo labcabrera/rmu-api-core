@@ -30,7 +30,7 @@ export class SkillController {
   @Get(':id')
   @ApiParam({ name: 'id', description: 'Identifier of the skill' })
   @ApiOperation({ operationId: 'findSkillById', description: 'Returns one skill.', summary: 'Find skill by id' })
-  @ApiOkResponse({ type: SkillDto, description: 'Success' })
+  @ApiOkResponse({ type: SkillDto, description: 'The skill' })
   @ApiErrors({ 404: 'Skill not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -46,7 +46,7 @@ export class SkillController {
     description: 'Returns a page of skills. `q` is an RSQL expression, and `page` and `size` select the page.',
     summary: 'Find skills by RSQL',
   })
-  @ApiOkResponse({ type: SkillPageDto, description: 'Success' })
+  @ApiOkResponse({ type: SkillPageDto, description: 'The page of skills asked for' })
   @ApiErrors({ 400: 'Invalid RSQL query' })
   async find(@Query() dto: CatalogPagedQueryDto, @CurrentUser() user: AuthenticatedUser): Promise<SkillPageDto> {
     const userId: string = user.id;
@@ -65,7 +65,7 @@ export class SkillController {
     description: 'Creates a skill. The identifier is part of the request and must not exist yet.',
     summary: 'Create skill',
   })
-  @ApiCreated(SkillDto)
+  @ApiCreated(SkillDto, 'The skill created')
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, skill already exists' })
   async create(@Body() createSkillDto: CreateSkillDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -84,7 +84,7 @@ export class SkillController {
       'Changes a skill. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
     summary: 'Update skill',
   })
-  @ApiOkResponse({ type: SkillDto, description: 'Success' })
+  @ApiOkResponse({ type: SkillDto, description: 'The skill after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CHANGE, 404: 'Skill not found' })
   async update(@Param('id') id: string, @Body() dto: UpdateSkillDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -96,7 +96,7 @@ export class SkillController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiNoContentResponse({ description: 'The skill is deleted' })
   @ApiParam({ name: 'id', description: 'Identifier of the skill' })
   @ApiOperation({
     operationId: 'deleteSkill',

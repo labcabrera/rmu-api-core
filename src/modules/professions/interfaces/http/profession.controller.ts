@@ -67,7 +67,7 @@ export class ProfessionController {
     description: 'Creates a profession owned by the user. Only an administrator creates a system one.',
     summary: 'Create a new profession',
   })
-  @ApiCreated(ProfessionDto)
+  @ApiCreated(ProfessionDto, 'The profession created')
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, profession already exists' })
   async create(@Body() createProfessionDto: CreateProfessionDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -85,7 +85,7 @@ export class ProfessionController {
       'Changes a profession. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
     summary: 'Update profession by id',
   })
-  @ApiOkResponse({ type: ProfessionDto, description: 'Success' })
+  @ApiOkResponse({ type: ProfessionDto, description: 'The profession after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CHANGE, 404: 'Profession not found' })
   async updateSettings(@Param('id') id: string, @Body() updateProfessionDto: UpdateProfessionDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -97,7 +97,7 @@ export class ProfessionController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiNoContentResponse({ description: 'The profession is deleted' })
   @ApiParam({ name: 'id', description: 'Identifier of the profession' })
   @ApiOperation({
     operationId: 'deleteProfession',

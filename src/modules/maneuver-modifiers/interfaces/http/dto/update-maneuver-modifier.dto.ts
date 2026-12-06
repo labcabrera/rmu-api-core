@@ -1,4 +1,4 @@
-import { ApiProperty, PartialType } from '@nestjs/swagger';
+import { ApiProperty, PartialType, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsOptional, IsString, IsInt, Min } from 'class-validator';
 import { UpdateManeuverModifierCommand } from '../../../application/cqrs/commands/update-maneuver-modifier.command.js';
 import { MANEUVER_MODIFIER_TYPES } from '../../../domain/value-objects/maneuver-modifier-type.vo.js';
@@ -7,6 +7,7 @@ import type { AccessType } from '../../../../shared/domain/entities/access-type.
 import { ManeuverModifierDefinitionFields } from './maneuver-modifier.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a maneuver modifier to change. A missing field keeps its value.' })
 export class UpdateManeuverModifierDto extends PartialType(ManeuverModifierDefinitionFields) {
   @ApiProperty({ required: false, description: 'Key of the modifier' })
   @IsString()

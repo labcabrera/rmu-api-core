@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsBoolean, IsNumber, IsOptional, IsString } from 'class-validator';
 import { AddRaceTraitCommand } from '../../../application/cqrs/commands/add-race-trait.command.js';
 
+@ApiSchema({ description: 'A trait to add to a race.' })
 export class AddRaceTraitDto {
   @ApiProperty({ description: 'ID of the trait to add to the race', examples: ['trait-123'] })
   @IsString()

@@ -93,7 +93,7 @@ export class ManeuverModifierController {
     description: 'Creates a maneuver modifier. Only an administrator creates a system one.',
     summary: 'Create maneuver modifier',
   })
-  @ApiCreated(ManeuverModifierDto)
+  @ApiCreated(ManeuverModifierDto, 'The maneuver modifier created')
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, key already exists' })
   async create(@Body() dto: CreateManeuverModifierDto, @CurrentUser() user: AuthenticatedUser): Promise<ManeuverModifierDto> {
     const command = CreateManeuverModifierDto.toCommand(dto, user.id, user.roles);
@@ -129,7 +129,7 @@ export class ManeuverModifierController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiNoContentResponse({ description: 'The maneuver modifier is deleted' })
   @ApiParam({ name: 'id', description: 'Identifier of the maneuver modifier' })
   @ApiOperation({
     operationId: 'deleteManeuverModifier',

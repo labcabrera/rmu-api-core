@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import {
   FIGHTING_STYLE_SKILLS,
   type FightingStyleCatalog,
@@ -9,6 +9,7 @@ import {
   type StyleConditionKind,
 } from '../../../domain/value-objects/fighting-styles.vo.js';
 
+@ApiSchema({ description: 'A condition on the equipment of a character.' })
 export class StyleConditionDto {
   @ApiProperty({ type: String, enum: STYLE_CONDITION_KINDS, examples: ['weapon-skill'], description: 'What the condition checks' })
   kind: StyleConditionKind;
@@ -17,6 +18,7 @@ export class StyleConditionDto {
   value?: string;
 }
 
+@ApiSchema({ description: 'An ability of the fighting styles.' })
 export class StyleAbilityDto {
   @ApiProperty({ examples: ['lightning-reflexes'], description: 'Identifier of the ability' })
   id: string;
@@ -50,6 +52,7 @@ export class StyleAbilityDto {
   description: string | null;
 }
 
+@ApiSchema({ description: 'An ability a fighting style offers, with its cost.' })
 export class FightingStyleAbilityDto {
   @ApiProperty({ examples: ['off-hand-dagger'], description: 'Identifier of the ability the style offers' })
   abilityId: string;
@@ -58,6 +61,7 @@ export class FightingStyleAbilityDto {
   cost: number;
 }
 
+@ApiSchema({ description: 'A fighting style, with the abilities it offers and what it requires.' })
 export class FightingStyleDto {
   @ApiProperty({ description: 'Specialization of the style skill', examples: ['fencing'] })
   id: string;
@@ -87,6 +91,7 @@ export class FightingStyleDto {
   equipment: StyleConditionDto[][];
 }
 
+@ApiSchema({ description: 'The fighting styles and their abilities.' })
 export class FightingStylesDto {
   @ApiProperty({ type: [FightingStyleDto], description: 'Every fighting style' })
   styles: FightingStyleDto[];

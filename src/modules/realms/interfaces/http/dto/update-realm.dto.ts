@@ -1,10 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsOptional, IsString, ValidateIf, IsInt, Min, IsBoolean } from 'class-validator';
 import { UpdateRealmCommand } from '../../../application/cqrs/commands/update-realm.command.js';
 import type { MagicPresence } from '../../../domain/value-objects/realm-magic-type.vo.js';
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a realm to change. A missing field keeps its value.' })
 export class UpdateRealmDto {
   @ApiProperty({ type: String, description: 'Name of the realm', examples: ['Lord of the Rings'], required: false })
   @ValidateIf((_, value) => value !== undefined)
@@ -51,7 +52,12 @@ export class UpdateRealmDto {
   @IsOptional()
   imageUrl: string | null | undefined;
 
-  @ApiProperty({ type: String, description: 'Access type', examples: ['public'], required: false })
+  @ApiProperty({
+    type: String,
+    description: 'Who reads it: public (every signed-in user) or private (its owner)',
+    examples: ['public'],
+    required: false,
+  })
   @IsIn(ACCESS_TYPES)
   @IsOptional()
   accessType: AccessType | undefined;

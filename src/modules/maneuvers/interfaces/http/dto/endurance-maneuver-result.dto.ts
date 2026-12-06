@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import type { EnduranceManeuverResult } from '../../../domain/value-objects/endurance-maneuver-result.vo.js';
 import type { ResultCode } from '../../../domain/value-objects/maneuver-result.vo.js';
 
+@ApiSchema({ description: 'Result of an endurance maneuver.' })
 export class EnduranceManeuverResultDto {
   @ApiProperty({ type: String, description: 'The result value', examples: ['success'], required: true })
   result: ResultCode;

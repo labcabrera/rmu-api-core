@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsString, IsNotEmpty, IsOptional, IsNumber, IsBoolean, IsIn } from 'class-validator';
 import { CreateTraitCommand } from '../../../application/cqrs/commands/create-trait.command.js';
 import { TRAIT_CATEGORIES, type TraitCategory } from '../../../domain/value-objects/trait-category.vo.js';
@@ -6,6 +6,7 @@ import { TraitDetailsDto } from './trait-details.dto.js';
 import { TRAIT_SPECIALIZATIONS, type TraitSpecialization } from '../../../domain/value-objects/trait-specialization.vo.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create a trait.' })
 export class CreateTraitDto extends TraitDetailsDto {
   @ApiProperty({ description: 'Name of the trait', examples: ['Ambidextrous'] })
   @IsString()
@@ -26,7 +27,7 @@ export class CreateTraitDto extends TraitDetailsDto {
 
   @ApiProperty({
     type: String,
-    description: 'Trait specialization',
+    description: 'Enumeration category of the specializations of the trait',
     required: false,
     nullable: true,
     examples: ['skill'],

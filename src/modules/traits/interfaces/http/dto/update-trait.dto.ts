@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsString, IsOptional, IsNumber, IsBoolean, IsInt, Min, IsNotEmpty, ValidateIf, IsIn } from 'class-validator';
 import { UpdateTraitCommand } from '../../../application/cqrs/commands/update-trait.command.js';
 import { TRAIT_CATEGORIES, type TraitCategory } from '../../../domain/value-objects/trait-category.vo.js';
@@ -6,6 +6,7 @@ import { TraitDetailsDto } from './trait-details.dto.js';
 import { TRAIT_SPECIALIZATIONS, type TraitSpecialization } from '../../../domain/value-objects/trait-specialization.vo.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a trait to change. A missing field keeps its value.' })
 export class UpdateTraitDto extends TraitDetailsDto {
   @ApiProperty({ type: String, description: 'Name of the trait', required: false, examples: ['Courage'] })
   // Absent keeps the name; null or '' is a 400 (a name cannot be cleared).

@@ -1,11 +1,12 @@
 import { type AccessLevel } from '../../../../shared/domain/services/entity-access.js';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Enumeration } from '../../../domain/aggregates/enumeration.js';
 import { ENUMERATION_CATEGORIES, type EnumerationCategory } from '../../../domain/value-objects/enumeration-category.vo.js';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
 
+@ApiSchema({ description: 'A value of a list other entities refer to, global or of a realm.' })
 export class EnumerationDto {
   @ApiProperty({ description: 'Unique identifier of the skill', examples: ['enumeration-001'], required: true })
   id: string;
@@ -31,10 +32,15 @@ export class EnumerationDto {
   @ApiProperty({ type: String, description: 'Realm id this enumeration belongs to', examples: ['realm-123'], required: false })
   realmId: string | null;
 
-  @ApiProperty({ type: String, description: 'Description', examples: ['A large hoofed mammal'], required: false })
+  @ApiProperty({ type: String, description: 'Explanation of the value', examples: ['A large hoofed mammal'], required: false })
   description: string | null;
 
-  @ApiProperty({ type: String, description: 'Image URL', examples: ['https://example.com/horse.png'], required: false })
+  @ApiProperty({
+    type: String,
+    description: 'Address of the image of the value',
+    examples: ['https://example.com/horse.png'],
+    required: false,
+  })
   imageUrl: string | null;
 
   @ApiProperty({ description: 'Owner of the skill', examples: ['user123'], required: true })
@@ -77,15 +83,16 @@ export class EnumerationDto {
   }
 }
 
+@ApiSchema({ description: 'A page of enumerations.' })
 export class EnumerationPageDto {
   @ApiProperty({
     type: [EnumerationDto],
-    description: 'Enumerations',
+    description: 'Enumerations of the page',
   })
   content: EnumerationDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

@@ -80,7 +80,7 @@ export class EnumerationController {
       'Creates an enumeration, global or of a realm. A global one is created only by an administrator, and one of a realm by who changes the realm.',
     summary: 'Create enumeration',
   })
-  @ApiCreated(EnumerationDto)
+  @ApiCreated(EnumerationDto, 'The enumeration created')
   @ApiErrors({
     400: 'Bad request, invalid data or unknown realm',
     403: `${FORBIDDEN_CREATE}, or no permission to change the realm`,
@@ -114,7 +114,7 @@ export class EnumerationController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiNoContentResponse({ description: 'The enumeration is deleted' })
   @ApiParam({ name: 'id', description: 'Identifier of the enumeration' })
   @ApiOperation({
     operationId: 'deleteEnumeration',

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import type { EnumerationCategory } from '../../../../enumerations/domain/value-objects/enumeration-category.vo.js';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
@@ -6,6 +6,7 @@ import type { SkillView } from '../../../application/read-models/skill-view.js';
 import { EffectiveManeuverProfileDto, ManeuverProfileDto } from '../../../../skill-categories/interfaces/http/dto/maneuver-profile.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'A skill a character develops.' })
 export class SkillDto {
   @ApiProperty({ description: 'Unique identifier of the skill', examples: ['animal-handling'] })
   id: string;
@@ -75,15 +76,16 @@ export class SkillDto {
   }
 }
 
+@ApiSchema({ description: 'A page of skills.' })
 export class SkillPageDto {
   @ApiProperty({
     type: [SkillDto],
-    description: 'Skills',
+    description: 'Skills of the page',
   })
   content: SkillDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

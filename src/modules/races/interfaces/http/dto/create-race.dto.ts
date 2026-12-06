@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsString, IsNotEmpty, ValidateNested, IsNumber, IsArray, IsOptional, IsIn } from 'class-validator';
 import { RaceResistancesDto } from './race-resistances.dto.js';
@@ -9,6 +9,7 @@ import { RaceTraitDto } from './race-trait.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 // realmId is a string identifier
 
+@ApiSchema({ description: 'Data to create a race in a realm.' })
 export class CreateRaceDto {
   @ApiProperty({ description: 'Name of the race', examples: ['Elf'] })
   @IsString()
@@ -20,7 +21,7 @@ export class CreateRaceDto {
   @IsNotEmpty()
   archetype: string;
 
-  @ApiProperty({ description: 'Realm identifier' })
+  @ApiProperty({ description: 'Identifier of the realm the race belongs to' })
   @IsString()
   @IsNotEmpty()
   realmId: string;
@@ -85,7 +86,7 @@ export class CreateRaceDto {
   @Type(() => RaceTraitDto)
   traits: RaceTraitDto[];
 
-  @ApiProperty({ description: 'Default language', required: false, type: String })
+  @ApiProperty({ description: 'Language the characters of the race speak by default', required: false, type: String })
   @IsString()
   @IsOptional()
   defaultLanguage: string | null;

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsString, IsOptional } from 'class-validator';
 import { CreateManeuverModifierCommand } from '../../../application/cqrs/commands/create-maneuver-modifier.command.js';
 import { MANEUVER_MODIFIER_TYPES } from '../../../domain/value-objects/maneuver-modifier-type.vo.js';
@@ -7,8 +7,9 @@ import type { AccessType } from '../../../../shared/domain/entities/access-type.
 import { ManeuverModifierDefinitionFields } from './maneuver-modifier.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create a maneuver modifier.' })
 export class CreateManeuverModifierDto extends ManeuverModifierDefinitionFields {
-  @ApiProperty({ description: 'Unique key', examples: ['some-modifier'] })
+  @ApiProperty({ description: 'Key of the modifier, unique', examples: ['some-modifier'] })
   @IsString()
   @IsNotEmpty()
   key: string;

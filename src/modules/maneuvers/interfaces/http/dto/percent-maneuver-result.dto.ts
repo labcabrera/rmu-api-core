@@ -1,6 +1,7 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import type { CriticalSeverity } from '../../../domain/value-objects/percent-maneuver-result.vo.js';
 
+@ApiSchema({ description: 'Result of a percent maneuver.' })
 export class PercentManeuverResultDto {
   @ApiProperty({ description: 'The percent value', examples: [80], required: true })
   percent: number;

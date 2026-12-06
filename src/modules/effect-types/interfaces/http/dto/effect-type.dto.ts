@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { EffectType } from '../../../domain/aggregates/effect-type.js';
 import {
   EFFECT_PROPERTY_REQUIREMENTS,
@@ -8,6 +8,7 @@ import type { AccessType } from '../../../../shared/domain/entities/access-type.
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
 
+@ApiSchema({ description: 'A type of effect an actor can be under, with the data an effect of that type carries.' })
 export class EffectTypeDto {
   @ApiProperty({ description: 'Effect type identifier', examples: ['bleeding'], required: true })
   id: string;
@@ -108,16 +109,17 @@ export class EffectTypeDto {
   }
 }
 
+@ApiSchema({ description: 'A page of types of effect.' })
 export class EffectTypePageDto {
   @ApiProperty({
     type: [EffectTypeDto],
-    description: 'Effect types',
+    description: 'Effect types of the page',
   })
   content: EffectTypeDto[];
 
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

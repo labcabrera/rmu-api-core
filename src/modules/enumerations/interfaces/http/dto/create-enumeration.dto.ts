@@ -1,10 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsString, IsOptional, ValidateIf } from 'class-validator';
 import { CreateEnumerationCommand } from '../../../application/cqrs/commands/create-enumeration.command.js';
 import { ENUMERATION_CATEGORIES, type EnumerationCategory } from '../../../domain/value-objects/enumeration-category.vo.js';
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create an enumeration.' })
 export class CreateEnumerationDto {
   @ApiProperty({ description: 'Name as the user writes it', examples: ['Black Speech'], required: false })
   @ValidateIf((dto: CreateEnumerationDto) => !dto.key || dto.name !== undefined)
@@ -38,12 +39,17 @@ export class CreateEnumerationDto {
   @IsOptional()
   realmId?: string | null;
 
-  @ApiProperty({ type: String, description: 'Description', examples: ['A large hoofed mammal'], required: false })
+  @ApiProperty({ type: String, description: 'Explanation of the value', examples: ['A large hoofed mammal'], required: false })
   @IsString()
   @IsOptional()
   description?: string | null;
 
-  @ApiProperty({ type: String, description: 'Image URL', examples: ['https://example.com/horse.png'], required: false })
+  @ApiProperty({
+    type: String,
+    description: 'Address of the image of the value',
+    examples: ['https://example.com/horse.png'],
+    required: false,
+  })
   @IsString()
   @IsOptional()
   imageUrl?: string | null;

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import {
   FAILURE_SEVERITIES,
   FEAR_RESULTS,
@@ -15,6 +15,7 @@ import {
   type ResistanceResult,
 } from '../../../domain/value-objects/psychology-tables.vo.js';
 
+@ApiSchema({ description: 'A frightening situation and its fright level.' })
 export class FrightLevelDto {
   @ApiProperty({ description: 'Situation key', examples: ['armed-opponent'] })
   key: string;
@@ -23,6 +24,7 @@ export class FrightLevelDto {
   level: number;
 }
 
+@ApiSchema({ description: 'The fear state a failed fear resistance roll leaves, by how badly it failed.' })
 export class FearResultRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Lowest failure margin of the band (null is open)' })
   min: number | null;
@@ -40,6 +42,7 @@ export class FearResultRowDto {
   rallyModifier: number;
 }
 
+@ApiSchema({ description: 'A band of rolls of a morale maneuver and its result.' })
 export class MoraleRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Lowest roll of the band (null is open)' })
   min: number | null;
@@ -60,6 +63,7 @@ export class MoraleRowDto {
   moraleModifierDays: number | null;
 }
 
+@ApiSchema({ description: 'The unusual event of a morale maneuver.' })
 export class MoraleUnusualEventDto {
   @ApiProperty({ description: 'Unmodified roll', examples: [66] })
   roll: number;
@@ -68,6 +72,7 @@ export class MoraleUnusualEventDto {
   outcome: string;
 }
 
+@ApiSchema({ description: 'A band of rolls of a rally maneuver and its result.' })
 export class RallyRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Lowest roll of the band (null is open)' })
   min: number | null;
@@ -82,6 +87,7 @@ export class RallyRowDto {
   fearSeverityChange: number;
 }
 
+@ApiSchema({ description: 'The unusual event of a rally maneuver.' })
 export class RallyUnusualEventDto {
   @ApiProperty({ description: 'Unmodified roll', examples: [66] })
   roll: number;
@@ -99,6 +105,7 @@ export class RallyUnusualEventDto {
   durationDays: number;
 }
 
+@ApiSchema({ description: 'Modifier to a rally maneuver by the number of followers.' })
 export class RallyGroupModifierDto {
   @ApiProperty({ description: 'Followers per step (rounded up)', examples: [10] })
   followersPerStep: number;
@@ -107,6 +114,7 @@ export class RallyGroupModifierDto {
   modifier: number;
 }
 
+@ApiSchema({ description: 'The result of a failed resistance roll, by how badly it failed.' })
 export class ResistanceRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Lowest failure margin of the band (null is open)' })
   min: number | null;
@@ -121,6 +129,7 @@ export class ResistanceRowDto {
   severity: FailureSeverity;
 }
 
+@ApiSchema({ description: 'Numbers a resistance roll is resolved with.' })
 export class ResistanceRollRulesDto {
   @ApiProperty({ description: 'Total to reach without a caster or an opposing roll', examples: [50] })
   requiredTotal: number;
@@ -145,6 +154,7 @@ export class ResistanceRollRulesDto {
   fearIgnoresInjuryPenalties: boolean;
 }
 
+@ApiSchema({ description: 'A share of fallen allies from which a fear check is suggested.' })
 export class FallenThresholdDto {
   @ApiProperty({ description: 'Share of the allies down or fled, from 0 to 1', examples: [0.5] })
   minShare: number;
@@ -156,11 +166,13 @@ export class FallenThresholdDto {
   frightLevel: number;
 }
 
+@ApiSchema({ description: 'Rules of revulsion.' })
 export class RevulsionRulesDto {
   @ApiProperty({ description: 'Level each bloody corpse in view counts as', examples: [10] })
   corpseLevel: number;
 }
 
+@ApiSchema({ description: 'The fear and morale tables.' })
 export class PsychologyTablesDto {
   @ApiProperty({ description: 'Fright levels by situation (Table 14-3a)', type: [FrightLevelDto] })
   frightLevels: FrightLevelDto[];

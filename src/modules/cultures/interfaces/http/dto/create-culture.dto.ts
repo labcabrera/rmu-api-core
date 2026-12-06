@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsNotEmpty, IsOptional, IsString, ValidateNested, IsIn } from 'class-validator';
 import { CreateCultureCommand } from '../../../application/cqrs/commands/create-culture.command.js';
@@ -6,6 +6,7 @@ import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entitie
 import { CultureSkillRankDto } from './culture-skill-rank.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create a culture.' })
 export class CreateCultureDto {
   @ApiProperty({ description: 'Name of the culture', examples: ['Nomad'] })
   @IsString()
@@ -22,7 +23,12 @@ export class CreateCultureDto {
   @IsOptional()
   imageUrl: string | null;
 
-  @ApiProperty({ type: String, description: 'Access type', required: true, examples: ['private'] })
+  @ApiProperty({
+    type: String,
+    description: 'Who reads it: public (every signed-in user) or private (its owner)',
+    required: true,
+    examples: ['private'],
+  })
   @IsIn(ACCESS_TYPES)
   accessType: AccessType;
 
