@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsIn, IsOptional, IsString, ValidateNested } from 'class-validator';
 import {
@@ -8,12 +8,17 @@ import {
   type TraitSource,
 } from '../../../domain/value-objects/trait-details.vo.js';
 
+@ApiSchema({ description: 'A prerequisite of a trait.' })
 export class TraitPrerequisiteDto {
-  @ApiProperty({ description: 'How a tier can be acquired', enum: TRAIT_PREREQUISITE_TYPES, example: 'training' })
+  @ApiProperty({ description: 'How a tier can be acquired', enum: TRAIT_PREREQUISITE_TYPES, examples: ['training'] })
   @IsIn(TRAIT_PREREQUISITE_TYPES)
   type: TraitPrerequisiteType;
 
-  @ApiProperty({ description: 'Ids it names: professions (comma separated), a skill or a race', required: false, example: 'ranger,druid' })
+  @ApiProperty({
+    description: 'Ids it names: professions (comma separated), a skill or a race',
+    required: false,
+    examples: ['ranger,druid'],
+  })
   @IsString()
   @IsOptional()
   value?: string;
@@ -26,7 +31,7 @@ export class TraitPrerequisiteDto {
 
 /** Character Companion fields of a talent (spec 039), shared by the create and update bodies. */
 export class TraitDetailsDto {
-  @ApiProperty({ type: String, description: 'Training category of the talent', required: false, example: 'combat-expertise' })
+  @ApiProperty({ type: String, description: 'Training category of the talent', required: false, examples: ['combat-expertise'] })
   @IsString()
   @IsOptional()
   talentCategory?: string | null;

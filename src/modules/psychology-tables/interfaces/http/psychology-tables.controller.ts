@@ -21,7 +21,7 @@ export class PsychologyTablesController {
     summary: 'Get the psychology tables',
     description: 'Fright levels, fear results, morale and rally tables, and the resistance roll table. Requires Core Law access.',
   })
-  @ApiOkResponse({ type: PsychologyTablesDto, description: 'Success' })
+  @ApiOkResponse({ type: PsychologyTablesDto, description: 'The psychology tables' })
   @ApiErrors({ 403: 'The user has no Core Law access', 404: 'The psychology tables have not been imported' })
   async getPsychologyTables(@CurrentUser() user: AuthenticatedUser): Promise<PsychologyTablesDto> {
     const query = new GetPsychologyTablesQuery(user.id, user.roles);

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import {
   POISON_CATEGORIES,
   POISON_CONDITIONS,
@@ -11,30 +11,33 @@ import {
   type TimeUnit,
 } from '../../../domain/value-objects/poison-tables.vo.js';
 
+@ApiSchema({ description: 'A range of time.' })
 export class TimeRangeDto {
-  @ApiProperty({ example: 1 })
+  @ApiProperty({ examples: [1], description: 'Shortest time' })
   min: number;
 
-  @ApiProperty({ example: 50 })
+  @ApiProperty({ examples: [50], description: 'Longest time' })
   max: number;
 
-  @ApiProperty({ type: String, enum: TIME_UNITS, example: 'round' })
+  @ApiProperty({ type: String, enum: TIME_UNITS, examples: ['round'], description: 'Unit of time of the range' })
   unit: TimeUnit;
 }
 
+@ApiSchema({ description: 'A range of values.' })
 export class ValueRangeDto {
-  @ApiProperty({ example: -50 })
+  @ApiProperty({ examples: [-50], description: 'Lowest value' })
   min: number;
 
-  @ApiProperty({ example: -10 })
+  @ApiProperty({ examples: [-10], description: 'Highest value' })
   max: number;
 }
 
+@ApiSchema({ description: 'What a poison of a category does at one severity.' })
 export class PoisonSeverityRowDto {
-  @ApiProperty({ type: String, enum: POISON_CATEGORIES, example: 'circulatory' })
+  @ApiProperty({ type: String, enum: POISON_CATEGORIES, examples: ['circulatory'], description: 'Category of the poison' })
   category: PoisonCategory;
 
-  @ApiProperty({ type: String, enum: POISON_SEVERITIES, example: 'mild' })
+  @ApiProperty({ type: String, enum: POISON_SEVERITIES, examples: ['mild'], description: 'Severity of the poisoning' })
   severity: PoisonSeverity;
 
   @ApiProperty({ type: TimeRangeDto, description: 'Onset, counted from the exposure' })
@@ -52,7 +55,7 @@ export class PoisonSeverityRowDto {
   @ApiProperty({ type: ValueRangeDto, nullable: true, description: 'Rounds the hits per round last; null until unconscious' })
   hitsRounds: ValueRangeDto | null;
 
-  @ApiProperty({ type: String, enum: POISON_CONDITIONS, nullable: true })
+  @ApiProperty({ type: String, enum: POISON_CONDITIONS, nullable: true, description: 'Condition the poisoning causes; null causes none' })
   condition: PoisonCondition | null;
 
   @ApiProperty({ type: TimeRangeDto, nullable: true, description: 'Delay between the onset and the condition' })
@@ -65,6 +68,7 @@ export class PoisonSeverityRowDto {
   permanent: boolean;
 }
 
+@ApiSchema({ description: 'The poison tables.' })
 export class PoisonTablesDto {
   @ApiProperty({ type: [PoisonSeverityRowDto], description: 'General effects by poison category and severity' })
   rows: PoisonSeverityRowDto[];

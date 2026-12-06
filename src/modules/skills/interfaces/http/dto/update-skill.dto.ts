@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsOptional, IsString, ValidateNested, IsInt, Min, IsIn } from 'class-validator';
 import { ManeuverProfileDto } from '../../../../skill-categories/interfaces/http/dto/maneuver-profile.dto.js';
@@ -7,28 +7,29 @@ import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entitie
 import { UpdateSkillCommand } from '../../../application/cqrs/commands/update-skill.command.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a skill to change. A missing field keeps its value.' })
 export class UpdateSkillDto {
-  @ApiProperty({ type: String, description: 'Category identifier of the skill', example: 'animal', required: false })
+  @ApiProperty({ type: String, description: 'Category identifier of the skill', examples: ['animal'], required: false })
   @IsString()
   @IsOptional()
   categoryId: string | undefined;
 
-  @ApiProperty({ description: 'Bonus attributes of the skill', example: ['st', 'co'], required: false })
+  @ApiProperty({ type: [String], description: 'Bonus attributes of the skill', examples: [['st', 'co']], required: false })
   @IsArray()
   @IsOptional()
   bonus: string[] | undefined;
 
-  @ApiProperty({ type: String, description: 'Specialization of the skill', example: 'tracking', required: false })
+  @ApiProperty({ type: String, description: 'Specialization of the skill', examples: ['tracking'], required: false })
   @IsString()
   @IsOptional()
   specialization: EnumerationCategory | undefined;
 
-  @ApiProperty({ description: 'The specialization is suggested, not required', required: false, example: true })
+  @ApiProperty({ description: 'The specialization is suggested, not required', required: false, examples: [true] })
   @IsBoolean()
   @IsOptional()
   specializationOptional?: boolean;
 
-  @ApiProperty({ type: String, description: 'Access type of the skill', example: 'public', required: false })
+  @ApiProperty({ type: String, description: 'Access type of the skill', examples: ['public'], required: false })
   @IsIn(ACCESS_TYPES)
   @IsOptional()
   accessType: AccessType;
@@ -43,7 +44,11 @@ export class UpdateSkillDto {
   @IsOptional()
   maneuver?: ManeuverProfileDto | null;
 
-  @ApiProperty({ description: 'Version the client read (from the GET); a different stored version is a 409', required: false, example: 3 })
+  @ApiProperty({
+    description: 'Version the client read (from the GET); a different stored version is a 409',
+    required: false,
+    examples: [3],
+  })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -53,7 +58,7 @@ export class UpdateSkillDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

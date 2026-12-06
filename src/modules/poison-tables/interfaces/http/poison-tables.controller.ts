@@ -22,7 +22,7 @@ export class PoisonTablesController {
     description:
       'General effects of each poison category by severity (onset, duration, penalty, hits, condition). Requires Core Law access.',
   })
-  @ApiOkResponse({ type: PoisonTablesDto, description: 'Success' })
+  @ApiOkResponse({ type: PoisonTablesDto, description: 'The poison tables' })
   @ApiErrors({ 403: 'The user has no Core Law access', 404: 'The poison tables have not been imported' })
   async getPoisonTables(@CurrentUser() user: AuthenticatedUser): Promise<PoisonTablesDto> {
     const query = new GetPoisonTablesQuery(user.id, user.roles);

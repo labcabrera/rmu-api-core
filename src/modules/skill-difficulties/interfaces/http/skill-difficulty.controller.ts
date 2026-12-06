@@ -1,6 +1,6 @@
 import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import type { AuthenticatedUser } from '../../../shared/interfaces/http/authenticated-request.js';
 import { CurrentUser } from '../../../shared/interfaces/http/current-user.decorator.js';
@@ -22,7 +22,7 @@ export class SkillDifficultyController {
     summary: 'Get every difficulty guide',
     description: 'The example difficulties of every skill and the general scale (skillId general). Requires Core Law access.',
   })
-  @ApiOkResponse({ type: [SkillDifficultyGuideDto], description: 'Success' })
+  @ApiOkResponse({ type: [SkillDifficultyGuideDto], description: 'The difficulty guide of every skill' })
   @ApiErrors({ 403: 'The user has no Core Law access' })
   async findAll(@CurrentUser() user: AuthenticatedUser): Promise<SkillDifficultyGuideDto[]> {
     const query = new GetSkillDifficultiesQuery(user.id, user.roles);
@@ -31,13 +31,14 @@ export class SkillDifficultyController {
   }
 
   @Get(':skillId')
+  @ApiParam({ name: 'skillId', description: 'Identifier of the skill' })
   @ApiOperation({
     operationId: 'getSkillDifficulty',
     summary: 'Get the difficulty guide of a skill',
     description:
       'The example difficulties of the skill. A skill without examples gets the general scale with fallback true. Requires Core Law access.',
   })
-  @ApiOkResponse({ type: SkillDifficultyGuideDto, description: 'Success' })
+  @ApiOkResponse({ type: SkillDifficultyGuideDto, description: 'The difficulty guide of the skill' })
   @ApiErrors({ 403: 'The user has no Core Law access', 404: 'The guides have not been imported' })
   async findBySkill(@Param('skillId') skillId: string, @CurrentUser() user: AuthenticatedUser): Promise<SkillDifficultyGuideDto> {
     const query = new GetSkillDifficultyQuery(skillId, user.id, user.roles);

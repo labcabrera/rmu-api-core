@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Min, ValidateNested } from 'class-validator';
 import {
@@ -11,26 +11,31 @@ import {
 } from '../../../domain/value-objects/maneuver-profile.vo.js';
 import type { ManeuverLightUsage, ManeuverResultKind, ManeuverType } from '../../../domain/value-objects/maneuver-profile.vo.js';
 
+@ApiSchema({ description: 'Action points a maneuver takes, as a range.' })
 export class ManeuverActionPointsDto {
-  @ApiProperty({ description: 'Minimum action points', example: 1 })
+  @ApiProperty({ description: 'Minimum action points', examples: [1] })
   @IsInt()
   @Min(0)
   min: number;
 
-  @ApiProperty({ description: 'Maximum action points (no penalty when the maneuver uses them all)', example: 4 })
+  @ApiProperty({ description: 'Maximum action points (no penalty when the maneuver uses them all)', examples: [4] })
   @IsInt()
   @Min(0)
   max: number;
 }
 
 /** Stored (own) maneuver profile: every field is optional. Used in requests and as raw values in responses. */
+@ApiSchema({
+  description:
+    'How the maneuvers of a skill or a category are declared and resolved. Every field is optional: a missing one takes the default.',
+})
 export class ManeuverProfileDto {
   @ApiProperty({ description: 'Maneuver type proposed when declaring', enum: MANEUVER_TYPES, required: false })
   @IsIn(MANEUVER_TYPES)
   @IsOptional()
   defaultType?: ManeuverType;
 
-  @ApiProperty({ description: 'Absolute maneuver result table', example: 'generic', required: false })
+  @ApiProperty({ description: 'Absolute maneuver result table', examples: ['generic'], required: false })
   @IsString()
   @IsNotEmpty()
   @IsOptional()
@@ -51,7 +56,11 @@ export class ManeuverProfileDto {
   @IsOptional()
   movement?: boolean;
 
-  @ApiProperty({ description: 'Light usage', enum: MANEUVER_LIGHT_USAGES, required: false })
+  @ApiProperty({
+    description: 'How the maneuver depends on light, so that darkness penalizes it or not',
+    enum: MANEUVER_LIGHT_USAGES,
+    required: false,
+  })
   @IsIn(MANEUVER_LIGHT_USAGES)
   @IsOptional()
   light?: ManeuverLightUsage;
@@ -74,23 +83,35 @@ export class ManeuverProfileDto {
 }
 
 /** Effective maneuver profile: category values overridden by the skill and completed with defaults. */
+@ApiSchema({
+  description: 'How the maneuvers of a skill are declared and resolved, with the values of its category and the defaults already applied.',
+})
 export class EffectiveManeuverProfileDto {
-  @ApiProperty({ enum: MANEUVER_TYPES, example: 'absolute' })
+  @ApiProperty({ enum: MANEUVER_TYPES, examples: ['absolute'], description: 'Maneuver type proposed when declaring' })
   defaultType: ManeuverType;
 
-  @ApiProperty({ example: 'generic' })
+  @ApiProperty({ examples: ['generic'], description: 'Absolute maneuver result table' })
   resultTable: string;
 
-  @ApiProperty({ type: String, enum: MANEUVER_RESULT_KINDS, example: 'standard' })
+  @ApiProperty({
+    type: String,
+    enum: MANEUVER_RESULT_KINDS,
+    examples: ['standard'],
+    description: 'How the result is read: standard tables, morale and rally tables, or a price',
+  })
   resultKind: ManeuverResultKind;
 
-  @ApiProperty({ example: false })
+  @ApiProperty({ examples: [false], description: 'Requires freedom of movement (armor and encumbrance apply)' })
   movement: boolean;
 
-  @ApiProperty({ enum: MANEUVER_LIGHT_USAGES, example: 'none' })
+  @ApiProperty({
+    enum: MANEUVER_LIGHT_USAGES,
+    examples: ['none'],
+    description: 'How the maneuver depends on light, so that darkness penalizes it or not',
+  })
   light: ManeuverLightUsage;
 
-  @ApiProperty({ type: ManeuverActionPointsDto, required: false })
+  @ApiProperty({ type: ManeuverActionPointsDto, required: false, description: 'Action point range' })
   actionPoints?: ManeuverActionPointsDto;
 
   static fromProfile(profile: EffectiveManeuverProfile): EffectiveManeuverProfileDto {

@@ -20,11 +20,11 @@ This project is part of RMU Online: https://github.com/labcabrera/rmu-platform
 This API exposes endpoints to manage the common entities of the RMU ecosystem: realms, races, professions, cultures,
 skills (and categories), traits, enumerations and other related entities.
 
-![API Core Context System](diagrams/c4-context.png)
+![System context](docs/diagrams/c4-context.svg)
 
 The main aggregates are:
 
-![Class diagram](diagrams/class-diagram.png)
+![Class diagram](docs/diagrams/class-diagram.png)
 
 ## Getting started
 
@@ -95,6 +95,9 @@ pnpm start:prod
 | `pnpm check:swc` | `scripts/check-swc-metadata.cjs`: fails on the decorators SWC cannot compile like tsc (see the SWC convention under [Project layout](#project-layout)); `--fix` adds the missing `type` |
 | `pnpm check` | lint + typecheck + `check:swc` + unit tests |
 | `make check` | `pnpm check` plus the e2e tests |
+| `pnpm openapi:export` / `make contract-export` | builds and writes the OpenAPI contract to `docs/apis/provided/rmu-api-core-v1.yaml`, without starting the service or connecting to anything |
+| `pnpm openapi:check` / `make contract-check` | fails when that file differs from what the code generates (CI runs it) |
+| `pnpm openapi:lint` / `make contract-lint` | validates that file with Spectral and the rules of `.spectral.yaml` |
 
 Tests run on Vitest with SWC (`vitest.config.ts`, projects `unit` and `e2e`). The first `test:e2e` run downloads a
 `mongod` binary to `~/.cache/mongodb-binaries`, once, in the `globalSetup` of the e2e project
@@ -255,8 +258,22 @@ data/scripts/run.sh data/scripts/import-skill-difficulties.js data/character-com
   moved on, the answer is 409 `version-conflict` and nothing changes. Without it, the update is applied to the current
   version (image changes do that). Documents stored before versions existed count as version 0. A `PATCH` that leaves
   the entity as it was answers 200 with the stored entity, the same `version` and no event.
+- **Created entities:** a `POST` that creates an entity answers 201 with `Location`, the address of the new entity as
+  a reference relative to the address of the request (`races/<id>` for `POST /v1/races`), because the gateway serves
+  the API under a prefix it strips. `@ApiCreated(Dto)` documents the response and sends the header.
 - **Request limit:** `RMU_THROTTLE_LIMIT` requests per client IP and `RMU_THROTTLE_TTL_MS` window (429 with
   `Retry-After`); `/v1/health` and the Kafka handlers are never limited.
+
+## API and contracts
+
+The contract of the API is [docs/apis/provided/rmu-api-core-v1.yaml](docs/apis/provided/rmu-api-core-v1.yaml). It is
+generated from the controllers and DTOs: after changing them, run `make contract-export` and commit the result. A
+running service also serves it at `/api-spec`, with the Swagger UI at `/api-docs`.
+
+## Documentation
+
+Architecture, configuration, security, testing and deployment: [docs/](docs/index.md). `make help` lists the Makefile
+targets.
 
 ## Docker
 
@@ -302,8 +319,7 @@ Run the API with `init: true` in compose. The SWC caveats under [Project layout]
 `type: String` for string union aliases in `@ApiProperty`/`@Prop`, and no bare `@Inject()`; `pnpm check:swc` finds
 both.
 
-Core calls no other API, so it has no HTTP client. The APIs that do (items, strategic, tactical, users) share two files
-that are not in core:
+The APIs that call other APIs (core, items, strategic, tactical, users) share two files:
 
 - `shared/infrastructure/http/http-client.ts`: `fetch` with a timeout (`RMU_HTTP_TIMEOUT_MS`, 10000 by default). A
   timeout is a 504 `upstream-timeout`, a network failure a 502, an upstream 400/422 a 400 and an upstream 404/5xx a 502,

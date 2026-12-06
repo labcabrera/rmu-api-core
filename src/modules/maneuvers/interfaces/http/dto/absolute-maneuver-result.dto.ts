@@ -1,22 +1,23 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import type { AbsoluteManeuverResult } from '../../../domain/value-objects/absolute-maneuver-result.vo.js';
 import type { ManeuverEffect, ManeuverEffectStatus } from '../../../domain/value-objects/maneuver-effect.vo.js';
 import type { ResultCode } from '../../../domain/value-objects/maneuver-result.vo.js';
 
+@ApiSchema({ description: 'An effect a maneuver result has on the character.' })
 export class ManeuverEffectDto {
-  @ApiProperty({ type: String, description: 'Effect status', example: 'retryBonus' })
+  @ApiProperty({ type: String, description: 'What the effect does to the character', examples: ['retryBonus'] })
   status: ManeuverEffectStatus;
 
-  @ApiProperty({ description: 'Effect value', example: 10, required: false })
+  @ApiProperty({ description: 'Amount of the effect, when it has one', examples: [10], required: false })
   value?: number;
 
-  @ApiProperty({ description: 'Affected modifier', required: false })
+  @ApiProperty({ description: 'Modifier the effect changes, when it changes one', required: false })
   modifier?: string;
 
-  @ApiProperty({ description: 'Duration in rounds', example: 1, required: false })
+  @ApiProperty({ description: 'Duration in rounds', examples: [1], required: false })
   rounds?: number;
 
-  @ApiProperty({ description: 'Rounds before the effect applies', example: 1, required: false })
+  @ApiProperty({ description: 'Rounds before the effect applies', examples: [1], required: false })
   roundDelay?: number;
 
   static fromEntity(entity: ManeuverEffect): ManeuverEffectDto {
@@ -24,23 +25,28 @@ export class ManeuverEffectDto {
   }
 }
 
+@ApiSchema({ description: 'Result of an absolute maneuver.' })
 export class AbsoluteManeuverResultDto {
-  @ApiProperty({ type: String, description: 'The result value', example: 'success', required: true })
+  @ApiProperty({ type: String, description: 'The result value', examples: ['success'], required: true })
   result: ResultCode;
 
-  @ApiProperty({ description: 'Result text (followed by the unusual event text when requested)', example: 'Success.', required: true })
+  @ApiProperty({ description: 'Result text (followed by the unusual event text when requested)', examples: ['Success.'], required: true })
   message: string;
 
-  @ApiProperty({ description: 'Translations of message by language code', example: { es: 'Éxito.' }, required: false })
+  @ApiProperty({ description: 'Translations of message by language code', examples: [{ es: 'Éxito.' }], required: false })
   messageTranslations?: Record<string, string>;
 
-  @ApiProperty({ description: 'Result effects', type: [ManeuverEffectDto], required: false })
+  @ApiProperty({ description: 'Effects of the result on the character', type: [ManeuverEffectDto], required: false })
   effects?: ManeuverEffectDto[];
 
-  @ApiProperty({ description: 'Penalty until an absolute success is achieved (negative), from the effects', example: -25, required: false })
+  @ApiProperty({
+    description: 'Penalty until an absolute success is achieved (negative), from the effects',
+    examples: [-25],
+    required: false,
+  })
   penaltyUntilAbsoluteSuccess?: number;
 
-  @ApiProperty({ description: 'Bonus until an absolute failure is achieved, from the effects', example: 10, required: false })
+  @ApiProperty({ description: 'Bonus until an absolute failure is achieved, from the effects', examples: [10], required: false })
   bonusUntilAbsoluteFailure?: number;
 
   @ApiProperty({ description: 'Unusual event text of the table, only when unusualEvent=true', required: false })

@@ -1,18 +1,19 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 import type { CultureView } from '../../../application/read-models/culture-view.js';
 import { CultureSkillRankDto } from './culture-skill-rank.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'A culture a character grows up in, with the skill ranks it gives.' })
 export class CultureDto {
-  @ApiProperty({ description: 'Culture identifier', example: 'culture-001' })
+  @ApiProperty({ description: 'Culture identifier', examples: ['culture-001'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Name of the culture', example: 'Nomad' })
+  @ApiProperty({ description: 'Name of the culture', examples: ['Nomad'] })
   name: string;
 
   @ApiProperty({ description: 'Culture ranks entries', type: [CultureSkillRankDto] })
@@ -30,27 +31,32 @@ export class CultureDto {
   @ApiProperty({
     description: 'Indicative development cost of the culture ranks (Core Law §12.6). Computed, read only',
     readOnly: true,
-    example: 80,
+    examples: [80],
   })
   developmentCost: number;
 
   @ApiProperty({ type: String, description: 'Description of the culture' })
   description: string | null;
 
-  @ApiProperty({ type: String, description: 'Image URL of the culture', required: false, example: 'images/cultures/nomad.png' })
+  @ApiProperty({ type: String, description: 'Image URL of the culture', required: false, examples: ['images/cultures/nomad.png'] })
   imageUrl: string | null;
 
-  @ApiProperty({ description: 'Owner identifier', example: 'user-123' })
+  @ApiProperty({ description: 'Identifier of the user who owns it', examples: ['user-123'] })
   owner: string;
 
-  @ApiProperty({ type: String, description: 'Access type', required: true, example: 'private' })
+  @ApiProperty({
+    type: String,
+    description: 'Who reads it: public (every signed-in user) or private (its owner)',
+    required: true,
+    examples: ['private'],
+  })
   accessType: AccessType;
 
   @ApiProperty({
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 
@@ -74,16 +80,16 @@ export class CultureDto {
   }
 }
 
+@ApiSchema({ description: 'A page of cultures.' })
 export class CulturePageDto {
   @ApiProperty({
     type: [CultureDto],
-    description: 'Cultures',
-    isArray: true,
+    description: 'Cultures of the page',
   })
   content: CultureDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

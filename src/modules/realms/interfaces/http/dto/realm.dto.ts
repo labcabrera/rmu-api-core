@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Realm } from '../../../domain/aggregates/realm.js';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
@@ -9,49 +9,50 @@ import { EntityShareDto } from '../../../../shared/interfaces/http/dto/entity-sh
 /** What the caller can do with the entity (spec 069). A response never carries 'none'. */
 export const RESPONSE_ACCESS_LEVELS = ['read', 'write', 'manage'] as const;
 
+@ApiSchema({ description: 'A game world.' })
 export class RealmDto {
-  @ApiProperty({ description: 'Unique identifier for the realm', example: 'lotr' })
+  @ApiProperty({ description: 'Unique identifier for the realm', examples: ['lotr'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Name of the realm', example: 'Lord of the Rings' })
+  @ApiProperty({ description: 'Name of the realm', examples: ['Lord of the Rings'] })
   name: string;
 
-  @ApiProperty({ description: 'Magic presence in the realm', example: 'limited' })
+  @ApiProperty({ description: 'Magic presence in the realm', examples: ['limited'] })
   magicPresence: string;
 
-  @ApiProperty({ description: 'Short description of the realm', required: false, example: 'A fantasy world' })
+  @ApiProperty({ description: 'Short description of the realm', required: false, examples: ['A fantasy world'] })
   shortDescription?: string;
 
-  @ApiProperty({ description: 'Description of the realm', required: false, example: 'A fantasy world created by J.R.R. Tolkien' })
+  @ApiProperty({ description: 'Description of the realm', required: false, examples: ['A fantasy world created by J.R.R. Tolkien'] })
   description?: string;
 
-  @ApiProperty({ description: 'Image URL of the realm', required: false, example: 'https://example.com/images/realms/lotr.jpg' })
+  @ApiProperty({ description: 'Image URL of the realm', required: false, examples: ['https://example.com/images/realms/lotr.jpg'] })
   imageUrl?: string;
 
-  @ApiProperty({ description: 'Owner of the realm', example: 'user123' })
+  @ApiProperty({ description: 'Owner of the realm', examples: ['user123'] })
   owner: string;
 
-  @ApiProperty({ type: String, description: 'Access type', example: 'public' })
+  @ApiProperty({ type: String, description: 'Who reads it: public (every signed-in user) or private (its owner)', examples: ['public'] })
   accessType: AccessType;
 
   @ApiProperty({
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 
-  @ApiProperty({ description: 'Generic realm (RMU Core), usable from any campaign', example: false })
+  @ApiProperty({ description: 'Generic realm (RMU Core), usable from any campaign', examples: [false] })
   generic: boolean;
 
   @ApiProperty({
     enum: RESPONSE_ACCESS_LEVELS,
     description: 'What the caller can do: read; write (edit it and its races and enumerations); manage (also delete, visibility, shares)',
-    example: 'manage',
+    examples: ['manage'],
   })
   access: AccessLevel;
 
@@ -78,16 +79,16 @@ export class RealmDto {
   }
 }
 
+@ApiSchema({ description: 'A page of realms.' })
 export class RealmPageDto {
   @ApiProperty({
     type: [RealmDto],
-    description: 'Realms',
-    isArray: true,
+    description: 'Realms of the page',
   })
   content: RealmDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

@@ -13,7 +13,7 @@ DEVELOP_BRANCH ?= develop
 RELEASE_BUMP   ?=
 
 .DEFAULT_GOAL := help
-.PHONY: help check docker-build docker-stop docker-run docker-logs docker-push create-release
+.PHONY: help check docker-build docker-stop docker-run docker-logs docker-push create-release contract-export contract-check contract-lint
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -75,3 +75,14 @@ create-release: ## Release develop to master with semantic-release (tag + CHANGE
 		&& git commit -q -m "chore: prepare next development version $$next" package.json \
 		&& echo "Released $$version, $(DEVELOP_BRANCH) is now at $$next"
 	git push $(REMOTE) $(DEVELOP_BRANCH)
+
+##@ Contracts
+
+contract-export: ## Regenerate docs/apis/provided/rmu-api-core-v1.yaml from the controllers and DTOs
+	pnpm run openapi:export
+
+contract-check: ## Fail when docs/apis/provided/rmu-api-core-v1.yaml is not up to date with the code
+	pnpm run openapi:check
+
+contract-lint: ## Validate docs/apis/provided/rmu-api-core-v1.yaml with the Spectral rules of .spectral.yaml
+	pnpm run openapi:lint

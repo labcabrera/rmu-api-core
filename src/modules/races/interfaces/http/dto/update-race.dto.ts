@@ -5,18 +5,19 @@ import { SexBasedAttributeDto } from './sex-based-attribute.dto.js';
 import { UpdateRaceCommand } from '../../../application/cqrs/commands/update-race.command.js';
 import { RaceTraitDto } from './race-trait.dto.js';
 import { Type } from 'class-transformer';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of a race to change. A missing field keeps its value.' })
 export class UpdateRaceDto {
-  @ApiProperty({ description: 'Name of the race', example: 'Elf', required: false })
+  @ApiProperty({ description: 'Name of the race', examples: ['Elf'], required: false })
   // Absent keeps the name; null or '' is a 400 (a name cannot be cleared).
   @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
   name?: string;
 
-  @ApiProperty({ description: 'Archetype of the race', example: 'wood-elf', required: false })
+  @ApiProperty({ description: 'Archetype of the race', examples: ['wood-elf'], required: false })
   @IsString()
   @IsOptional()
   archetype?: string;
@@ -28,7 +29,7 @@ export class UpdateRaceDto {
   @IsOptional()
   realmId?: string;
 
-  @ApiProperty({ description: 'Size identifier for the race', example: 'Medium', required: false })
+  @ApiProperty({ description: 'Size identifier for the race', examples: ['Medium'], required: false })
   @IsString()
   @IsOptional()
   sizeId?: string;
@@ -82,7 +83,7 @@ export class UpdateRaceDto {
   @IsOptional()
   baseDevPoints?: number;
 
-  @ApiProperty({ description: 'Racial armor bonus', example: 1, required: false })
+  @ApiProperty({ description: 'Racial armor bonus', examples: [1], required: false })
   @IsNumber()
   @IsOptional()
   baseAt?: number;
@@ -110,12 +111,16 @@ export class UpdateRaceDto {
   @IsOptional()
   description?: string;
 
-  @ApiProperty({ description: 'Image URL of the race', required: false, example: 'https://example.com/images/races/elf.jpg' })
+  @ApiProperty({ description: 'Image URL of the race', required: false, examples: ['https://example.com/images/races/elf.jpg'] })
   @IsString()
   @IsOptional()
   imageUrl?: string;
 
-  @ApiProperty({ description: 'Version the client read (from the GET); a different stored version is a 409', required: false, example: 3 })
+  @ApiProperty({
+    description: 'Version the client read (from the GET); a different stored version is a 409',
+    required: false,
+    examples: [3],
+  })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -125,7 +130,7 @@ export class UpdateRaceDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

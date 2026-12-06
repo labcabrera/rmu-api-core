@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsString, IsOptional } from 'class-validator';
 import { CreateManeuverModifierCommand } from '../../../application/cqrs/commands/create-maneuver-modifier.command.js';
 import { MANEUVER_MODIFIER_TYPES } from '../../../domain/value-objects/maneuver-modifier-type.vo.js';
@@ -7,17 +7,26 @@ import type { AccessType } from '../../../../shared/domain/entities/access-type.
 import { ManeuverModifierDefinitionFields } from './maneuver-modifier.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create a maneuver modifier.' })
 export class CreateManeuverModifierDto extends ManeuverModifierDefinitionFields {
-  @ApiProperty({ description: 'Unique key', example: 'some-modifier' })
+  @ApiProperty({ description: 'Key of the modifier, unique', examples: ['some-modifier'] })
   @IsString()
   @IsNotEmpty()
   key: string;
 
-  @ApiProperty({ enum: MANEUVER_MODIFIER_TYPES, example: 'flag' })
+  @ApiProperty({
+    enum: MANEUVER_MODIFIER_TYPES,
+    examples: ['flag'],
+    description: 'How the modifier is applied: flag (on or off), choice (one of its options) or number (a value per unit)',
+  })
   @IsIn(MANEUVER_MODIFIER_TYPES)
   type: ManeuverModifierType;
 
-  @ApiProperty({ type: String, example: 'public' })
+  @ApiProperty({
+    type: String,
+    examples: ['public'],
+    description: 'Who reads the modifier: public (every signed-in user) or private (its owner)',
+  })
   @IsIn(['public', 'private'])
   accessType: AccessType;
 
@@ -25,7 +34,7 @@ export class CreateManeuverModifierDto extends ManeuverModifierDefinitionFields 
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, only an admin sets it) or user. Missing on create means user',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

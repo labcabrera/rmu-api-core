@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import {
   CAUTERIZATION_BLEEDING,
   CRITICAL_SEVERITIES,
@@ -24,45 +24,49 @@ import {
   type TreatmentProcedure,
 } from '../../../domain/value-objects/healing-tables.vo.js';
 
+@ApiSchema({ description: 'Difficulty of treating one type and severity of injury with a procedure.' })
 export class TreatmentDifficultyDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, example: 'stitches' })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['stitches'], description: 'Treatment procedure' })
   procedure: TreatmentProcedure;
 
-  @ApiProperty({ type: String, enum: TREATMENT_INJURY_TYPES, example: 'cut-burn' })
+  @ApiProperty({ type: String, enum: TREATMENT_INJURY_TYPES, examples: ['cut-burn'], description: 'Type of injury treated' })
   injuryType: TreatmentInjuryType;
 
-  @ApiProperty({ type: String, enum: INJURY_SEVERITIES, example: 'light' })
+  @ApiProperty({ type: String, enum: INJURY_SEVERITIES, examples: ['light'], description: 'Severity of the injury treated' })
   severity: InjurySeverity;
 
-  @ApiProperty({ type: String, enum: DIFFICULTY_KEYS, description: 'Maneuver difficulty key (Table 5-1)', example: 'm' })
+  @ApiProperty({ type: String, enum: DIFFICULTY_KEYS, description: 'Maneuver difficulty key (Table 5-1)', examples: ['m'] })
   difficulty: DifficultyKey;
 }
 
+@ApiSchema({ description: 'Rules common to every treatment.' })
 export class TreatmentRulesDto {
-  @ApiProperty({ description: 'Difficulty steps added on a head injury', example: 1 })
+  @ApiProperty({ description: 'Difficulty steps added on a head injury', examples: [1] })
   headDifficultySteps: number;
 
-  @ApiProperty({ description: 'Modifier per point of bleeding when cauterizing', example: -5 })
+  @ApiProperty({ description: 'Modifier per point of bleeding when cauterizing', examples: [-5] })
   cauterizePenaltyPerBleeding: number;
 
   @ApiProperty({ type: [String], enum: TREATMENT_PROCEDURES, description: 'Procedures that need a bleeding injury' })
   bleedingProcedures: TreatmentProcedure[];
 
-  @ApiProperty({ type: [String], description: 'Locations where a tourniquet applies', example: ['arm', 'leg'] })
+  @ApiProperty({ type: [String], description: 'Locations where a tourniquet applies', examples: [['arm', 'leg']] })
   tourniquetLocations: string[];
 }
 
+@ApiSchema({ description: 'How long a treatment procedure takes.' })
 export class TreatmentDurationDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, example: 'tourniquet' })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['tourniquet'], description: 'Treatment procedure' })
   procedure: TreatmentProcedure;
 
-  @ApiProperty({ type: Number, nullable: true, description: 'Rounds in tactical combat; null: not offered there', example: 2 })
+  @ApiProperty({ type: Number, nullable: true, description: 'Rounds in tactical combat; null: not offered there', examples: [2] })
   rounds: number | null;
 
-  @ApiProperty({ description: 'The rounds are multiplied by the bleeding of the wound', example: false })
+  @ApiProperty({ description: 'The rounds are multiplied by the bleeding of the wound', examples: [false] })
   perBleeding: boolean;
 }
 
+@ApiSchema({ description: 'A band of rolls of a cauterization and what it does.' })
 export class CauterizationRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Lowest roll of the band (null is open)' })
   min: number | null;
@@ -70,7 +74,7 @@ export class CauterizationRowDto {
   @ApiProperty({ type: Number, nullable: true, description: 'Highest roll of the band (null is open)' })
   max: number | null;
 
-  @ApiProperty({ type: String, enum: MANEUVER_RESULTS })
+  @ApiProperty({ type: String, enum: MANEUVER_RESULTS, description: 'Result of the maneuver in this band' })
   result: ManeuverResult;
 
   @ApiProperty({ type: String, enum: CAUTERIZATION_BLEEDING, description: 'Effect on the bleeding of the wound' })
@@ -79,36 +83,51 @@ export class CauterizationRowDto {
   @ApiProperty({ type: String, enum: CRITICAL_SEVERITIES, nullable: true, description: 'Heat critical taken (null: none)' })
   heatSeverity: CriticalSeverity | null;
 
-  @ApiProperty({ description: 'Number of d10 hits taken', example: 1 })
+  @ApiProperty({ description: 'Number of d10 hits taken', examples: [1] })
   hitsDice: number;
 }
 
+@ApiSchema({ description: 'A type and severity of injury that needs surgery.' })
 export class SurgeryRequirementDto {
-  @ApiProperty({ type: String, enum: TREATMENT_INJURY_TYPES.filter(t => t !== 'unknown'), example: 'bone' })
+  @ApiProperty({
+    type: String,
+    enum: TREATMENT_INJURY_TYPES.filter(t => t !== 'unknown'),
+    examples: ['bone'],
+    description: 'Type of injury that needs surgery',
+  })
   injuryType: RecoveryInjuryType;
 
-  @ApiProperty({ type: String, enum: INJURY_SEVERITIES, example: 'severe' })
+  @ApiProperty({
+    type: String,
+    enum: INJURY_SEVERITIES,
+    examples: ['severe'],
+    description: 'Severity from which that type of injury needs surgery',
+  })
   severity: InjurySeverity;
 }
 
+@ApiSchema({ description: 'A limit to the pace of a character.' })
 export class PaceLimitDto {
   @ApiProperty({ type: String, enum: PACES, description: 'Fastest pace' })
   pace: Pace;
 }
 
+@ApiSchema({ description: 'Whether a treated limb can be used.' })
 export class LimbUnusableDto {
   @ApiProperty({ description: 'The limb cannot be used while treated' })
   limbUnusable: boolean;
 }
 
+@ApiSchema({ description: 'Limits of a character with a splinted limb.' })
 export class SplintLimitsDto {
-  @ApiProperty({ type: PaceLimitDto })
+  @ApiProperty({ type: PaceLimitDto, description: 'Limits of a splinted leg' })
   leg: PaceLimitDto;
 
-  @ApiProperty({ type: LimbUnusableDto })
+  @ApiProperty({ type: LimbUnusableDto, description: 'Limits of a splinted arm' })
   arm: LimbUnusableDto;
 }
 
+@ApiSchema({ description: 'Limits to the pace of a character with a leg in a cast.' })
 export class CastLegLimitsDto {
   @ApiProperty({ type: String, enum: PACES, description: 'Fastest pace without support' })
   pace: Pace;
@@ -120,22 +139,25 @@ export class CastLegLimitsDto {
   crutches: Pace;
 }
 
+@ApiSchema({ description: 'Limits of a character with a limb in a cast.' })
 export class CastLimitsDto {
-  @ApiProperty({ type: CastLegLimitsDto })
+  @ApiProperty({ type: CastLegLimitsDto, description: 'Limits of a leg in a cast' })
   leg: CastLegLimitsDto;
 
-  @ApiProperty({ description: 'Factor of the maneuver penalty of the injury (not of the recovery)', example: 0.5 })
+  @ApiProperty({ description: 'Factor of the maneuver penalty of the injury (not of the recovery)', examples: [0.5] })
   maneuverPenaltyFactor: number;
 }
 
+@ApiSchema({ description: 'Limits a treatment puts on a character while it lasts.' })
 export class TreatmentLimitsDto {
-  @ApiProperty({ type: SplintLimitsDto })
+  @ApiProperty({ type: SplintLimitsDto, description: 'Limits while a limb is splinted' })
   splint: SplintLimitsDto;
 
-  @ApiProperty({ type: CastLimitsDto })
+  @ApiProperty({ type: CastLimitsDto, description: 'Limits while a limb is in a cast' })
   cast: CastLimitsDto;
 }
 
+@ApiSchema({ description: 'Rules of a tourniquet.' })
 export class TourniquetRulesDto {
   @ApiProperty({ description: 'Rounds a tourniquet stays tight before it must be loosened' })
   loosenEveryRounds: number;
@@ -144,6 +166,7 @@ export class TourniquetRulesDto {
   graceRounds: number;
 }
 
+@ApiSchema({ description: 'Rules of stabilizing a dying character.' })
 export class StabilizeRulesDto {
   @ApiProperty({ type: String, enum: DIFFICULTY_KEYS, description: 'Difficulty of the roll made each round' })
   difficulty: DifficultyKey;
@@ -155,6 +178,7 @@ export class StabilizeRulesDto {
   absoluteRounds: number;
 }
 
+@ApiSchema({ description: 'Range of the recovery modifier of a salve.' })
 export class SalveModifierRangeDto {
   @ApiProperty({ description: 'Lowest recovery modifier of a salve' })
   min: number;
@@ -163,6 +187,7 @@ export class SalveModifierRangeDto {
   max: number;
 }
 
+@ApiSchema({ description: 'The healing and treatment tables.' })
 export class HealingTablesDto {
   @ApiProperty({ description: 'Days for a light injury to fade by roll band and injury type', type: [Object] })
   recoveryDays: RecoveryDaysRow[];

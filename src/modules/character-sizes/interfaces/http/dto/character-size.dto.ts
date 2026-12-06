@@ -1,17 +1,18 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import type { CharacterSize } from '../../../../shared/domain/entities/character-size.js';
 
+@ApiSchema({ description: 'A size category.' })
 export class CharacterSizeDto {
-  @ApiProperty({ description: 'Unique identifier of the character size', example: 'medium' })
+  @ApiProperty({ description: 'Unique identifier of the character size', examples: ['medium'] })
   id: string;
 
-  @ApiProperty({ description: 'Index of the character size', example: 1 })
+  @ApiProperty({ description: 'Index of the character size', examples: [1] })
   index: number;
 
-  @ApiProperty({ description: 'Name of the character size', example: 'Medium' })
+  @ApiProperty({ description: 'Name of the character size', examples: ['Medium'] })
   name: string;
 
-  @ApiProperty({ description: 'Hit multiplier for the character size', example: 1.0 })
+  @ApiProperty({ description: 'Hit multiplier for the character size', examples: [1.0] })
   hitMultiplier: number;
 
   static fromEntity(entity: CharacterSize): CharacterSizeDto {

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsNotEmpty, IsOptional, IsString, ValidateNested, IsIn } from 'class-validator';
 import { ManeuverProfileDto } from '../../../../skill-categories/interfaces/http/dto/maneuver-profile.dto.js';
@@ -7,32 +7,33 @@ import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entitie
 import { CreateSkillCommand } from '../../../application/cqrs/commands/create-skill.command.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Data to create a skill.' })
 export class CreateSkillDto {
-  @ApiProperty({ description: 'Unique identifier of the skill', example: 'animal-handling' })
+  @ApiProperty({ description: 'Unique identifier of the skill', examples: ['animal-handling'] })
   @IsString()
   @IsNotEmpty()
   id!: string;
 
-  @ApiProperty({ description: 'Category identifier of the skill', example: 'animal' })
+  @ApiProperty({ description: 'Category identifier of the skill', examples: ['animal'] })
   @IsString()
   @IsNotEmpty()
   categoryId!: string;
 
-  @ApiProperty({ description: 'Bonus attributes of the skill', example: ['strength', 'dexterity'] })
+  @ApiProperty({ description: 'Bonus attributes of the skill', examples: [['strength', 'dexterity']] })
   @IsArray()
   bonus!: string[];
 
-  @ApiProperty({ type: String, description: 'Specialization of the skill', example: 'tracking' })
+  @ApiProperty({ type: String, description: 'Specialization of the skill', examples: ['tracking'] })
   @IsString()
   @IsOptional()
   specialization: EnumerationCategory | null;
 
-  @ApiProperty({ description: 'The specialization is suggested, not required', required: false, example: false })
+  @ApiProperty({ description: 'The specialization is suggested, not required', required: false, examples: [false] })
   @IsBoolean()
   @IsOptional()
   specializationOptional?: boolean;
 
-  @ApiProperty({ type: String, description: 'Access type of the skill', example: 'public' })
+  @ApiProperty({ type: String, description: 'Access type of the skill', examples: ['public'] })
   @IsIn(ACCESS_TYPES)
   accessType: AccessType;
 
@@ -46,7 +47,7 @@ export class CreateSkillDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, only an admin sets it) or user. Missing on create means user',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

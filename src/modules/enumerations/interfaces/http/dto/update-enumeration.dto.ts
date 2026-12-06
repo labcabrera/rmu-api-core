@@ -1,22 +1,23 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsString, IsOptional, IsInt, IsNotEmpty, Min } from 'class-validator';
 import { UpdateEnumerationCommand } from '../../../application/cqrs/commands/update-enumeration.command.js';
 import { ENUMERATION_CATEGORIES, type EnumerationCategory } from '../../../domain/value-objects/enumeration-category.vo.js';
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'Fields of an enumeration to change. A missing field keeps its value.' })
 export class UpdateEnumerationDto {
   @ApiProperty({
     type: String,
-    description: 'Key; it cannot change (spec 050), so it is only accepted when it normalizes to the stored one',
-    example: 'black-speech',
+    description: 'Key; it cannot change, so it is only accepted when it normalizes to the stored one',
+    examples: ['black-speech'],
     required: false,
   })
   @IsString()
   @IsOptional()
   key: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Name as the user writes it', example: 'Black Speech', required: false })
+  @ApiProperty({ type: String, description: 'Name as the user writes it', examples: ['Black Speech'], required: false })
   @IsString()
   @IsNotEmpty()
   @IsOptional()
@@ -24,7 +25,7 @@ export class UpdateEnumerationDto {
 
   @ApiProperty({
     description: 'Enumeration category',
-    example: 'animal',
+    examples: ['animal'],
     enum: ENUMERATION_CATEGORIES,
     enumName: 'EnumerationCategory',
     required: true,
@@ -33,12 +34,12 @@ export class UpdateEnumerationDto {
   @IsOptional()
   category: EnumerationCategory | undefined;
 
-  @ApiProperty({ type: String, description: 'Optional realm id for the enumeration', example: 'realm-123', required: false })
+  @ApiProperty({ type: String, description: 'Optional realm id for the enumeration', examples: ['realm-123'], required: false })
   @IsString()
   @IsOptional()
   realmId?: string | null | undefined;
 
-  @ApiProperty({ type: String, description: 'Access type of the skill', example: 'public' })
+  @ApiProperty({ type: String, description: 'Access type of the skill', examples: ['public'] })
   @IsOptional()
   @IsIn(ACCESS_TYPES)
   accessType: AccessType | undefined;
@@ -46,7 +47,7 @@ export class UpdateEnumerationDto {
   @ApiProperty({
     type: String,
     description: 'Description; empty or null clears it',
-    example: 'A large hoofed mammal',
+    examples: ['A large hoofed mammal'],
     required: false,
     nullable: true,
   })
@@ -57,7 +58,7 @@ export class UpdateEnumerationDto {
   @ApiProperty({
     type: String,
     description: 'Image URL; empty or null clears it',
-    example: 'https://example.com/horse.png',
+    examples: ['https://example.com/horse.png'],
     required: false,
     nullable: true,
   })
@@ -65,7 +66,11 @@ export class UpdateEnumerationDto {
   @IsOptional()
   imageUrl?: string | null | undefined;
 
-  @ApiProperty({ description: 'Version the client read (from the GET); a different stored version is a 409', required: false, example: 3 })
+  @ApiProperty({
+    description: 'Version the client read (from the GET); a different stored version is a 409',
+    required: false,
+    examples: [3],
+  })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -75,7 +80,7 @@ export class UpdateEnumerationDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

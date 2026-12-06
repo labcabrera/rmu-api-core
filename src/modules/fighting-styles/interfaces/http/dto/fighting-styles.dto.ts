@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import {
   FIGHTING_STYLE_SKILLS,
   type FightingStyleCatalog,
@@ -9,16 +9,18 @@ import {
   type StyleConditionKind,
 } from '../../../domain/value-objects/fighting-styles.vo.js';
 
+@ApiSchema({ description: 'A condition on the equipment of a character.' })
 export class StyleConditionDto {
-  @ApiProperty({ type: String, enum: STYLE_CONDITION_KINDS, example: 'weapon-skill' })
+  @ApiProperty({ type: String, enum: STYLE_CONDITION_KINDS, examples: ['weapon-skill'], description: 'What the condition checks' })
   kind: StyleConditionKind;
 
-  @ApiProperty({ required: false, description: 'Value of the condition', example: 'melee-weapon@pole-arm' })
+  @ApiProperty({ required: false, description: 'Value of the condition', examples: ['melee-weapon@pole-arm'] })
   value?: string;
 }
 
+@ApiSchema({ description: 'An ability of the fighting styles.' })
 export class StyleAbilityDto {
-  @ApiProperty({ example: 'lightning-reflexes' })
+  @ApiProperty({ examples: ['lightning-reflexes'], description: 'Identifier of the ability' })
   id: string;
 
   @ApiProperty({ type: [String], enum: STYLE_ABILITY_TYPES, description: 'Style categories that may grant it' })
@@ -33,10 +35,10 @@ export class StyleAbilityDto {
   @ApiProperty({ type: [String], description: 'Abilities of the style that must be selected first' })
   requiresAbilities: string[];
 
-  @ApiProperty({ type: [String], description: 'Skills the character needs ranks in', example: ['fortitude'] })
+  @ApiProperty({ type: [String], description: 'Skills the character needs ranks in', examples: [['fortitude']] })
   requiresSkills: string[];
 
-  @ApiProperty({ type: [String], description: 'Talents the character needs', example: ['frenzy'] })
+  @ApiProperty({ type: [String], description: 'Talents the character needs', examples: [['frenzy']] })
   requiresTraits: string[];
 
   @ApiProperty({
@@ -50,22 +52,29 @@ export class StyleAbilityDto {
   description: string | null;
 }
 
+@ApiSchema({ description: 'An ability a fighting style offers, with its cost.' })
 export class FightingStyleAbilityDto {
-  @ApiProperty({ example: 'off-hand-dagger' })
+  @ApiProperty({ examples: ['off-hand-dagger'], description: 'Identifier of the ability the style offers' })
   abilityId: string;
 
-  @ApiProperty({ description: 'Ranks of the style it costs', example: 2 })
+  @ApiProperty({ description: 'Ranks of the style it costs', examples: [2] })
   cost: number;
 }
 
+@ApiSchema({ description: 'A fighting style, with the abilities it offers and what it requires.' })
 export class FightingStyleDto {
-  @ApiProperty({ description: 'Specialization of the style skill', example: 'fencing' })
+  @ApiProperty({ description: 'Specialization of the style skill', examples: ['fencing'] })
   id: string;
 
-  @ApiProperty({ type: String, enum: FIGHTING_STYLE_SKILLS, example: 'combat-styles' })
+  @ApiProperty({
+    type: String,
+    enum: FIGHTING_STYLE_SKILLS,
+    examples: ['combat-styles'],
+    description: 'Skill the style is a specialization of',
+  })
   skillId: FightingStyleSkill;
 
-  @ApiProperty({ type: [FightingStyleAbilityDto] })
+  @ApiProperty({ type: [FightingStyleAbilityDto], description: 'Abilities the style offers, each with its cost' })
   abilities: FightingStyleAbilityDto[];
 
   @ApiProperty({ type: [String], description: 'Skills the character needs ranks in' })
@@ -82,11 +91,12 @@ export class FightingStyleDto {
   equipment: StyleConditionDto[][];
 }
 
+@ApiSchema({ description: 'The fighting styles and their abilities.' })
 export class FightingStylesDto {
-  @ApiProperty({ type: [FightingStyleDto] })
+  @ApiProperty({ type: [FightingStyleDto], description: 'Every fighting style' })
   styles: FightingStyleDto[];
 
-  @ApiProperty({ type: [StyleAbilityDto] })
+  @ApiProperty({ type: [StyleAbilityDto], description: 'Every ability a fighting style can offer' })
   abilities: StyleAbilityDto[];
 
   static fromEntity(entity: FightingStyleCatalog): FightingStylesDto {

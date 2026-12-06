@@ -1,6 +1,7 @@
 import { Controller, Get, Param, UseGuards, Query, Post, Body, HttpCode, Delete, Patch } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam } from '@nestjs/swagger';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { ProfessionDto, ProfessionPageDto } from './dto/profession.dto.js';
 import { GetProfessionQuery } from '../../application/cqrs/queries/get-profession.query.js';
@@ -27,8 +28,13 @@ export class ProfessionController {
   ) {}
 
   @Get(':id')
-  @ApiOkResponse({ type: ProfessionDto })
-  @ApiOperation({ operationId: 'findProfessionById', summary: 'Find profession by id' })
+  @ApiOkResponse({ type: ProfessionDto, description: 'The profession' })
+  @ApiParam({ name: 'id', description: 'Identifier of the profession' })
+  @ApiOperation({
+    operationId: 'findProfessionById',
+    description: 'Returns one profession. A public one is read by every signed-in user, a private one by its owner and by administrators.',
+    summary: 'Find profession by id',
+  })
   @ApiErrors({ 404: 'Realm not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -39,8 +45,12 @@ export class ProfessionController {
   }
 
   @Get('')
-  @ApiOkResponse({ type: ProfessionPageDto })
-  @ApiOperation({ operationId: 'findProfessions', summary: 'Find all professions' })
+  @ApiOkResponse({ type: ProfessionPageDto, description: 'The page of professions asked for' })
+  @ApiOperation({
+    operationId: 'findProfessions',
+    description: 'Returns a page of the professions the user reads. `q` is an RSQL expression, and `page` and `size` select the page.',
+    summary: 'Find all professions',
+  })
   @ApiErrors()
   async find(@Query() dto: PagedQueryDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -52,8 +62,12 @@ export class ProfessionController {
   }
 
   @Post('')
-  @ApiOperation({ operationId: 'createProfession', summary: 'Create a new profession' })
-  @ApiOkResponse({ type: ProfessionDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'createProfession',
+    description: 'Creates a profession owned by the user. Only an administrator creates a system one.',
+    summary: 'Create a new profession',
+  })
+  @ApiCreated(ProfessionDto, 'The profession created')
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, profession already exists' })
   async create(@Body() createProfessionDto: CreateProfessionDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -64,8 +78,14 @@ export class ProfessionController {
   }
 
   @Patch(':id')
-  @ApiOperation({ operationId: 'updateProfession', summary: 'Update profession by id' })
-  @ApiOkResponse({ type: ProfessionDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the profession' })
+  @ApiOperation({
+    operationId: 'updateProfession',
+    description:
+      'Changes a profession. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
+    summary: 'Update profession by id',
+  })
+  @ApiOkResponse({ type: ProfessionDto, description: 'The profession after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CHANGE, 404: 'Profession not found' })
   async updateSettings(@Param('id') id: string, @Body() updateProfessionDto: UpdateProfessionDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -77,7 +97,14 @@ export class ProfessionController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiOperation({ operationId: 'deleteProfession', summary: 'Delete profession by id' })
+  @ApiNoContentResponse({ description: 'The profession is deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the profession' })
+  @ApiOperation({
+    operationId: 'deleteProfession',
+    description:
+      'Deletes a profession. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
+    summary: 'Delete profession by id',
+  })
   @ApiErrors({ 403: FORBIDDEN_CHANGE, 404: 'Profession not found' })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;

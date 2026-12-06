@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
 import { Trait } from '../../../domain/aggregates/trait.js';
 import type { TraitSource } from '../../../domain/value-objects/trait-details.vo.js';
@@ -6,38 +6,39 @@ import type { TraitSpecialization } from '../../../domain/value-objects/trait-sp
 import { TraitPrerequisiteDto } from './trait-details.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'A talent or a flaw.' })
 export class TraitDto {
-  @ApiProperty({ description: 'Unique identifier for the trait', example: 'ambidextrous' })
+  @ApiProperty({ description: 'Unique identifier for the trait', examples: ['ambidextrous'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Name of the trait', example: 'Ambidextrous' })
+  @ApiProperty({ description: 'Name of the trait', examples: ['Ambidextrous'] })
   name: string;
 
-  @ApiProperty({ description: 'Category of the trait', example: 'combat' })
+  @ApiProperty({ description: 'Category of the trait', examples: ['combat'] })
   category: string;
 
-  @ApiProperty({ description: 'Indicates if the trait is a talent', example: true })
+  @ApiProperty({ description: 'Indicates if the trait is a talent', examples: [true] })
   isTalent: boolean;
 
-  @ApiProperty({ type: String, description: 'Indicates the specialization of the trait', example: 'combat-skill' })
+  @ApiProperty({ type: String, description: 'Indicates the specialization of the trait', examples: ['combat-skill'] })
   specialization: TraitSpecialization | null;
 
-  @ApiProperty({ description: 'Indicates if the trait is tier based', example: false })
+  @ApiProperty({ description: 'Indicates if the trait is tier based', examples: [false] })
   isTierBased: boolean;
 
-  @ApiProperty({ type: Number, description: 'Maximum tier of the trait', example: 5, required: false })
+  @ApiProperty({ type: Number, description: 'Maximum tier of the trait', examples: [5], required: false })
   maxTier: number | undefined;
 
-  @ApiProperty({ description: 'Cost of the trait', example: 7, required: false })
+  @ApiProperty({ description: 'Cost of the trait', examples: [7], required: false })
   adquisitionCost: number;
 
-  @ApiProperty({ type: Number, description: 'Cost per tier of the trait', example: 3, required: false })
+  @ApiProperty({ type: Number, description: 'Cost per tier of the trait', examples: [3], required: false })
   tierCost: number | undefined;
 
-  @ApiProperty({ description: 'Description of the trait', required: false, example: 'A trait representing courage and bravery' })
+  @ApiProperty({ description: 'Description of the trait', required: false, examples: ['A trait representing courage and bravery'] })
   description?: string;
 
   @ApiProperty({ type: String, description: 'Training category of the talent (Character Companion)', required: false })
@@ -49,17 +50,17 @@ export class TraitDto {
   @ApiProperty({ type: [String], description: 'Ids of the flaws that may be taken with the talent', required: false })
   possibleFlaws?: string[];
 
-  @ApiProperty({ type: String, description: 'Rulebook of the trait', required: false, example: 'character-companion' })
+  @ApiProperty({ type: String, description: 'Rulebook of the trait', required: false, examples: ['character-companion'] })
   source?: TraitSource | null;
 
-  @ApiProperty({ description: 'Owner of the trait: the user that created it', example: 'user123', required: true })
+  @ApiProperty({ description: 'Owner of the trait: the user that created it', examples: ['user123'], required: true })
   owner: string;
 
   @ApiProperty({
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 
@@ -86,16 +87,16 @@ export class TraitDto {
   }
 }
 
+@ApiSchema({ description: 'A page of traits.' })
 export class TraitPageDto {
   @ApiProperty({
     type: [TraitDto],
-    description: 'Traits',
-    isArray: true,
+    description: 'Traits of the page',
   })
   content: TraitDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }

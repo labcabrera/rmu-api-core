@@ -1,5 +1,5 @@
 import { type AccessLevel } from '../../../../shared/domain/services/entity-access.js';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Race } from '../../../domain/aggregates/race.js';
 import { RaceResistancesDto } from './race-resistances.dto.js';
 import { RaceStatsDto } from './race-stats.dto.js';
@@ -10,23 +10,24 @@ import type { AccessType } from '../../../../shared/domain/entities/access-type.
 import { RaceSkillBonusDto } from './race-skill-bonus.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
+@ApiSchema({ description: 'A race of a realm, with its statistics, traits and skill bonuses.' })
 export class RaceDto {
-  @ApiProperty({ description: 'Unique identifier for the race', example: 'elf' })
+  @ApiProperty({ description: 'Unique identifier for the race', examples: ['elf'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Name of the race', example: 'Elf' })
+  @ApiProperty({ description: 'Name of the race', examples: ['Elf'] })
   name: string;
 
-  @ApiProperty({ description: 'Archetype of the race', example: 'wood-elf' })
+  @ApiProperty({ description: 'Archetype of the race', examples: ['wood-elf'] })
   archetype: string;
 
-  @ApiProperty({ description: 'Realm identifier', example: 'lotr' })
+  @ApiProperty({ description: 'Identifier of the realm the race belongs to', examples: ['lotr'] })
   realmId: string;
 
-  @ApiProperty({ description: 'Size of the race', example: 'Medium' })
+  @ApiProperty({ description: 'Size of the race', examples: ['Medium'] })
   sizeId: string;
 
   @ApiProperty({ description: 'Default stat bonus for the race' })
@@ -56,10 +57,10 @@ export class RaceDto {
   @ApiProperty({ description: 'Base development points for the race' })
   baseDevPoints: number;
 
-  @ApiProperty({ description: 'Racial armor type', example: 1 })
+  @ApiProperty({ description: 'Racial armor type', examples: [1] })
   baseAt: number;
 
-  @ApiProperty({ description: 'List of racial talents', example: ['Night Vision', 'Keen Senses'] })
+  @ApiProperty({ description: 'List of racial talents', examples: [['Night Vision', 'Keen Senses']] })
   talents: string[];
 
   @ApiProperty({ description: 'List of race traits', type: [RaceTraitDto] })
@@ -74,28 +75,33 @@ export class RaceDto {
   @ApiProperty({ type: String, description: 'Description of the race' })
   description: string | null;
 
-  @ApiProperty({ type: String, description: 'Image URL of the race', required: false, example: 'https://example.com/images/races/elf.jpg' })
+  @ApiProperty({
+    type: String,
+    description: 'Image URL of the race',
+    required: false,
+    examples: ['https://example.com/images/races/elf.jpg'],
+  })
   imageUrl: string | null;
 
-  @ApiProperty({ description: 'Owner identifier', example: 'user123' })
+  @ApiProperty({ description: 'Identifier of the user who owns it', examples: ['user123'] })
   owner: string;
 
-  @ApiProperty({ type: String, description: 'Access type', required: true })
+  @ApiProperty({ type: String, description: 'Who reads it: public (every signed-in user) or private (its owner)', required: true })
   accessType: AccessType;
 
   @ApiProperty({
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 
   @ApiProperty({
     enum: ['read', 'write', 'manage'],
     required: false,
-    description: 'What the caller can do (spec 069): read, or write (change and delete it); follows the realm when it has one',
-    example: 'write',
+    description: 'What the caller can do: read, or write (change and delete it); follows the realm when it has one',
+    examples: ['write'],
   })
   access?: AccessLevel;
 
@@ -131,16 +137,16 @@ export class RaceDto {
   }
 }
 
+@ApiSchema({ description: 'A page of races.' })
 export class RacePageDto {
   @ApiProperty({
     type: [RaceDto],
-    description: 'Races',
-    isArray: true,
+    description: 'Races of the page',
   })
   content: RaceDto[];
   @ApiProperty({
     type: PaginationDto,
-    description: 'Pagination information',
+    description: 'Position of the page within the results',
   })
   pagination: PaginationDto;
 }
