@@ -1,0 +1,25 @@
+@startuml c4-context
+!include <C4/C4_Context>
+
+title rmu-api-core - System context
+
+Person(player, "Player or game master", "Uses the RMU Engine web application.")
+System(core, "rmu-api-core", "Catalogs and rule tables shared by the RMU Engine applications.")
+System_Ext(frontends, "RMU Engine frontends", "Shell and micro frontends (core, strategic, tactical, npcs, items, spells).")
+System_Ext(rmu_apis, "Other RMU APIs", "strategic, tactical, items, npcs and spells, which read the catalogs.")
+System_Ext(users_api, "rmu-api-users", "Users and friendships.")
+System_Ext(keycloak, "Keycloak", "Identity provider of the rmu realm.")
+System_Ext(kafka, "Kafka", "Event broker.")
+System_Ext(mongodb, "MongoDB", "Document database.")
+
+Rel(player, frontends, "Plays with")
+Rel(frontends, core, "Reads and changes catalogs", "REST/HTTPS")
+Rel(rmu_apis, core, "Read catalogs and rule tables", "REST/HTTP")
+Rel(core, users_api, "Checks friendships before sharing a realm", "REST/HTTP")
+Rel(core, keycloak, "Reads the signing keys and gets its service token", "HTTP")
+Rel(core, kafka, "Publishes catalog events", "Kafka")
+Rel(kafka, core, "Delivers realm, game, friendship and user events", "Kafka")
+Rel(core, mongodb, "Stores catalogs", "MongoDB wire protocol")
+
+SHOW_LEGEND()
+@enduml
