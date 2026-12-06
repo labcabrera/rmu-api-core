@@ -4,7 +4,7 @@ This document describes how rmu-api-core authenticates and authorizes requests a
 
 ## Overview
 
-The service exposes a REST API to the RMU Engine frontends and to the other RMU APIs, consumes Kafka events and calls rmu-api-users. Every REST operation needs a valid access token except `GET /v1/health`. Requests pass through `helmet`, a request limit per client IP and, when `RMU_CORS_ORIGINS` is set, CORS for those origins only.
+The service exposes a REST API to the RMU Engine frontends and to the other RMU APIs, consumes Kafka events and calls rmu-api-users. Every REST operation needs a valid access token except `GET /v1/health`, an operational endpoint outside the contract. Requests pass through `helmet`, a request limit per client IP and, when `RMU_CORS_ORIGINS` is set, CORS for those origins only.
 
 ## Inbound authentication
 

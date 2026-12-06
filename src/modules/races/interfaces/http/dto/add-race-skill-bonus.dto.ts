@@ -3,16 +3,16 @@ import { IsNumber, IsOptional, IsString } from 'class-validator';
 import { AddRaceSkillBonusCommand } from '../../../application/cqrs/commands/add-race-skill-bonus.command.js';
 
 export class AddRaceSkillBonusDto {
-  @ApiProperty({ description: 'Skill identifier', required: true, example: 'animal-handling' })
+  @ApiProperty({ description: 'Skill identifier', required: true, examples: ['animal-handling'] })
   @IsString()
   skillId: string;
 
-  @ApiProperty({ type: String, description: 'Skill specialziation', required: false, example: 'cat' })
+  @ApiProperty({ type: String, description: 'Skill specialziation', required: false, examples: ['cat'] })
   @IsString()
   @IsOptional()
   specialization: string | null;
 
-  @ApiProperty({ description: 'Race bonus', required: true, example: 10 })
+  @ApiProperty({ description: 'Race bonus', required: true, examples: [10] })
   @IsNumber()
   bonus: number;
 

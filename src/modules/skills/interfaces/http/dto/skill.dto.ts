@@ -7,40 +7,40 @@ import { EffectiveManeuverProfileDto, ManeuverProfileDto } from '../../../../ski
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class SkillDto {
-  @ApiProperty({ description: 'Unique identifier of the skill', example: 'animal-handling' })
+  @ApiProperty({ description: 'Unique identifier of the skill', examples: ['animal-handling'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Category of the skill', example: 'animal' })
+  @ApiProperty({ description: 'Category of the skill', examples: ['animal'] })
   categoryId: string;
 
-  @ApiProperty({ description: 'List of stats that apply a benefit to the skill', example: ['em', 'co'] })
+  @ApiProperty({ description: 'List of stats that apply a benefit to the skill', examples: [['em', 'co']] })
   bonus: string[];
 
   @ApiProperty({
     type: String,
     nullable: true,
     description: 'Enumeration category of the specializations of the skill',
-    example: 'animal-type',
+    examples: ['animal-type'],
   })
   specialization: EnumerationCategory | null;
 
-  @ApiProperty({ description: 'The specialization is suggested, not required (spec 037)', example: false })
+  @ApiProperty({ description: 'The specialization is suggested, not required (spec 037)', examples: [false] })
   specializationOptional: boolean;
 
-  @ApiProperty({ type: String, description: 'Access type of the skill', example: 'public' })
+  @ApiProperty({ type: String, description: 'Access type of the skill', examples: ['public'] })
   accessType: AccessType;
 
-  @ApiProperty({ description: 'Owner of the skill: the user that created it', example: 'user123', required: true })
+  @ApiProperty({ description: 'Owner of the skill: the user that created it', examples: ['user123'], required: true })
   owner: string;
 
   @ApiProperty({
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 

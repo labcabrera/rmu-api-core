@@ -9,21 +9,21 @@ import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entitie
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class CreateProfessionDto {
-  @ApiProperty({ description: 'Profession ID', example: 'warrior' })
+  @ApiProperty({ description: 'Profession ID', examples: ['warrior'] })
   @IsString()
   id: string;
 
-  @ApiProperty({ description: 'Available realm types for the profession', required: true, example: ['channeling'] })
+  @ApiProperty({ description: 'Available realm types for the profession', required: true, examples: [['channeling']] })
   @IsArray()
   @IsString({ each: true })
   availableRealmTypes: RealmType[];
 
-  @ApiProperty({ description: 'Fixed realm types for the profession', required: true, example: ['channeling'] })
+  @ApiProperty({ description: 'Fixed realm types for the profession', required: true, examples: [['channeling']] })
   @IsArray()
   @IsString({ each: true })
   fixedRealmTypes: RealmType[];
 
-  @ApiProperty({ type: String, description: 'Archetype for the profession', required: true, example: 'non-spellcaster' })
+  @ApiProperty({ type: String, description: 'Archetype for the profession', required: true, examples: ['non-spellcaster'] })
   @IsString()
   archetype: ProfessionArchetype;
 
@@ -33,22 +33,22 @@ export class CreateProfessionDto {
   @Type(() => ProfessionSkillCostsDto)
   skillCosts: ProfessionSkillCostsDto;
 
-  @ApiProperty({ description: 'List of available professional skills', required: true, example: ['riding', 'perception'] })
+  @ApiProperty({ description: 'List of available professional skills', required: true, examples: [['riding', 'perception']] })
   @IsArray()
   @IsString({ each: true })
   professionalSkills: string[];
 
-  @ApiProperty({ type: String, description: 'Description of the profession', example: 'A brave warrior skilled in combat.' })
+  @ApiProperty({ type: String, description: 'Description of the profession', examples: ['A brave warrior skilled in combat.'] })
   @IsString()
   @IsOptional()
   description: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Image URL for the profession', example: 'https://example.com/warrior.png' })
+  @ApiProperty({ type: String, description: 'Image URL for the profession', examples: ['https://example.com/warrior.png'] })
   @IsString()
   @IsOptional()
   imageUrl?: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Access type', required: true, example: 'public' })
+  @ApiProperty({ type: String, description: 'Access type', required: true, examples: ['public'] })
   @IsIn(ACCESS_TYPES)
   accessType: AccessType;
 
@@ -57,7 +57,7 @@ export class CreateProfessionDto {
     nullable: true,
     required: false,
     description: 'Most base lists of the profession a character develops as base lists (spec 064). Missing or null has no limit',
-    example: 6,
+    examples: [6],
   })
   @IsOptional()
   @IsInt()
@@ -68,7 +68,7 @@ export class CreateProfessionDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, only an admin sets it) or user. Missing on create means user',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

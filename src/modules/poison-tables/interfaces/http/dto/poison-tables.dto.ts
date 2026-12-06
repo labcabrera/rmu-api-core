@@ -12,29 +12,29 @@ import {
 } from '../../../domain/value-objects/poison-tables.vo.js';
 
 export class TimeRangeDto {
-  @ApiProperty({ example: 1 })
+  @ApiProperty({ examples: [1] })
   min: number;
 
-  @ApiProperty({ example: 50 })
+  @ApiProperty({ examples: [50] })
   max: number;
 
-  @ApiProperty({ type: String, enum: TIME_UNITS, example: 'round' })
+  @ApiProperty({ type: String, enum: TIME_UNITS, examples: ['round'] })
   unit: TimeUnit;
 }
 
 export class ValueRangeDto {
-  @ApiProperty({ example: -50 })
+  @ApiProperty({ examples: [-50] })
   min: number;
 
-  @ApiProperty({ example: -10 })
+  @ApiProperty({ examples: [-10] })
   max: number;
 }
 
 export class PoisonSeverityRowDto {
-  @ApiProperty({ type: String, enum: POISON_CATEGORIES, example: 'circulatory' })
+  @ApiProperty({ type: String, enum: POISON_CATEGORIES, examples: ['circulatory'] })
   category: PoisonCategory;
 
-  @ApiProperty({ type: String, enum: POISON_SEVERITIES, example: 'mild' })
+  @ApiProperty({ type: String, enum: POISON_SEVERITIES, examples: ['mild'] })
   severity: PoisonSeverity;
 
   @ApiProperty({ type: TimeRangeDto, description: 'Onset, counted from the exposure' })

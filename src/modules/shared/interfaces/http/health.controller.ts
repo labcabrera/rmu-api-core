@@ -1,11 +1,12 @@
 import { SkipThrottle } from '@nestjs/throttler';
 import { Controller, Get } from '@nestjs/common';
-import { ApiTags, ApiOperation } from '@nestjs/swagger';
+import { ApiExcludeController } from '@nestjs/swagger';
 import { HealthCheck, HealthCheckService, MongooseHealthIndicator, MemoryHealthIndicator } from '@nestjs/terminus';
 
 @SkipThrottle()
 @Controller('v1/health')
-@ApiTags('Health')
+// Operational endpoint: for the platform, not part of the contract of the API.
+@ApiExcludeController()
 export class HealthController {
   constructor(
     private health: HealthCheckService,
@@ -15,12 +16,6 @@ export class HealthController {
 
   @Get()
   @HealthCheck()
-  @ApiOperation({
-    operationId: 'checkHealth',
-    description:
-      'Public and never rate limited. Checks the connection to the database and the memory of the process, and answers 503 when a check fails.',
-    summary: 'Check application health',
-  })
   check() {
     return this.health.check([
       () => this.mongoose.pingCheck('mongodb'),

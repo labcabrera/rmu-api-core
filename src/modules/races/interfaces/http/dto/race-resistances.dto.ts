@@ -3,31 +3,31 @@ import { IsNumber } from 'class-validator';
 import { RaceResistances } from '../../../domain/value-objects/race-resistances.vo.js';
 
 export class RaceResistancesDto {
-  @ApiProperty({ description: 'Channeling resistance', example: 0 })
+  @ApiProperty({ description: 'Channeling resistance', examples: [0] })
   @IsNumber()
   channeling: number;
 
-  @ApiProperty({ description: 'Mentalism resistance', example: 0 })
+  @ApiProperty({ description: 'Mentalism resistance', examples: [0] })
   @IsNumber()
   mentalism: number;
 
-  @ApiProperty({ description: 'Essence resistance', example: 10 })
+  @ApiProperty({ description: 'Essence resistance', examples: [10] })
   @IsNumber()
   essence: number;
 
-  @ApiProperty({ description: 'Physical resistance', example: 0 })
+  @ApiProperty({ description: 'Physical resistance', examples: [0] })
   @IsNumber()
   physical: number;
 
-  @ApiProperty({ description: 'Poison resistance', example: 0 })
+  @ApiProperty({ description: 'Poison resistance', examples: [0] })
   @IsNumber()
   poison: number;
 
-  @ApiProperty({ description: 'Disease resistance', example: 0 })
+  @ApiProperty({ description: 'Disease resistance', examples: [0] })
   @IsNumber()
   disease: number;
 
-  @ApiProperty({ description: 'Fear resistance', example: 0 })
+  @ApiProperty({ description: 'Fear resistance', examples: [0] })
   @IsNumber()
   fear: number;
 

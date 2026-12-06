@@ -206,10 +206,3 @@ rules:
       function: pattern
       functionOptions:
         match: '^(200|201|202|204|400|401|403|404|405|406|409|410|412|415|422|428|429|500|502|503|504|default)$'
-
-overrides:
-  # The body of the health check is the one of @nestjs/terminus, whose status values are not ours to name.
-  - files:
-      - 'docs/apis/provided/rmu-api-core-v1.yaml#/paths/~1v1~1health'
-    rules:
-      enum-value-kebab-case: off

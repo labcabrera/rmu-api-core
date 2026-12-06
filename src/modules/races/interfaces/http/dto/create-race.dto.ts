@@ -10,12 +10,12 @@ import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/ent
 // realmId is a string identifier
 
 export class CreateRaceDto {
-  @ApiProperty({ description: 'Name of the race', example: 'Elf' })
+  @ApiProperty({ description: 'Name of the race', examples: ['Elf'] })
   @IsString()
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ description: 'Archetype of the race', example: 'wood-elf' })
+  @ApiProperty({ description: 'Archetype of the race', examples: ['wood-elf'] })
   @IsString()
   @IsNotEmpty()
   archetype: string;
@@ -25,7 +25,7 @@ export class CreateRaceDto {
   @IsNotEmpty()
   realmId: string;
 
-  @ApiProperty({ description: 'Size of the race', example: 'Medium' })
+  @ApiProperty({ description: 'Size of the race', examples: ['Medium'] })
   @IsString()
   @IsNotEmpty()
   sizeId: string;
@@ -70,7 +70,7 @@ export class CreateRaceDto {
   @IsNumber()
   baseDevPoints: number;
 
-  @ApiProperty({ description: 'Racial armor bonus', example: 1 })
+  @ApiProperty({ description: 'Racial armor bonus', examples: [1] })
   @IsNumber()
   baseAt: number;
 
@@ -95,7 +95,12 @@ export class CreateRaceDto {
   @IsOptional()
   description: string | null;
 
-  @ApiProperty({ type: String, description: 'Image URL of the race', required: false, example: 'https://example.com/images/races/elf.jpg' })
+  @ApiProperty({
+    type: String,
+    description: 'Image URL of the race',
+    required: false,
+    examples: ['https://example.com/images/races/elf.jpg'],
+  })
   @IsString()
   @IsOptional()
   imageUrl: string | null;
@@ -104,7 +109,7 @@ export class CreateRaceDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, only an admin sets it) or user. Missing on create means user',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

@@ -9,47 +9,47 @@ import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/ent
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
 
 export class EffectTypeDto {
-  @ApiProperty({ description: 'Effect type identifier', example: 'bleeding', required: true })
+  @ApiProperty({ description: 'Effect type identifier', examples: ['bleeding'], required: true })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Indicates if the effect persists over time', example: true, required: true })
+  @ApiProperty({ description: 'Indicates if the effect persists over time', examples: [true], required: true })
   isPersistent: boolean;
 
-  @ApiProperty({ description: 'Indicates if the effect can be stacked', example: false, required: true })
+  @ApiProperty({ description: 'Indicates if the effect can be stacked', examples: [false], required: true })
   isStackable: boolean;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'required', required: true })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['required'], required: true })
   value: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'optional', required: true })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'], required: true })
   modifier: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'forbidden', required: true })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: true })
   rounds: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'optional', required: true })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'], required: true })
   text: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'forbidden', required: true })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: true })
   location: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'forbidden', required: true })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: true })
   delay: EffectPropertyRequirement;
 
-  @ApiProperty({ description: 'Owner of the effect type', example: 'user123', required: true })
+  @ApiProperty({ description: 'Owner of the effect type', examples: ['user123'], required: true })
   owner: string;
 
-  @ApiProperty({ type: String, description: 'Access type of the effect type', example: 'public', required: true })
+  @ApiProperty({ type: String, description: 'Access type of the effect type', examples: ['public'], required: true })
   accessType: AccessType;
 
   @ApiProperty({
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 

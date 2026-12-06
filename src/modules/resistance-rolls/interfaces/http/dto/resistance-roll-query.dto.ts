@@ -5,22 +5,22 @@ import { ResistanceRollQuery } from '../../../application/cqrs/queries/resistanc
 import { KeyValueDto } from '../../../../shared/interfaces/http/dto/key-value.dto.js';
 
 export class ResistanceRollQueryDto {
-  @ApiProperty({ description: 'Roll', example: 42, required: true })
+  @ApiProperty({ description: 'Roll', examples: [42], required: true })
   @IsNumber()
   attackLevel: number;
 
-  @ApiProperty({ description: 'Roll', example: 42, required: true })
+  @ApiProperty({ description: 'Roll', examples: [42], required: true })
   @IsNumber()
   targetLevel: number;
 
-  @ApiProperty({ description: 'Modifiers', type: [KeyValueDto], example: [{ key: 'modifier1', value: 2 }], required: false })
+  @ApiProperty({ description: 'Modifiers', type: [KeyValueDto], examples: [[{ key: 'modifier1', value: 2 }]], required: false })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => KeyValueDto)
   @IsOptional()
   modifiers: KeyValueDto[] | null;
 
-  @ApiProperty({ description: 'Roll', example: 42, required: true })
+  @ApiProperty({ description: 'Roll', examples: [42], required: true })
   @IsNumber()
   roll: number;
 

@@ -5,13 +5,13 @@ import { CopyRaceCommand } from '../../../application/cqrs/commands/copy-race.co
 
 /** Body of `POST /v1/races/:id/copy` (workspace spec 074). */
 export class CopyRaceDto {
-  @ApiProperty({ description: 'Name of the new race', example: 'High elf (copy)' })
+  @ApiProperty({ description: 'Name of the new race', examples: ['High elf (copy)'] })
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ description: 'Realm of the new race: the user must be able to change it', example: 'middle-earth' })
+  @ApiProperty({ description: 'Realm of the new race: the user must be able to change it', examples: ['middle-earth'] })
   @IsString()
   @IsNotEmpty()
   realmId: string;

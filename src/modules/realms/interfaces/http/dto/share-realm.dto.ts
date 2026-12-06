@@ -7,7 +7,7 @@ export class ShareRealmDto {
   @IsIn(SHARE_LEVELS)
   level: ShareLevel;
 
-  @ApiPropertyOptional({ description: 'Version of the realm the client read: a stale one answers 409', example: 3 })
+  @ApiPropertyOptional({ description: 'Version of the realm the client read: a stale one answers 409', examples: [3] })
   @IsInt()
   @Min(0)
   @IsOptional()

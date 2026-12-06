@@ -10,48 +10,48 @@ import { EntityShareDto } from '../../../../shared/interfaces/http/dto/entity-sh
 export const RESPONSE_ACCESS_LEVELS = ['read', 'write', 'manage'] as const;
 
 export class RealmDto {
-  @ApiProperty({ description: 'Unique identifier for the realm', example: 'lotr' })
+  @ApiProperty({ description: 'Unique identifier for the realm', examples: ['lotr'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Name of the realm', example: 'Lord of the Rings' })
+  @ApiProperty({ description: 'Name of the realm', examples: ['Lord of the Rings'] })
   name: string;
 
-  @ApiProperty({ description: 'Magic presence in the realm', example: 'limited' })
+  @ApiProperty({ description: 'Magic presence in the realm', examples: ['limited'] })
   magicPresence: string;
 
-  @ApiProperty({ description: 'Short description of the realm', required: false, example: 'A fantasy world' })
+  @ApiProperty({ description: 'Short description of the realm', required: false, examples: ['A fantasy world'] })
   shortDescription?: string;
 
-  @ApiProperty({ description: 'Description of the realm', required: false, example: 'A fantasy world created by J.R.R. Tolkien' })
+  @ApiProperty({ description: 'Description of the realm', required: false, examples: ['A fantasy world created by J.R.R. Tolkien'] })
   description?: string;
 
-  @ApiProperty({ description: 'Image URL of the realm', required: false, example: 'https://example.com/images/realms/lotr.jpg' })
+  @ApiProperty({ description: 'Image URL of the realm', required: false, examples: ['https://example.com/images/realms/lotr.jpg'] })
   imageUrl?: string;
 
-  @ApiProperty({ description: 'Owner of the realm', example: 'user123' })
+  @ApiProperty({ description: 'Owner of the realm', examples: ['user123'] })
   owner: string;
 
-  @ApiProperty({ type: String, description: 'Access type', example: 'public' })
+  @ApiProperty({ type: String, description: 'Access type', examples: ['public'] })
   accessType: AccessType;
 
   @ApiProperty({
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 
-  @ApiProperty({ description: 'Generic realm (RMU Core), usable from any campaign', example: false })
+  @ApiProperty({ description: 'Generic realm (RMU Core), usable from any campaign', examples: [false] })
   generic: boolean;
 
   @ApiProperty({
     enum: RESPONSE_ACCESS_LEVELS,
     description: 'What the caller can do: read; write (edit it and its races and enumerations); manage (also delete, visibility, shares)',
-    example: 'manage',
+    examples: ['manage'],
   })
   access: AccessLevel;
 

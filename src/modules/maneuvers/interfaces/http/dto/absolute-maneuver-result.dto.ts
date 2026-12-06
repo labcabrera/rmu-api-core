@@ -4,19 +4,19 @@ import type { ManeuverEffect, ManeuverEffectStatus } from '../../../domain/value
 import type { ResultCode } from '../../../domain/value-objects/maneuver-result.vo.js';
 
 export class ManeuverEffectDto {
-  @ApiProperty({ type: String, description: 'Effect status', example: 'retryBonus' })
+  @ApiProperty({ type: String, description: 'Effect status', examples: ['retryBonus'] })
   status: ManeuverEffectStatus;
 
-  @ApiProperty({ description: 'Effect value', example: 10, required: false })
+  @ApiProperty({ description: 'Effect value', examples: [10], required: false })
   value?: number;
 
   @ApiProperty({ description: 'Affected modifier', required: false })
   modifier?: string;
 
-  @ApiProperty({ description: 'Duration in rounds', example: 1, required: false })
+  @ApiProperty({ description: 'Duration in rounds', examples: [1], required: false })
   rounds?: number;
 
-  @ApiProperty({ description: 'Rounds before the effect applies', example: 1, required: false })
+  @ApiProperty({ description: 'Rounds before the effect applies', examples: [1], required: false })
   roundDelay?: number;
 
   static fromEntity(entity: ManeuverEffect): ManeuverEffectDto {
@@ -25,22 +25,26 @@ export class ManeuverEffectDto {
 }
 
 export class AbsoluteManeuverResultDto {
-  @ApiProperty({ type: String, description: 'The result value', example: 'success', required: true })
+  @ApiProperty({ type: String, description: 'The result value', examples: ['success'], required: true })
   result: ResultCode;
 
-  @ApiProperty({ description: 'Result text (followed by the unusual event text when requested)', example: 'Success.', required: true })
+  @ApiProperty({ description: 'Result text (followed by the unusual event text when requested)', examples: ['Success.'], required: true })
   message: string;
 
-  @ApiProperty({ description: 'Translations of message by language code', example: { es: 'Éxito.' }, required: false })
+  @ApiProperty({ description: 'Translations of message by language code', examples: [{ es: 'Éxito.' }], required: false })
   messageTranslations?: Record<string, string>;
 
   @ApiProperty({ description: 'Result effects', type: [ManeuverEffectDto], required: false })
   effects?: ManeuverEffectDto[];
 
-  @ApiProperty({ description: 'Penalty until an absolute success is achieved (negative), from the effects', example: -25, required: false })
+  @ApiProperty({
+    description: 'Penalty until an absolute success is achieved (negative), from the effects',
+    examples: [-25],
+    required: false,
+  })
   penaltyUntilAbsoluteSuccess?: number;
 
-  @ApiProperty({ description: 'Bonus until an absolute failure is achieved, from the effects', example: 10, required: false })
+  @ApiProperty({ description: 'Bonus until an absolute failure is achieved, from the effects', examples: [10], required: false })
   bonusUntilAbsoluteFailure?: number;
 
   @ApiProperty({ description: 'Unusual event text of the table, only when unusualEvent=true', required: false })

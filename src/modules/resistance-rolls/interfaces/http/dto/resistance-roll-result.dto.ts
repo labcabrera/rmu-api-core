@@ -4,16 +4,16 @@ import type { ResistanceRollResult, ResistanceRollResultCode } from '../../../do
 import { KeyValue } from '../../../../shared/domain/entities/key-value.js';
 
 export class ResistanceRollResultDto {
-  @ApiProperty({ type: String, description: 'Result code', example: 'success', required: true })
+  @ApiProperty({ type: String, description: 'Result code', examples: ['success'], required: true })
   result: ResistanceRollResultCode;
 
-  @ApiProperty({ type: [KeyValueDto], description: 'Resistance roll modifiers', example: [{ key: 'bonus', value: 2 }], required: true })
+  @ApiProperty({ type: [KeyValueDto], description: 'Resistance roll modifiers', examples: [[{ key: 'bonus', value: 2 }]], required: true })
   modifiers: KeyValue[];
 
-  @ApiProperty({ description: 'Total roll result after applying modifiers', example: 15, required: true })
+  @ApiProperty({ description: 'Total roll result after applying modifiers', examples: [15], required: true })
   totalRoll: number;
 
-  @ApiProperty({ description: 'Failure result (lt 0).', example: 15, required: true })
+  @ApiProperty({ description: 'Failure result (lt 0).', examples: [15], required: true })
   failure: number;
 
   static fromEntity(entity: ResistanceRollResult): ResistanceRollResultDto {

@@ -31,10 +31,11 @@ describe('HTTP hardening (e2e)', () => {
     expect(api.headers['content-security-policy']).toBeDefined();
   });
 
-  it('documents every operation as authenticated but the public health check', async () => {
+  it('documents every operation as authenticated, and leaves the operational endpoints out', async () => {
     const spec = await request(e2e.server).get('/api-spec').expect(200);
     const paths = (spec.body as { paths: unknown }).paths as Record<string, Record<string, { security?: unknown[] }>>;
-    expect(paths['/v1/health'].get.security).toBeUndefined();
+    expect(paths['/v1/health']).toBeUndefined();
+    expect(paths['/v1/info']).toBeUndefined();
     expect(paths['/v1/realms'].get.security).toEqual([{ oauth2: [], 'access-token': [] }]);
   });
 

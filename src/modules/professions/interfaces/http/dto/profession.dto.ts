@@ -7,32 +7,32 @@ import type { ProfessionArchetype } from '../../../domain/value-objects/professi
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 
 export class ProfessionDto {
-  @ApiProperty({ description: 'Profession identifier', example: 'rogue', required: true })
+  @ApiProperty({ description: 'Profession identifier', examples: ['rogue'], required: true })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ type: String, description: 'Archetype for the profession', required: true, example: 'non-spellcaster' })
+  @ApiProperty({ type: String, description: 'Archetype for the profession', required: true, examples: ['non-spellcaster'] })
   archetype: ProfessionArchetype;
 
-  @ApiProperty({ description: 'Available realm types for the profession', required: true, example: ['channeling'] })
+  @ApiProperty({ description: 'Available realm types for the profession', required: true, examples: [['channeling']] })
   availableRealmTypes: string[];
 
-  @ApiProperty({ description: 'Fixed realm types for the profession', required: true, example: ['channeling'] })
+  @ApiProperty({ description: 'Fixed realm types for the profession', required: true, examples: [['channeling']] })
   fixedRealmTypes: string[];
 
   @ApiProperty({ description: 'Skill costs associated with the profession', required: true })
   skillCosts: ProfessionSkillCostsDto;
 
-  @ApiProperty({ description: 'List of available professional skills', required: true, example: ['riding', 'perception'] })
+  @ApiProperty({ description: 'List of available professional skills', required: true, examples: [['riding', 'perception']] })
   professionalSkills: string[];
 
   @ApiProperty({
     type: Number,
     nullable: true,
     description: 'Most base lists of the profession a character develops as base lists (spec 064); null has no limit',
-    example: 6,
+    examples: [6],
   })
   baseListLimit: number | null;
 
@@ -40,7 +40,7 @@ export class ProfessionDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 
@@ -48,17 +48,22 @@ export class ProfessionDto {
     type: String,
     description: 'Description of the profession',
     required: false,
-    example: 'A brave warrior skilled in combat.',
+    examples: ['A brave warrior skilled in combat.'],
   })
   description?: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Image URL for the profession', required: false, example: 'https://example.com/warrior.png' })
+  @ApiProperty({
+    type: String,
+    description: 'Image URL for the profession',
+    required: false,
+    examples: ['https://example.com/warrior.png'],
+  })
   imageUrl?: string | undefined;
 
-  @ApiProperty({ description: 'Owner of the profession', example: 'user123', required: true })
+  @ApiProperty({ description: 'Owner of the profession', examples: ['user123'], required: true })
   owner: string;
 
-  @ApiProperty({ type: String, description: 'Access type', example: 'public', required: true })
+  @ApiProperty({ type: String, description: 'Access type', examples: ['public'], required: true })
   accessType: AccessType;
 
   static fromEntity(entity: Profession): ProfessionDto {

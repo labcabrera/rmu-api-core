@@ -9,24 +9,24 @@ import type { ManeuverModifierContext, ManeuverModifierType } from '../../../dom
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class ManeuverModifierOptionDto {
-  @ApiProperty({ description: 'Option key', example: 'option-a' })
+  @ApiProperty({ description: 'Option key', examples: ['option-a'] })
   @IsString()
   @IsNotEmpty()
   key: string;
 
-  @ApiProperty({ description: 'Value added when the option is selected', example: 10 })
+  @ApiProperty({ description: 'Value added when the option is selected', examples: [10] })
   @IsNumber()
   value: number;
 }
 
 export class ManeuverModifierScopeDto {
-  @ApiProperty({ description: 'Skills the modifier applies to', example: ['some-skill'], required: false })
+  @ApiProperty({ description: 'Skills the modifier applies to', examples: [['some-skill']], required: false })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
   skillIds?: string[];
 
-  @ApiProperty({ description: 'Skill categories the modifier applies to', example: ['some-category'], required: false })
+  @ApiProperty({ description: 'Skill categories the modifier applies to', examples: [['some-category']], required: false })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
@@ -45,19 +45,19 @@ export class ManeuverModifierScopeDto {
 }
 
 export class ManeuverModifierDto {
-  @ApiProperty({ description: 'Identifier', example: '0f0e3c1a-2b7c-4c1e-9f62-3f1d2c3b4a5d' })
+  @ApiProperty({ description: 'Identifier', examples: ['0f0e3c1a-2b7c-4c1e-9f62-3f1d2c3b4a5d'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Unique key, also used as translation key', example: 'some-modifier' })
+  @ApiProperty({ description: 'Unique key, also used as translation key', examples: ['some-modifier'] })
   key: string;
 
   @ApiProperty({ type: ManeuverModifierScopeDto })
   scope: ManeuverModifierScopeDto;
 
-  @ApiProperty({ enum: MANEUVER_MODIFIER_TYPES, example: 'choice' })
+  @ApiProperty({ enum: MANEUVER_MODIFIER_TYPES, examples: ['choice'] })
   type: ManeuverModifierType;
 
   @ApiProperty({ description: 'flag: value added when selected', required: false })
@@ -78,10 +78,10 @@ export class ManeuverModifierDto {
   @ApiProperty({ required: false })
   description?: string;
 
-  @ApiProperty({ description: 'Reference only: listed, never added to a maneuver roll (OB/DB modifiers)', example: false })
+  @ApiProperty({ description: 'Reference only: listed, never added to a maneuver roll (OB/DB modifiers)', examples: [false] })
   reference: boolean;
 
-  @ApiProperty({ type: String, example: 'public' })
+  @ApiProperty({ type: String, examples: ['public'] })
   accessType: AccessType;
 
   @ApiProperty()
@@ -91,7 +91,7 @@ export class ManeuverModifierDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 

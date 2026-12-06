@@ -5,7 +5,7 @@ import { ManeuverProfileDto } from './maneuver-profile.dto.js';
 import { CreateSkillCategoryCommand } from '../../../application/cqrs/commands/create-skill-category.command.js';
 
 export class CreateSkillCategoryDto {
-  @ApiProperty({ description: 'Name of the race', example: 'Elf' })
+  @ApiProperty({ description: 'Name of the race', examples: ['Elf'] })
   @IsString()
   @IsNotEmpty()
   id: string;

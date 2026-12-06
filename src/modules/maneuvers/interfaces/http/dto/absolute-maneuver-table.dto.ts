@@ -4,11 +4,11 @@ import { AbsoluteManeuverTable } from '../../../domain/value-objects/absolute-ma
 import { AbsoluteManeuverResultDto } from './absolute-maneuver-result.dto.js';
 
 export class AbsoluteManeuverTableEntryDto {
-  @ApiProperty({ description: 'Min roll', type: Number, example: 12, required: false })
+  @ApiProperty({ description: 'Min roll', type: Number, examples: [12], required: false })
   @IsNumber()
   min: number | null;
 
-  @ApiProperty({ description: 'Max roll', type: Number, example: 42, required: false })
+  @ApiProperty({ description: 'Max roll', type: Number, examples: [42], required: false })
   @IsNumber()
   max: number | null;
 
@@ -17,17 +17,17 @@ export class AbsoluteManeuverTableEntryDto {
 }
 
 export class AbsoluteManeuverTableDto {
-  @ApiProperty({ description: 'Table name', example: 'generic', required: true })
+  @ApiProperty({ description: 'Table name', examples: ['generic'], required: true })
   @IsString()
   name: string;
 
   @ApiProperty({ description: 'Table entries', type: [AbsoluteManeuverTableEntryDto] })
   table: AbsoluteManeuverTableEntryDto[];
 
-  @ApiProperty({ description: 'Unusual event description', example: 'Some effect.', required: true })
+  @ApiProperty({ description: 'Unusual event description', examples: ['Some effect.'], required: true })
   unusualEvent: string;
 
-  @ApiProperty({ description: 'Translations of unusualEvent by language code', example: { es: 'Algún efecto.' }, required: false })
+  @ApiProperty({ description: 'Translations of unusualEvent by language code', examples: [{ es: 'Algún efecto.' }], required: false })
   unusualEventTranslations?: Record<string, string>;
 
   static fromEntity(entity: AbsoluteManeuverTable): AbsoluteManeuverTableDto {

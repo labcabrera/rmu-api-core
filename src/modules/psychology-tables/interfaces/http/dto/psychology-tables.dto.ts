@@ -16,10 +16,10 @@ import {
 } from '../../../domain/value-objects/psychology-tables.vo.js';
 
 export class FrightLevelDto {
-  @ApiProperty({ description: 'Situation key', example: 'armed-opponent' })
+  @ApiProperty({ description: 'Situation key', examples: ['armed-opponent'] })
   key: string;
 
-  @ApiProperty({ description: 'Fright level (attack level of the fear RR), or the level it adds', example: 3 })
+  @ApiProperty({ description: 'Fright level (attack level of the fear RR), or the level it adds', examples: [3] })
   level: number;
 }
 
@@ -36,7 +36,7 @@ export class FearResultRowDto {
   @ApiProperty({ type: String, enum: FEAR_RESULTS, description: 'Fear state' })
   result: FearResult;
 
-  @ApiProperty({ description: 'Modifier to rally a character in this state', example: -20 })
+  @ApiProperty({ description: 'Modifier to rally a character in this state', examples: [-20] })
   rallyModifier: number;
 }
 
@@ -53,7 +53,7 @@ export class MoraleRowDto {
   @ApiProperty({ type: String, enum: MORALE_OUTCOMES, description: 'What the follower does' })
   outcome: MoraleOutcome;
 
-  @ApiProperty({ description: 'Modifier to the later morale rolls with this follower (0 for none)', example: 0 })
+  @ApiProperty({ description: 'Modifier to the later morale rolls with this follower (0 for none)', examples: [0] })
   moraleModifier: number;
 
   @ApiProperty({ type: Number, nullable: true, description: 'Days the modifier lasts (null: until lifted)' })
@@ -61,10 +61,10 @@ export class MoraleRowDto {
 }
 
 export class MoraleUnusualEventDto {
-  @ApiProperty({ description: 'Unmodified roll', example: 66 })
+  @ApiProperty({ description: 'Unmodified roll', examples: [66] })
   roll: number;
 
-  @ApiProperty({ description: 'Outcome key', example: 'misunderstands-order' })
+  @ApiProperty({ description: 'Outcome key', examples: ['misunderstands-order'] })
   outcome: string;
 }
 
@@ -78,15 +78,15 @@ export class RallyRowDto {
   @ApiProperty({ type: String, enum: MANEUVER_RESULTS })
   result: ManeuverResult;
 
-  @ApiProperty({ description: 'Steps the fear state moves (negative calms down, positive worsens)', example: -1 })
+  @ApiProperty({ description: 'Steps the fear state moves (negative calms down, positive worsens)', examples: [-1] })
   fearSeverityChange: number;
 }
 
 export class RallyUnusualEventDto {
-  @ApiProperty({ description: 'Unmodified roll', example: 66 })
+  @ApiProperty({ description: 'Unmodified roll', examples: [66] })
   roll: number;
 
-  @ApiProperty({ description: 'Outcome key', example: 'leader-fired-up' })
+  @ApiProperty({ description: 'Outcome key', examples: ['leader-fired-up'] })
   outcome: string;
 
   @ApiProperty({ description: 'Bonus to the fear RRs of the leader' })
@@ -100,10 +100,10 @@ export class RallyUnusualEventDto {
 }
 
 export class RallyGroupModifierDto {
-  @ApiProperty({ description: 'Followers per step (rounded up)', example: 10 })
+  @ApiProperty({ description: 'Followers per step (rounded up)', examples: [10] })
   followersPerStep: number;
 
-  @ApiProperty({ description: 'Modifier per step', example: -10 })
+  @ApiProperty({ description: 'Modifier per step', examples: [-10] })
   modifier: number;
 }
 
@@ -122,22 +122,22 @@ export class ResistanceRowDto {
 }
 
 export class ResistanceRollRulesDto {
-  @ApiProperty({ description: 'Total to reach without a caster or an opposing roll', example: 50 })
+  @ApiProperty({ description: 'Total to reach without a caster or an opposing roll', examples: [50] })
   requiredTotal: number;
 
-  @ApiProperty({ description: 'Multiplier of the attack level', example: -2 })
+  @ApiProperty({ description: 'Multiplier of the attack level', examples: [-2] })
   attackLevelMultiplier: number;
 
-  @ApiProperty({ description: 'Multiplier of the target level', example: 2 })
+  @ApiProperty({ description: 'Multiplier of the target level', examples: [2] })
   targetLevelMultiplier: number;
 
-  @ApiProperty({ description: 'Bonus against the own realm of magic', example: 10 })
+  @ApiProperty({ description: 'Bonus against the own realm of magic', examples: [10] })
   ownRealmBonus: number;
 
   @ApiProperty({
     description: `Stat of the bonus by kind of RR (${RESISTANCE_KINDS.join(', ')})`,
     type: Object,
-    example: { fear: 'sd' },
+    examples: [{ fear: 'sd' }],
   })
   stats: Record<ResistanceKind, string>;
 
@@ -146,18 +146,18 @@ export class ResistanceRollRulesDto {
 }
 
 export class FallenThresholdDto {
-  @ApiProperty({ description: 'Share of the allies down or fled, from 0 to 1', example: 0.5 })
+  @ApiProperty({ description: 'Share of the allies down or fled, from 0 to 1', examples: [0.5] })
   minShare: number;
 
-  @ApiProperty({ description: 'The share must be greater than minShare instead of reaching it', example: false })
+  @ApiProperty({ description: 'The share must be greater than minShare instead of reaching it', examples: [false] })
   exclusive: boolean;
 
-  @ApiProperty({ description: 'Fright level of the suggested fear check', example: 5 })
+  @ApiProperty({ description: 'Fright level of the suggested fear check', examples: [5] })
   frightLevel: number;
 }
 
 export class RevulsionRulesDto {
-  @ApiProperty({ description: 'Level each bloody corpse in view counts as', example: 10 })
+  @ApiProperty({ description: 'Level each bloody corpse in view counts as', examples: [10] })
   corpseLevel: number;
 }
 

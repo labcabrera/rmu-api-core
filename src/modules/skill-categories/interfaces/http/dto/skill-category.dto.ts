@@ -4,13 +4,13 @@ import { ManeuverProfileDto } from './maneuver-profile.dto.js';
 import { SkillCategory } from '../../../domain/entities/skill-category.js';
 
 export class SkillCategoryDto {
-  @ApiProperty({ description: 'Category name', example: 'animals' })
+  @ApiProperty({ description: 'Category name', examples: ['animals'] })
   id: string;
 
-  @ApiProperty({ description: 'List of stats that apply a benefit to the skill', example: ['em', 'co'] })
+  @ApiProperty({ description: 'List of stats that apply a benefit to the skill', examples: [['em', 'co']] })
   bonus: string[];
 
-  @ApiProperty({ type: Number, description: 'Realm bonus count', example: 2, nullable: true })
+  @ApiProperty({ type: Number, description: 'Realm bonus count', examples: [2], nullable: true })
   realmBonus: number | null;
 
   @ApiProperty({ description: 'Own maneuver profile of the category (no defaults applied)', type: ManeuverProfileDto, required: false })

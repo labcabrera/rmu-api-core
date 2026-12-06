@@ -12,12 +12,12 @@ import {
 import type { ManeuverLightUsage, ManeuverResultKind, ManeuverType } from '../../../domain/value-objects/maneuver-profile.vo.js';
 
 export class ManeuverActionPointsDto {
-  @ApiProperty({ description: 'Minimum action points', example: 1 })
+  @ApiProperty({ description: 'Minimum action points', examples: [1] })
   @IsInt()
   @Min(0)
   min: number;
 
-  @ApiProperty({ description: 'Maximum action points (no penalty when the maneuver uses them all)', example: 4 })
+  @ApiProperty({ description: 'Maximum action points (no penalty when the maneuver uses them all)', examples: [4] })
   @IsInt()
   @Min(0)
   max: number;
@@ -30,7 +30,7 @@ export class ManeuverProfileDto {
   @IsOptional()
   defaultType?: ManeuverType;
 
-  @ApiProperty({ description: 'Absolute maneuver result table', example: 'generic', required: false })
+  @ApiProperty({ description: 'Absolute maneuver result table', examples: ['generic'], required: false })
   @IsString()
   @IsNotEmpty()
   @IsOptional()
@@ -75,19 +75,19 @@ export class ManeuverProfileDto {
 
 /** Effective maneuver profile: category values overridden by the skill and completed with defaults. */
 export class EffectiveManeuverProfileDto {
-  @ApiProperty({ enum: MANEUVER_TYPES, example: 'absolute' })
+  @ApiProperty({ enum: MANEUVER_TYPES, examples: ['absolute'] })
   defaultType: ManeuverType;
 
-  @ApiProperty({ example: 'generic' })
+  @ApiProperty({ examples: ['generic'] })
   resultTable: string;
 
-  @ApiProperty({ type: String, enum: MANEUVER_RESULT_KINDS, example: 'standard' })
+  @ApiProperty({ type: String, enum: MANEUVER_RESULT_KINDS, examples: ['standard'] })
   resultKind: ManeuverResultKind;
 
-  @ApiProperty({ example: false })
+  @ApiProperty({ examples: [false] })
   movement: boolean;
 
-  @ApiProperty({ enum: MANEUVER_LIGHT_USAGES, example: 'none' })
+  @ApiProperty({ enum: MANEUVER_LIGHT_USAGES, examples: ['none'] })
   light: ManeuverLightUsage;
 
   @ApiProperty({ type: ManeuverActionPointsDto, required: false })

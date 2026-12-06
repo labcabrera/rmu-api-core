@@ -20,6 +20,8 @@ Not applicable. The service is not instrumented for distributed tracing.
 
 `GET /v1/info` needs a token and returns the name, the version and the uptime of the service.
 
+Both are operational endpoints for the platform. They are not part of the OpenAPI contract.
+
 ## Dashboards and alerts
 
 Not applicable. No dashboards or alerts are defined for the service.

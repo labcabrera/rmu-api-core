@@ -11,7 +11,7 @@ export class LocalizedTextDto {
 }
 
 export class DifficultyExampleDto {
-  @ApiProperty({ type: String, enum: DIFFICULTY_KEYS, description: 'Maneuver difficulty key (Table 5-1)', example: 'h' })
+  @ApiProperty({ type: String, enum: DIFFICULTY_KEYS, description: 'Maneuver difficulty key (Table 5-1)', examples: ['h'] })
   difficulty: DifficultyKey;
 
   @ApiProperty({ type: LocalizedTextDto })
@@ -19,19 +19,19 @@ export class DifficultyExampleDto {
 }
 
 export class SkillDifficultyGuideDto {
-  @ApiProperty({ description: 'Skill id, or general for the general scale', example: 'climbing' })
+  @ApiProperty({ description: 'Skill id, or general for the general scale', examples: ['climbing'] })
   skillId: string;
 
   @ApiProperty({ type: LocalizedTextDto, required: false, description: 'What the examples are about, when the book says it' })
   context?: LocalizedTextDto;
 
-  @ApiProperty({ required: false, description: 'Skill whose examples this one repeats', example: 'adrenal-defense' })
+  @ApiProperty({ required: false, description: 'Skill whose examples this one repeats', examples: ['adrenal-defense'] })
   sharedWith?: string;
 
   @ApiProperty({ type: [DifficultyExampleDto], description: 'Examples from the easiest difficulty to the hardest' })
   examples: DifficultyExampleDto[];
 
-  @ApiProperty({ description: 'True when the skill has no examples and the general scale is returned', example: false })
+  @ApiProperty({ description: 'True when the skill has no examples and the general scale is returned', examples: [false] })
   fallback: boolean;
 
   static fromEntity(entity: SkillDifficultyGuide): SkillDifficultyGuideDto {

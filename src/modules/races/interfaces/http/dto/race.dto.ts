@@ -11,22 +11,22 @@ import { RaceSkillBonusDto } from './race-skill-bonus.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class RaceDto {
-  @ApiProperty({ description: 'Unique identifier for the race', example: 'elf' })
+  @ApiProperty({ description: 'Unique identifier for the race', examples: ['elf'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', example: 3 })
+  @ApiProperty({ description: 'Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)', examples: [3] })
   version: number;
 
-  @ApiProperty({ description: 'Name of the race', example: 'Elf' })
+  @ApiProperty({ description: 'Name of the race', examples: ['Elf'] })
   name: string;
 
-  @ApiProperty({ description: 'Archetype of the race', example: 'wood-elf' })
+  @ApiProperty({ description: 'Archetype of the race', examples: ['wood-elf'] })
   archetype: string;
 
-  @ApiProperty({ description: 'Realm identifier', example: 'lotr' })
+  @ApiProperty({ description: 'Realm identifier', examples: ['lotr'] })
   realmId: string;
 
-  @ApiProperty({ description: 'Size of the race', example: 'Medium' })
+  @ApiProperty({ description: 'Size of the race', examples: ['Medium'] })
   sizeId: string;
 
   @ApiProperty({ description: 'Default stat bonus for the race' })
@@ -56,10 +56,10 @@ export class RaceDto {
   @ApiProperty({ description: 'Base development points for the race' })
   baseDevPoints: number;
 
-  @ApiProperty({ description: 'Racial armor type', example: 1 })
+  @ApiProperty({ description: 'Racial armor type', examples: [1] })
   baseAt: number;
 
-  @ApiProperty({ description: 'List of racial talents', example: ['Night Vision', 'Keen Senses'] })
+  @ApiProperty({ description: 'List of racial talents', examples: [['Night Vision', 'Keen Senses']] })
   talents: string[];
 
   @ApiProperty({ description: 'List of race traits', type: [RaceTraitDto] })
@@ -74,10 +74,15 @@ export class RaceDto {
   @ApiProperty({ type: String, description: 'Description of the race' })
   description: string | null;
 
-  @ApiProperty({ type: String, description: 'Image URL of the race', required: false, example: 'https://example.com/images/races/elf.jpg' })
+  @ApiProperty({
+    type: String,
+    description: 'Image URL of the race',
+    required: false,
+    examples: ['https://example.com/images/races/elf.jpg'],
+  })
   imageUrl: string | null;
 
-  @ApiProperty({ description: 'Owner identifier', example: 'user123' })
+  @ApiProperty({ description: 'Owner identifier', examples: ['user123'] })
   owner: string;
 
   @ApiProperty({ type: String, description: 'Access type', required: true })
@@ -87,7 +92,7 @@ export class RaceDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, admin-only changes) or user',
     required: true,
-    example: 'user',
+    examples: ['user'],
   })
   entitySource: EntitySource;
 
@@ -95,7 +100,7 @@ export class RaceDto {
     enum: ['read', 'write', 'manage'],
     required: false,
     description: 'What the caller can do (spec 069): read, or write (change and delete it); follows the realm when it has one',
-    example: 'write',
+    examples: ['write'],
   })
   access?: AccessLevel;
 

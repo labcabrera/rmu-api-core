@@ -9,52 +9,56 @@ import type { AccessType } from '../../../../shared/domain/entities/access-type.
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class UpdateEffectTypeDto {
-  @ApiProperty({ type: Boolean, description: 'Indicates if the effect persists over time', example: true, required: false })
+  @ApiProperty({ type: Boolean, description: 'Indicates if the effect persists over time', examples: [true], required: false })
   @IsBoolean()
   @IsOptional()
   isPersistent: boolean | undefined;
 
-  @ApiProperty({ type: Boolean, description: 'Indicates if the effect can be stacked', example: false, required: false })
+  @ApiProperty({ type: Boolean, description: 'Indicates if the effect can be stacked', examples: [false], required: false })
   @IsBoolean()
   @IsOptional()
   isStackable: boolean | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'required', required: false })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['required'], required: false })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   value: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'optional', required: false })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'], required: false })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   modifier: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'forbidden', required: false })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: false })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   rounds: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'optional', required: false })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'], required: false })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   text: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'forbidden', required: false })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: false })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   location: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'forbidden', required: false })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'], required: false })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   @IsOptional()
   delay: EffectPropertyRequirement | undefined;
 
-  @ApiProperty({ type: String, description: 'Access type of the effect type', example: 'public', required: false })
+  @ApiProperty({ type: String, description: 'Access type of the effect type', examples: ['public'], required: false })
   @IsIn(['public', 'private'])
   @IsOptional()
   accessType: AccessType | undefined;
 
-  @ApiProperty({ description: 'Version the client read (from the GET); a different stored version is a 409', required: false, example: 3 })
+  @ApiProperty({
+    description: 'Version the client read (from the GET); a different stored version is a 409',
+    required: false,
+    examples: [3],
+  })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -64,7 +68,7 @@ export class UpdateEffectTypeDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

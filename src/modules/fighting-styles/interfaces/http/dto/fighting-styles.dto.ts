@@ -10,15 +10,15 @@ import {
 } from '../../../domain/value-objects/fighting-styles.vo.js';
 
 export class StyleConditionDto {
-  @ApiProperty({ type: String, enum: STYLE_CONDITION_KINDS, example: 'weapon-skill' })
+  @ApiProperty({ type: String, enum: STYLE_CONDITION_KINDS, examples: ['weapon-skill'] })
   kind: StyleConditionKind;
 
-  @ApiProperty({ required: false, description: 'Value of the condition', example: 'melee-weapon@pole-arm' })
+  @ApiProperty({ required: false, description: 'Value of the condition', examples: ['melee-weapon@pole-arm'] })
   value?: string;
 }
 
 export class StyleAbilityDto {
-  @ApiProperty({ example: 'lightning-reflexes' })
+  @ApiProperty({ examples: ['lightning-reflexes'] })
   id: string;
 
   @ApiProperty({ type: [String], enum: STYLE_ABILITY_TYPES, description: 'Style categories that may grant it' })
@@ -33,10 +33,10 @@ export class StyleAbilityDto {
   @ApiProperty({ type: [String], description: 'Abilities of the style that must be selected first' })
   requiresAbilities: string[];
 
-  @ApiProperty({ type: [String], description: 'Skills the character needs ranks in', example: ['fortitude'] })
+  @ApiProperty({ type: [String], description: 'Skills the character needs ranks in', examples: [['fortitude']] })
   requiresSkills: string[];
 
-  @ApiProperty({ type: [String], description: 'Talents the character needs', example: ['frenzy'] })
+  @ApiProperty({ type: [String], description: 'Talents the character needs', examples: [['frenzy']] })
   requiresTraits: string[];
 
   @ApiProperty({
@@ -51,18 +51,18 @@ export class StyleAbilityDto {
 }
 
 export class FightingStyleAbilityDto {
-  @ApiProperty({ example: 'off-hand-dagger' })
+  @ApiProperty({ examples: ['off-hand-dagger'] })
   abilityId: string;
 
-  @ApiProperty({ description: 'Ranks of the style it costs', example: 2 })
+  @ApiProperty({ description: 'Ranks of the style it costs', examples: [2] })
   cost: number;
 }
 
 export class FightingStyleDto {
-  @ApiProperty({ description: 'Specialization of the style skill', example: 'fencing' })
+  @ApiProperty({ description: 'Specialization of the style skill', examples: ['fencing'] })
   id: string;
 
-  @ApiProperty({ type: String, enum: FIGHTING_STYLE_SKILLS, example: 'combat-styles' })
+  @ApiProperty({ type: String, enum: FIGHTING_STYLE_SKILLS, examples: ['combat-styles'] })
   skillId: FightingStyleSkill;
 
   @ApiProperty({ type: [FightingStyleAbilityDto] })

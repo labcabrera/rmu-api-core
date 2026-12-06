@@ -3,29 +3,29 @@ import { IsBoolean, IsNumber, IsOptional, IsString } from 'class-validator';
 import { RaceTrait } from '../../../domain/value-objects/race-trait.vo.js';
 
 export class RaceTraitDto {
-  @ApiProperty({ description: 'Identifier of the race trait', example: 'race-trait-001' })
+  @ApiProperty({ description: 'Identifier of the race trait', examples: ['race-trait-001'] })
   @IsString()
   id: string;
 
-  @ApiProperty({ description: 'Trait identifier reference', example: 'ambidextrous' })
+  @ApiProperty({ description: 'Trait identifier reference', examples: ['ambidextrous'] })
   @IsString()
   traitId: string;
 
-  @ApiProperty({ type: String, description: 'Specialization of the race trait', required: false, example: 'longbows' })
+  @ApiProperty({ type: String, description: 'Specialization of the race trait', required: false, examples: ['longbows'] })
   @IsString()
   @IsOptional()
   specialization: string | undefined;
 
-  @ApiProperty({ description: 'Indicates if trait is a talent', example: false })
+  @ApiProperty({ description: 'Indicates if trait is a talent', examples: [false] })
   @IsBoolean()
   isTalent: boolean;
 
-  @ApiProperty({ type: Number, description: 'Tier level when applicable', required: false, example: 2 })
+  @ApiProperty({ type: Number, description: 'Tier level when applicable', required: false, examples: [2] })
   @IsNumber()
   @IsOptional()
   tier: number | undefined;
 
-  @ApiProperty({ description: 'Description of the race trait', required: false, example: 'Grants improved reaction speed.' })
+  @ApiProperty({ description: 'Description of the race trait', required: false, examples: ['Grants improved reaction speed.'] })
   @IsString()
   @IsOptional()
   description?: string;

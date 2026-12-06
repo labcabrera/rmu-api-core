@@ -3,25 +3,25 @@ import { IsBoolean, IsNumber, IsOptional, IsString } from 'class-validator';
 import { AddRaceTraitCommand } from '../../../application/cqrs/commands/add-race-trait.command.js';
 
 export class AddRaceTraitDto {
-  @ApiProperty({ description: 'ID of the trait to add to the race', example: 'trait-123' })
+  @ApiProperty({ description: 'ID of the trait to add to the race', examples: ['trait-123'] })
   @IsString()
   traitId: string;
 
-  @ApiProperty({ description: 'Optional specialization for the trait', example: 'longbows' })
+  @ApiProperty({ description: 'Optional specialization for the trait', examples: ['longbows'] })
   @IsString()
   @IsOptional()
   specialization?: string;
 
-  @ApiProperty({ description: 'Indicates if the trait is talent', example: false })
+  @ApiProperty({ description: 'Indicates if the trait is talent', examples: [false] })
   @IsBoolean()
   isTalent: boolean;
 
-  @ApiProperty({ description: 'Optional tier level', required: false, example: 2 })
+  @ApiProperty({ description: 'Optional tier level', required: false, examples: [2] })
   @IsNumber()
   @IsOptional()
   tier?: number;
 
-  @ApiProperty({ description: 'Optional description for the trait', example: 'Elves have keen senses' })
+  @ApiProperty({ description: 'Optional description for the trait', examples: ['Elves have keen senses'] })
   @IsString()
   @IsOptional()
   description?: string;

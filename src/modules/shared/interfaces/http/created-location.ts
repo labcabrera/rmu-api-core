@@ -51,7 +51,7 @@ export function ApiCreated(type: Type<unknown>, description = 'Created') {
       headers: {
         Location: {
           description: 'Address of the new entity, as a reference relative to the address of the request',
-          schema: { type: 'string', example: 'races/elf' },
+          schema: { type: 'string', examples: ['races/elf'] },
         },
       },
     }),

@@ -7,7 +7,7 @@ import { CultureSkillRankDto } from './culture-skill-rank.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class UpdateCultureDto {
-  @ApiProperty({ description: 'Name of the culture', example: 'Nomad', required: false })
+  @ApiProperty({ description: 'Name of the culture', examples: ['Nomad'], required: false })
   // Absent keeps the name; null or '' is a 400 (a name cannot be cleared).
   @ValidateIf((_, value) => value !== undefined)
   @IsString()
@@ -19,12 +19,12 @@ export class UpdateCultureDto {
   @IsOptional()
   description?: string;
 
-  @ApiProperty({ description: 'Image URL of the culture', required: false, example: 'images/cultures/nomad.png' })
+  @ApiProperty({ description: 'Image URL of the culture', required: false, examples: ['images/cultures/nomad.png'] })
   @IsString()
   @IsOptional()
   imageUrl?: string;
 
-  @ApiProperty({ type: String, description: 'Access type', required: false, example: 'private' })
+  @ApiProperty({ type: String, description: 'Access type', required: false, examples: ['private'] })
   @IsIn(ACCESS_TYPES)
   @IsOptional()
   accessType?: AccessType;
@@ -56,7 +56,11 @@ export class UpdateCultureDto {
   @IsOptional()
   suggestedVocations?: string;
 
-  @ApiProperty({ description: 'Version the client read (from the GET); a different stored version is a 409', required: false, example: 3 })
+  @ApiProperty({
+    description: 'Version the client read (from the GET); a different stored version is a 409',
+    required: false,
+    examples: [3],
+  })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -66,7 +70,7 @@ export class UpdateCultureDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

@@ -9,44 +9,44 @@ import type { AccessType } from '../../../../shared/domain/entities/access-type.
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class CreateEffectTypeDto {
-  @ApiProperty({ description: 'Effect type identifier', example: 'bleeding' })
+  @ApiProperty({ description: 'Effect type identifier', examples: ['bleeding'] })
   @IsString()
   @IsNotEmpty()
   id: string;
 
-  @ApiProperty({ description: 'Indicates if the effect persists over time', example: true })
+  @ApiProperty({ description: 'Indicates if the effect persists over time', examples: [true] })
   @IsBoolean()
   isPersistent: boolean;
 
-  @ApiProperty({ description: 'Indicates if the effect can be stacked', example: false })
+  @ApiProperty({ description: 'Indicates if the effect can be stacked', examples: [false] })
   @IsBoolean()
   isStackable: boolean;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'required' })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['required'] })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   value: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'optional' })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'] })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   modifier: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'forbidden' })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'] })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   rounds: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'optional' })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['optional'] })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   text: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'forbidden' })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'] })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   location: EffectPropertyRequirement;
 
-  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', example: 'forbidden' })
+  @ApiProperty({ enum: EFFECT_PROPERTY_REQUIREMENTS, enumName: 'EffectPropertyRequirement', examples: ['forbidden'] })
   @IsIn(EFFECT_PROPERTY_REQUIREMENTS)
   delay: EffectPropertyRequirement;
 
-  @ApiProperty({ type: String, description: 'Access type of the effect type', example: 'public' })
+  @ApiProperty({ type: String, description: 'Access type of the effect type', examples: ['public'] })
   @IsIn(['public', 'private'])
   accessType: AccessType;
 
@@ -54,7 +54,7 @@ export class CreateEffectTypeDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, only an admin sets it) or user. Missing on create means user',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

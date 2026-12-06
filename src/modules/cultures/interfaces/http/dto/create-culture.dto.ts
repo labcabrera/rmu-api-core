@@ -7,7 +7,7 @@ import { CultureSkillRankDto } from './culture-skill-rank.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class CreateCultureDto {
-  @ApiProperty({ description: 'Name of the culture', example: 'Nomad' })
+  @ApiProperty({ description: 'Name of the culture', examples: ['Nomad'] })
   @IsString()
   @IsNotEmpty()
   name: string;
@@ -17,12 +17,12 @@ export class CreateCultureDto {
   @IsOptional()
   description: string | null;
 
-  @ApiProperty({ type: String, description: 'Image URL of the culture', required: false, example: 'images/cultures/nomad.png' })
+  @ApiProperty({ type: String, description: 'Image URL of the culture', required: false, examples: ['images/cultures/nomad.png'] })
   @IsString()
   @IsOptional()
   imageUrl: string | null;
 
-  @ApiProperty({ type: String, description: 'Access type', required: true, example: 'private' })
+  @ApiProperty({ type: String, description: 'Access type', required: true, examples: ['private'] })
   @IsIn(ACCESS_TYPES)
   accessType: AccessType;
 
@@ -53,7 +53,7 @@ export class CreateCultureDto {
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, only an admin sets it) or user. Missing on create means user',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

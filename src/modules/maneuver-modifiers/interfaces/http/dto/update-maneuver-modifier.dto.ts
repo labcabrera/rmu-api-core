@@ -24,7 +24,11 @@ export class UpdateManeuverModifierDto extends PartialType(ManeuverModifierDefin
   @IsOptional()
   accessType?: AccessType;
 
-  @ApiProperty({ description: 'Version the client read (from the GET); a different stored version is a 409', required: false, example: 3 })
+  @ApiProperty({
+    description: 'Version the client read (from the GET); a different stored version is a 409',
+    required: false,
+    examples: [3],
+  })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -34,7 +38,7 @@ export class UpdateManeuverModifierDto extends PartialType(ManeuverModifierDefin
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

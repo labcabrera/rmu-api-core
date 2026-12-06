@@ -2,191 +2,6 @@
 # change the code and run `pnpm openapi:export` (or `make contract-export`).
 openapi: 3.1.0
 paths:
-  /v1/health:
-    get:
-      description: Public and never rate limited. Checks the connection to the database and the memory of the process, and answers 503 when a check fails.
-      operationId: checkHealth
-      parameters: []
-      responses:
-        "200":
-          description: The Health Check is successful
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  status:
-                    type: string
-                    enum:
-                      - ok
-                      - degraded
-                    example: ok
-                  info:
-                    type:
-                      - object
-                      - "null"
-                    example:
-                      database:
-                        status: up
-                        responseTime: 12
-                    additionalProperties:
-                      type: object
-                      required:
-                        - status
-                      properties:
-                        status:
-                          type: string
-                          enum:
-                            - up
-                            - degraded
-                            - down
-                        responseTime:
-                          type: number
-                          description: Time the health indicator took to respond, in ms
-                      additionalProperties: true
-                  error:
-                    type:
-                      - object
-                      - "null"
-                    example: {}
-                    additionalProperties:
-                      type: object
-                      required:
-                        - status
-                      properties:
-                        status:
-                          type: string
-                          enum:
-                            - up
-                            - degraded
-                            - down
-                        responseTime:
-                          type: number
-                          description: Time the health indicator took to respond, in ms
-                      additionalProperties: true
-                  details:
-                    type: object
-                    example:
-                      database:
-                        status: up
-                        responseTime: 12
-                    additionalProperties:
-                      type: object
-                      required:
-                        - status
-                      properties:
-                        status:
-                          type: string
-                          enum:
-                            - up
-                            - degraded
-                            - down
-                        responseTime:
-                          type: number
-                          description: Time the health indicator took to respond, in ms
-                      additionalProperties: true
-        "503":
-          description: The Health Check is not successful
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  status:
-                    type: string
-                    enum:
-                      - error
-                      - shutting_down
-                    example: error
-                  info:
-                    type:
-                      - object
-                      - "null"
-                    example:
-                      database:
-                        status: up
-                        responseTime: 12
-                    additionalProperties:
-                      type: object
-                      required:
-                        - status
-                      properties:
-                        status:
-                          type: string
-                          enum:
-                            - up
-                            - degraded
-                            - down
-                        responseTime:
-                          type: number
-                          description: Time the health indicator took to respond, in ms
-                      additionalProperties: true
-                  error:
-                    type:
-                      - object
-                      - "null"
-                    example:
-                      redis:
-                        status: down
-                        message: Could not connect
-                        responseTime: 3005
-                    additionalProperties:
-                      type: object
-                      required:
-                        - status
-                      properties:
-                        status:
-                          type: string
-                          enum:
-                            - up
-                            - degraded
-                            - down
-                        responseTime:
-                          type: number
-                          description: Time the health indicator took to respond, in ms
-                      additionalProperties: true
-                  details:
-                    type: object
-                    example:
-                      database:
-                        status: up
-                        responseTime: 12
-                      redis:
-                        status: down
-                        message: Could not connect
-                        responseTime: 3005
-                    additionalProperties:
-                      type: object
-                      required:
-                        - status
-                      properties:
-                        status:
-                          type: string
-                          enum:
-                            - up
-                            - degraded
-                            - down
-                        responseTime:
-                          type: number
-                          description: Time the health indicator took to respond, in ms
-                      additionalProperties: true
-      summary: Check application health
-      tags:
-        - Health
-  /v1/info:
-    get:
-      description: Returns the name and the version of the service and how long it has been running.
-      operationId: getInfo
-      parameters: []
-      responses:
-        "200":
-          description: ""
-      summary: Name, version and uptime of the API
-      tags:
-        - Health
-      security:
-        - oauth2: []
-          access-token: []
   /v1/character-sizes/{id}:
     get:
       description: Returns one size category. The size categories are fixed and are not stored.
@@ -336,8 +151,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -345,8 +161,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -355,8 +172,9 @@ paths:
             minimum: 1
             maximum: 1000
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
       responses:
         "200":
           description: ""
@@ -400,7 +218,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -568,8 +387,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -577,8 +397,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -587,8 +408,9 @@ paths:
             minimum: 1
             maximum: 1000
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
       responses:
         "200":
           description: Success
@@ -632,7 +454,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -800,8 +623,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -809,8 +633,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -819,8 +644,9 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
       responses:
         "200":
           description: ""
@@ -858,7 +684,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -1026,8 +853,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -1035,8 +863,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -1045,8 +874,9 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
       responses:
         "200":
           description: ""
@@ -1090,7 +920,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -1149,7 +980,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -1559,8 +1391,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -1568,8 +1401,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -1578,8 +1412,9 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
         - name: scope
           required: false
           in: query
@@ -1633,7 +1468,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -1887,8 +1723,9 @@ paths:
           in: query
           description: Total roll (open-ended roll plus bonuses), an integer
           schema:
-            example: 75
             type: number
+            examples:
+              - 75
       responses:
         "200":
           description: Success
@@ -1924,8 +1761,9 @@ paths:
           in: query
           description: Total roll (open-ended roll plus bonuses), an integer
           schema:
-            example: 75
             type: number
+            examples:
+              - 75
         - name: unusualEvent
           required: false
           in: query
@@ -1937,8 +1775,9 @@ paths:
           required: false
           in: query
           schema:
-            example: generic
             type: string
+            examples:
+              - generic
       responses:
         "200":
           description: Success
@@ -2041,8 +1880,9 @@ paths:
           in: query
           description: Total roll (open-ended roll plus bonuses), an integer
           schema:
-            example: 75
             type: number
+            examples:
+              - 75
         - name: unusualEvent
           required: false
           in: query
@@ -2208,8 +2048,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -2217,8 +2058,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -2227,8 +2069,9 @@ paths:
             minimum: 1
             maximum: 1000
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
       responses:
         "200":
           description: Success
@@ -2272,7 +2115,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -2416,8 +2260,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -2425,8 +2270,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -2435,8 +2281,9 @@ paths:
             minimum: 1
             maximum: 1000
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
       responses:
         "200":
           description: ""
@@ -2468,7 +2315,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -2650,8 +2498,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -2659,8 +2508,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -2669,8 +2519,9 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
       responses:
         "200":
           description: ""
@@ -2702,7 +2553,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -2894,8 +2746,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -2903,8 +2756,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -2913,8 +2767,9 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
       responses:
         "200":
           description: ""
@@ -2958,7 +2813,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -3232,8 +3088,9 @@ paths:
           in: query
           description: RSQL search expression
           schema:
-            example: name=re=lord
             type: string
+            examples:
+              - name=re=lord
         - name: page
           required: true
           in: query
@@ -3241,8 +3098,9 @@ paths:
           schema:
             minimum: 0
             default: 0
-            example: 0
             type: number
+            examples:
+              - 0
         - name: size
           required: true
           in: query
@@ -3251,8 +3109,9 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-            example: 10
             type: number
+            examples:
+              - 10
         - name: skillId
           required: false
           in: query
@@ -3318,7 +3177,8 @@ paths:
               description: Address of the new entity, as a reference relative to the address of the request
               schema:
                 type: string
-                example: races/elf
+                examples:
+                  - races/elf
           content:
             application/json:
               schema:
@@ -3591,7 +3451,7 @@ info:
 
     ## Access
 
-    Every operation needs an access token of the RMU realm of Keycloak, except the health check. Permissions come from
+    Every operation needs an access token of the RMU realm of Keycloak. Permissions come from
     the groups of the token: `rmu-user` creates entities and changes its own, `rmu-admin` changes everything, and
     `rmu-core-law` reads the rule tables of the rulebook. A `public` entity is read by everyone, a `private` one by
     its owner.
@@ -3617,8 +3477,6 @@ info:
   x-owner-team: rmu-engine
   x-lifecycle: beta
 tags:
-  - name: Health
-    description: State, name and version of the service.
   - name: Realms
     description: Game worlds, their owners and who they are shared with.
   - name: Races
@@ -3686,19 +3544,23 @@ components:
         id:
           type: string
           description: Unique identifier of the character size
-          example: medium
+          examples:
+            - medium
         index:
           type: number
           description: Index of the character size
-          example: 1
+          examples:
+            - 1
         name:
           type: string
           description: Name of the character size
-          example: Medium
+          examples:
+            - Medium
         hitMultiplier:
           type: number
           description: Hit multiplier for the character size
-          example: 1
+          examples:
+            - 1
       required:
         - id
         - index
@@ -3710,11 +3572,13 @@ components:
         id:
           type: number
           description: Unique identifier of the armor type
-          example: 3
+          examples:
+            - 3
         name:
           type: string
           description: Name of the armor type
-          example: Soft Leather
+          examples:
+            - Soft Leather
       required:
         - id
         - name
@@ -3724,15 +3588,18 @@ components:
         statusCode:
           type: number
           description: HTTP status code
-          example: 404
+          examples:
+            - 404
         error:
           type: string
           description: Error class
-          example: NotFoundError
+          examples:
+            - NotFoundError
         code:
           type: string
           description: "Stable error code for clients: not-found, forbidden, validation, bad-request, conflict, version-conflict, duplicate-key..."
-          example: not-found
+          examples:
+            - not-found
         message:
           description: Error message; a list of messages for request validation errors
           oneOf:
@@ -3740,15 +3607,18 @@ components:
             - type: array
               items:
                 type: string
-          example: Race 1 not found
+          examples:
+            - Race 1 not found
         timestamp:
           type: string
           description: Timestamp
-          example: 2023-01-01T00:00:00Z
+          examples:
+            - 2023-01-01T00:00:00Z
         path:
           type: string
           description: Request path
-          example: /v1/races/1
+          examples:
+            - /v1/races/1
       required:
         - statusCode
         - error
@@ -3762,11 +3632,13 @@ components:
         min:
           type: number
           description: Minimum action points
-          example: 1
+          examples:
+            - 1
         max:
           type: number
           description: Maximum action points (no penalty when the maneuver uses them all)
-          example: 4
+          examples:
+            - 4
       required:
         - min
         - max
@@ -3782,7 +3654,8 @@ components:
         resultTable:
           type: string
           description: Absolute maneuver result table
-          example: generic
+          examples:
+            - generic
         resultKind:
           type: string
           description: "How the result is read: standard tables, morale and rally tables, or a price"
@@ -3811,12 +3684,13 @@ components:
         id:
           type: string
           description: Category name
-          example: animals
+          examples:
+            - animals
         bonus:
           description: List of stats that apply a benefit to the skill
-          example:
-            - em
-            - co
+          examples:
+            - - em
+              - co
           type: array
           items:
             type: string
@@ -3825,7 +3699,8 @@ components:
             - number
             - "null"
           description: Realm bonus count
-          example: 2
+          examples:
+            - 2
         maneuver:
           description: Own maneuver profile of the category (no defaults applied)
           allOf:
@@ -3840,19 +3715,23 @@ components:
         page:
           type: number
           description: Current page number
-          example: 0
+          examples:
+            - 0
         size:
           type: number
           description: Number of items per page
-          example: 10
+          examples:
+            - 10
         totalElements:
           type: number
           description: Total number of elements
-          example: 42
+          examples:
+            - 42
         totalPages:
           type: number
           description: Total number of pages
-          example: 5
+          examples:
+            - 5
       required:
         - page
         - size
@@ -3879,7 +3758,8 @@ components:
         id:
           type: string
           description: Name of the race
-          example: Elf
+          examples:
+            - Elf
         bonus:
           description: Description of the race
           type: array
@@ -3904,20 +3784,24 @@ components:
           enum:
             - absolute
             - percent
-          example: absolute
+          examples:
+            - absolute
         resultTable:
           type: string
-          example: generic
+          examples:
+            - generic
         resultKind:
           type: string
           enum:
             - standard
             - morale
             - price
-          example: standard
+          examples:
+            - standard
         movement:
           type: boolean
-          example: false
+          examples:
+            - false
         light:
           type: string
           enum:
@@ -3925,7 +3809,8 @@ components:
             - helpful
             - required
             - hiding
-          example: none
+          examples:
+            - none
         actionPoints:
           $ref: "#/components/schemas/ManeuverActionPointsDto"
       required:
@@ -3940,20 +3825,23 @@ components:
         id:
           type: string
           description: Unique identifier of the skill
-          example: animal-handling
+          examples:
+            - animal-handling
         version:
           type: number
           description: "Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)"
-          example: 3
+          examples:
+            - 3
         categoryId:
           type: string
           description: Category of the skill
-          example: animal
+          examples:
+            - animal
         bonus:
           description: List of stats that apply a benefit to the skill
-          example:
-            - em
-            - co
+          examples:
+            - - em
+              - co
           type: array
           items:
             type: string
@@ -3962,26 +3850,31 @@ components:
             - string
             - "null"
           description: Enumeration category of the specializations of the skill
-          example: animal-type
+          examples:
+            - animal-type
         specializationOptional:
           type: boolean
           description: The specialization is suggested, not required (spec 037)
-          example: false
+          examples:
+            - false
         accessType:
           type: string
           description: Access type of the skill
-          example: public
+          examples:
+            - public
         owner:
           type: string
           description: "Owner of the skill: the user that created it"
-          example: user123
+          examples:
+            - user123
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, admin-only changes) or user"
-          example: user
+          examples:
+            - user
         maneuver:
           description: "Effective maneuver profile: category profile overridden by the skill values, with defaults"
           allOf:
@@ -4022,31 +3915,36 @@ components:
         id:
           type: string
           description: Unique identifier of the skill
-          example: animal-handling
+          examples:
+            - animal-handling
         categoryId:
           type: string
           description: Category identifier of the skill
-          example: animal
+          examples:
+            - animal
         bonus:
           description: Bonus attributes of the skill
-          example:
-            - strength
-            - dexterity
+          examples:
+            - - strength
+              - dexterity
           type: array
           items:
             type: string
         specialization:
           type: string
           description: Specialization of the skill
-          example: tracking
+          examples:
+            - tracking
         specializationOptional:
           type: boolean
           description: The specialization is suggested, not required
-          example: false
+          examples:
+            - false
         accessType:
           type: string
           description: Access type of the skill
-          example: public
+          examples:
+            - public
         maneuver:
           description: Maneuver profile values that override the category profile
           allOf:
@@ -4057,7 +3955,8 @@ components:
             - system
             - user
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
-          example: user
+          examples:
+            - user
       required:
         - id
         - categoryId
@@ -4070,27 +3969,31 @@ components:
         categoryId:
           type: string
           description: Category identifier of the skill
-          example: animal
+          examples:
+            - animal
         bonus:
           description: Bonus attributes of the skill
-          example:
-            - st
-            - co
+          examples:
+            - - st
+              - co
           type: array
           items:
             type: string
         specialization:
           type: string
           description: Specialization of the skill
-          example: tracking
+          examples:
+            - tracking
         specializationOptional:
           type: boolean
           description: The specialization is suggested, not required
-          example: true
+          examples:
+            - true
         accessType:
           type: string
           description: Access type of the skill
-          example: public
+          examples:
+            - public
         maneuver:
           description: Maneuver profile values that override the category profile (replaces the stored ones; null removes them)
           allOf:
@@ -4098,270 +4001,272 @@ components:
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
-          example: 3
+          examples:
+            - 3
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
-          example: user
+          examples:
+            - user
     ProfessionSkillCostsDto:
       type: object
       properties:
         animal:
           description: Animal skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         awareness:
           description: Awareness skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         battle-expertise:
           description: Battle expertise skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         body-discipline:
           description: Body discipline skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         brawn:
           description: Brawn skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         combat-expertise:
           description: Combat expertise skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         combat1:
           description: Combat skill 1 costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         combat2:
           description: Combat skill 2 costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         combat3:
           description: Combat skill 3 costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         combat4:
           description: Combat skill 4 costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         composition:
           description: Composition skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         crafting:
           description: Crafting skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         delving:
           description: Delving skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         environmental:
           description: Environmental skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         gymnastic:
           description: Gymnastic skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         lore:
           description: Lore skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         magical-expertise:
           description: Magical expertise skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         medical:
           description: Medical skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         mental-discipline:
           description: Mental discipline skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         movement:
           description: Movement skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         performance-art:
           description: Performance art skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         power-manipulation:
           description: Power manipulation skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         science:
           description: Science skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         social:
           description: Social skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         spells-base-open:
           description: Spells base open skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         spells-ritual-magic:
           description: Spells ritual magic skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         spells-closed:
           description: Closed skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         spells-arcane:
           description: Arcane skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         spells-restricted:
           description: Restricted skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         subterfuge:
           description: Subterfuge skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         technical:
           description: Technical skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
         vocation:
           description: Vocation skill costs
-          example:
-            - 2
-            - 4
+          examples:
+            - - 2
+              - 4
           type: array
           items:
             type: number
@@ -4371,26 +4276,29 @@ components:
         id:
           type: string
           description: Profession identifier
-          example: rogue
+          examples:
+            - rogue
         version:
           type: number
           description: "Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)"
-          example: 3
+          examples:
+            - 3
         archetype:
           type: string
           description: Archetype for the profession
-          example: non-spellcaster
+          examples:
+            - non-spellcaster
         availableRealmTypes:
           description: Available realm types for the profession
-          example:
-            - channeling
+          examples:
+            - - channeling
           type: array
           items:
             type: string
         fixedRealmTypes:
           description: Fixed realm types for the profession
-          example:
-            - channeling
+          examples:
+            - - channeling
           type: array
           items:
             type: string
@@ -4400,9 +4308,9 @@ components:
             - $ref: "#/components/schemas/ProfessionSkillCostsDto"
         professionalSkills:
           description: List of available professional skills
-          example:
-            - riding
-            - perception
+          examples:
+            - - riding
+              - perception
           type: array
           items:
             type: string
@@ -4411,30 +4319,36 @@ components:
             - number
             - "null"
           description: Most base lists of the profession a character develops as base lists (spec 064); null has no limit
-          example: 6
+          examples:
+            - 6
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, admin-only changes) or user"
-          example: user
+          examples:
+            - user
         description:
           type: string
           description: Description of the profession
-          example: A brave warrior skilled in combat.
+          examples:
+            - A brave warrior skilled in combat.
         imageUrl:
           type: string
           description: Image URL for the profession
-          example: https://example.com/warrior.png
+          examples:
+            - https://example.com/warrior.png
         owner:
           type: string
           description: Owner of the profession
-          example: user123
+          examples:
+            - user123
         accessType:
           type: string
           description: Access type
-          example: public
+          examples:
+            - public
       required:
         - id
         - version
@@ -4468,62 +4382,69 @@ components:
         id:
           type: string
           description: Profession ID
-          example: warrior
+          examples:
+            - warrior
         availableRealmTypes:
           description: Available realm types for the profession
-          example:
-            - channeling
+          examples:
+            - - channeling
           type: array
           items:
             type: string
         fixedRealmTypes:
           description: Fixed realm types for the profession
-          example:
-            - channeling
+          examples:
+            - - channeling
           type: array
           items:
             type: string
         archetype:
           type: string
           description: Archetype for the profession
-          example: non-spellcaster
+          examples:
+            - non-spellcaster
         skillCosts:
           description: Skill costs associated with the profession
           allOf:
             - $ref: "#/components/schemas/ProfessionSkillCostsDto"
         professionalSkills:
           description: List of available professional skills
-          example:
-            - riding
-            - perception
+          examples:
+            - - riding
+              - perception
           type: array
           items:
             type: string
         description:
           type: string
           description: Description of the profession
-          example: A brave warrior skilled in combat.
+          examples:
+            - A brave warrior skilled in combat.
         imageUrl:
           type: string
           description: Image URL for the profession
-          example: https://example.com/warrior.png
+          examples:
+            - https://example.com/warrior.png
         accessType:
           type: string
           description: Access type
-          example: public
+          examples:
+            - public
         baseListLimit:
           type:
             - number
             - "null"
           description: Most base lists of the profession a character develops as base lists (spec 064). Missing or null has no limit
-          example: 6
+          examples:
+            - 6
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
-          example: user
+          examples:
+            - user
       required:
         - id
         - availableRealmTypes
@@ -4539,105 +4460,122 @@ components:
       properties:
         availableRealmTypes:
           description: Available realm types for the profession
-          example:
-            - channeling
+          examples:
+            - - channeling
           type: array
           items:
             type: string
         fixedRealmTypes:
           description: Fixed realm types for the profession
-          example:
-            - channeling
+          examples:
+            - - channeling
           type: array
           items:
             type: string
         archetype:
           type: string
           description: Archetype for the profession
-          example: non-spellcaster
+          examples:
+            - non-spellcaster
         skillCosts:
           type: object
           description: Skill costs associated with the profession
         professionalSkills:
           description: List of available professional skills
-          example:
-            - riding
-            - perception
+          examples:
+            - - riding
+              - perception
           type: array
           items:
             type: string
         description:
           type: string
           description: Description of the profession
-          example: A brave warrior skilled in combat.
+          examples:
+            - A brave warrior skilled in combat.
         imageUrl:
           type: string
           description: Image URL for the profession
-          example: https://example.com/warrior.png
+          examples:
+            - https://example.com/warrior.png
         accessType:
           type: string
           description: Access type for the profession
-          example: public
+          examples:
+            - public
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
-          example: 3
+          examples:
+            - 3
         baseListLimit:
           type:
             - number
             - "null"
           description: Most base lists of the profession a character develops as base lists (spec 064). null removes the limit; missing leaves it
-          example: 6
+          examples:
+            - 6
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
-          example: user
+          examples:
+            - user
     RaceStatsDto:
       type: object
       properties:
         ag:
           type: number
           description: Agility bonus
-          example: 5
+          examples:
+            - 5
         co:
           type: number
           description: Constitution bonus
-          example: 0
+          examples:
+            - 0
         em:
           type: number
           description: Empathy bonus
-          example: 0
+          examples:
+            - 0
         in:
           type: number
           description: Intelligence bonus
-          example: 5
+          examples:
+            - 5
         me:
           type: number
           description: Mental endurance bonus
-          example: 0
+          examples:
+            - 0
         pr:
           type: number
           description: Physical prowess bonus
-          example: 5
+          examples:
+            - 5
         qu:
           type: number
           description: Quickness bonus
-          example: 5
+          examples:
+            - 5
         re:
           type: number
           description: Resistance bonus
-          example: 5
+          examples:
+            - 5
         sd:
           type: number
           description: Stealth bonus
-          example: 5
+          examples:
+            - 5
         st:
           type: number
           description: Strength bonus
-          example: 5
+          examples:
+            - 5
       required:
         - ag
         - co
@@ -4655,31 +4593,38 @@ components:
         channeling:
           type: number
           description: Channeling resistance
-          example: 0
+          examples:
+            - 0
         mentalism:
           type: number
           description: Mentalism resistance
-          example: 0
+          examples:
+            - 0
         essence:
           type: number
           description: Essence resistance
-          example: 10
+          examples:
+            - 10
         physical:
           type: number
           description: Physical resistance
-          example: 0
+          examples:
+            - 0
         poison:
           type: number
           description: Poison resistance
-          example: 0
+          examples:
+            - 0
         disease:
           type: number
           description: Disease resistance
-          example: 0
+          examples:
+            - 0
         fear:
           type: number
           description: Fear resistance
-          example: 0
+          examples:
+            - 0
       required:
         - channeling
         - mentalism
@@ -4694,11 +4639,13 @@ components:
         male:
           type: number
           description: Average height for males
-          example: 180
+          examples:
+            - 180
         female:
           type: number
           description: Average height for females
-          example: 170
+          examples:
+            - 170
       required:
         - male
         - female
@@ -4708,27 +4655,33 @@ components:
         id:
           type: string
           description: Identifier of the race trait
-          example: race-trait-001
+          examples:
+            - race-trait-001
         traitId:
           type: string
           description: Trait identifier reference
-          example: ambidextrous
+          examples:
+            - ambidextrous
         specialization:
           type: string
           description: Specialization of the race trait
-          example: longbows
+          examples:
+            - longbows
         isTalent:
           type: boolean
           description: Indicates if trait is a talent
-          example: false
+          examples:
+            - false
         tier:
           type: number
           description: Tier level when applicable
-          example: 2
+          examples:
+            - 2
         description:
           type: string
           description: Description of the race trait
-          example: Grants improved reaction speed.
+          examples:
+            - Grants improved reaction speed.
       required:
         - id
         - traitId
@@ -4739,15 +4692,18 @@ components:
         skillId:
           type: string
           description: Skill identifier
-          example: animal-handling
+          examples:
+            - animal-handling
         specialization:
           type: string
           description: Skill specialziation
-          example: cat
+          examples:
+            - cat
         bonus:
           type: number
           description: Race bonus
-          example: 10
+          examples:
+            - 10
       required:
         - skillId
         - bonus
@@ -4757,27 +4713,33 @@ components:
         id:
           type: string
           description: Unique identifier for the race
-          example: elf
+          examples:
+            - elf
         version:
           type: number
           description: "Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)"
-          example: 3
+          examples:
+            - 3
         name:
           type: string
           description: Name of the race
-          example: Elf
+          examples:
+            - Elf
         archetype:
           type: string
           description: Archetype of the race
-          example: wood-elf
+          examples:
+            - wood-elf
         realmId:
           type: string
           description: Realm identifier
-          example: lotr
+          examples:
+            - lotr
         sizeId:
           type: string
           description: Size of the race
-          example: Medium
+          examples:
+            - Medium
         stats:
           description: Default stat bonus for the race
           allOf:
@@ -4812,12 +4774,13 @@ components:
         baseAt:
           type: number
           description: Racial armor type
-          example: 1
+          examples:
+            - 1
         talents:
           description: List of racial talents
-          example:
-            - Night Vision
-            - Keen Senses
+          examples:
+            - - Night Vision
+              - Keen Senses
           type: array
           items:
             type: string
@@ -4840,11 +4803,13 @@ components:
         imageUrl:
           type: string
           description: Image URL of the race
-          example: https://example.com/images/races/elf.jpg
+          examples:
+            - https://example.com/images/races/elf.jpg
         owner:
           type: string
           description: Owner identifier
-          example: user123
+          examples:
+            - user123
         accessType:
           type: string
           description: Access type
@@ -4854,7 +4819,8 @@ components:
             - system
             - user
           description: "Source: system (rulebook, admin-only changes) or user"
-          example: user
+          examples:
+            - user
         access:
           type: string
           enum:
@@ -4862,7 +4828,8 @@ components:
             - write
             - manage
           description: "What the caller can do (spec 069): read, or write (change and delete it); follows the realm when it has one"
-          example: write
+          examples:
+            - write
       required:
         - id
         - version
@@ -4908,18 +4875,21 @@ components:
         name:
           type: string
           description: Name of the race
-          example: Elf
+          examples:
+            - Elf
         archetype:
           type: string
           description: Archetype of the race
-          example: wood-elf
+          examples:
+            - wood-elf
         realmId:
           type: string
           description: Realm identifier
         sizeId:
           type: string
           description: Size of the race
-          example: Medium
+          examples:
+            - Medium
         stats:
           description: Default stat bonus for the race
           allOf:
@@ -4954,7 +4924,8 @@ components:
         baseAt:
           type: number
           description: Racial armor bonus
-          example: 1
+          examples:
+            - 1
         talents:
           description: List of talents identifiers for the race
           type: array
@@ -4974,14 +4945,16 @@ components:
         imageUrl:
           type: string
           description: Image URL of the race
-          example: https://example.com/images/races/elf.jpg
+          examples:
+            - https://example.com/images/races/elf.jpg
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
-          example: user
+          examples:
+            - user
       required:
         - name
         - archetype
@@ -5006,11 +4979,13 @@ components:
         name:
           type: string
           description: Name of the new race
-          example: High elf (copy)
+          examples:
+            - High elf (copy)
         realmId:
           type: string
           description: "Realm of the new race: the user must be able to change it"
-          example: middle-earth
+          examples:
+            - middle-earth
       required:
         - name
         - realmId
@@ -5020,11 +4995,13 @@ components:
         name:
           type: string
           description: Name of the race
-          example: Elf
+          examples:
+            - Elf
         archetype:
           type: string
           description: Archetype of the race
-          example: wood-elf
+          examples:
+            - wood-elf
         realmId:
           type: string
           description: "Ignored: a race cannot move to another realm"
@@ -5032,7 +5009,8 @@ components:
         sizeId:
           type: string
           description: Size identifier for the race
-          example: Medium
+          examples:
+            - Medium
         stats:
           type: object
           description: Default stat bonus for the race
@@ -5063,7 +5041,8 @@ components:
         baseAt:
           type: number
           description: Racial armor bonus
-          example: 1
+          examples:
+            - 1
         talents:
           description: List of talents identifiers
           type: array
@@ -5083,41 +5062,49 @@ components:
         imageUrl:
           type: string
           description: Image URL of the race
-          example: https://example.com/images/races/elf.jpg
+          examples:
+            - https://example.com/images/races/elf.jpg
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
-          example: 3
+          examples:
+            - 3
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
-          example: user
+          examples:
+            - user
     AddRaceTraitDto:
       type: object
       properties:
         traitId:
           type: string
           description: ID of the trait to add to the race
-          example: trait-123
+          examples:
+            - trait-123
         specialization:
           type: string
           description: Optional specialization for the trait
-          example: longbows
+          examples:
+            - longbows
         isTalent:
           type: boolean
           description: Indicates if the trait is talent
-          example: false
+          examples:
+            - false
         tier:
           type: number
           description: Optional tier level
-          example: 2
+          examples:
+            - 2
         description:
           type: string
           description: Optional description for the trait
-          example: Elves have keen senses
+          examples:
+            - Elves have keen senses
       required:
         - traitId
         - specialization
@@ -5129,15 +5116,18 @@ components:
         skillId:
           type: string
           description: Skill identifier
-          example: animal-handling
+          examples:
+            - animal-handling
         specialization:
           type: string
           description: Skill specialziation
-          example: cat
+          examples:
+            - cat
         bonus:
           type: number
           description: Race bonus
-          example: 10
+          examples:
+            - 10
       required:
         - skillId
         - bonus
@@ -5164,23 +5154,27 @@ components:
         userId:
           type: string
           description: User the entity is shared with
-          example: 7b1c…
+          examples:
+            - 7b1c…
         userName:
           type: string
           description: Name of that user when it was shared (display only)
-          example: bea
+          examples:
+            - bea
         level:
           type: string
           enum:
             - read
             - write
           description: read, or read and write
-          example: write
+          examples:
+            - write
         grantedAt:
           format: date-time
           type: string
           description: When it was shared
-          example: 2026-11-02T10:00:00.000Z
+          examples:
+            - 2026-11-02T10:00:00.000Z
       required:
         - userId
         - userName
@@ -5192,50 +5186,61 @@ components:
         id:
           type: string
           description: Unique identifier for the realm
-          example: lotr
+          examples:
+            - lotr
         version:
           type: number
           description: "Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)"
-          example: 3
+          examples:
+            - 3
         name:
           type: string
           description: Name of the realm
-          example: Lord of the Rings
+          examples:
+            - Lord of the Rings
         magicPresence:
           type: string
           description: Magic presence in the realm
-          example: limited
+          examples:
+            - limited
         shortDescription:
           type: string
           description: Short description of the realm
-          example: A fantasy world
+          examples:
+            - A fantasy world
         description:
           type: string
           description: Description of the realm
-          example: A fantasy world created by J.R.R. Tolkien
+          examples:
+            - A fantasy world created by J.R.R. Tolkien
         imageUrl:
           type: string
           description: Image URL of the realm
-          example: https://example.com/images/realms/lotr.jpg
+          examples:
+            - https://example.com/images/realms/lotr.jpg
         owner:
           type: string
           description: Owner of the realm
-          example: user123
+          examples:
+            - user123
         accessType:
           type: string
           description: Access type
-          example: public
+          examples:
+            - public
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, admin-only changes) or user"
-          example: user
+          examples:
+            - user
         generic:
           type: boolean
           description: Generic realm (RMU Core), usable from any campaign
-          example: false
+          examples:
+            - false
         access:
           type: string
           enum:
@@ -5243,7 +5248,8 @@ components:
             - write
             - manage
           description: "What the caller can do: read; write (edit it and its races and enumerations); manage (also delete, visibility, shares)"
-          example: manage
+          examples:
+            - manage
         shares:
           description: "Who else reads or writes it: only for whoever manages it"
           type: array
@@ -5280,27 +5286,33 @@ components:
         name:
           type: string
           description: Name of the realm
-          example: Lord of the Rings
+          examples:
+            - Lord of the Rings
         shortDescription:
           type: string
           description: Short description of the realm
-          example: A fantasy world created by J.R.R. Tolkien
+          examples:
+            - A fantasy world created by J.R.R. Tolkien
         magicPresence:
           type: string
           description: Magic presence in the realm
-          example: limited
+          examples:
+            - limited
         description:
           type: string
           description: Description of the realm
-          example: A fantasy world created by J.R.R. Tolkien with to much text later
+          examples:
+            - A fantasy world created by J.R.R. Tolkien with to much text later
         imageUrl:
           type: string
           description: Image URL of the realm
-          example: https://example.com/images/realms/lotr.jpg
+          examples:
+            - https://example.com/images/realms/lotr.jpg
         accessType:
           type: string
           description: Access type
-          example: public
+          examples:
+            - public
         generic:
           type: boolean
           description: Generic realm, usable from any campaign (only an admin sets it)
@@ -5311,7 +5323,8 @@ components:
             - system
             - user
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
-          example: user
+          examples:
+            - user
       required:
         - name
         - magicPresence
@@ -5322,47 +5335,55 @@ components:
         name:
           type: string
           description: Name of the realm
-          example: Lord of the Rings
+          examples:
+            - Lord of the Rings
         magicPresence:
           type: string
           description: Magic presence in the realm
-          example: limited
+          examples:
+            - limited
         shortDescription:
           type:
             - string
             - "null"
           description: Short description of the realm; empty or null clears it
-          example: A fantasy world created by J.R.R. Tolkien
+          examples:
+            - A fantasy world created by J.R.R. Tolkien
         description:
           type:
             - string
             - "null"
           description: Description of the realm; empty or null clears it
-          example: A fantasy world created by J.R.R. Tolkien with too much text later
+          examples:
+            - A fantasy world created by J.R.R. Tolkien with too much text later
         imageUrl:
           type:
             - string
             - "null"
           description: Image URL of the realm; empty or null clears it
-          example: https://example.com/images/realms/lotr.jpg
+          examples:
+            - https://example.com/images/realms/lotr.jpg
         accessType:
           type: string
           description: Access type
-          example: public
+          examples:
+            - public
         generic:
           type: boolean
           description: Generic realm, usable from any campaign (only an admin changes it)
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
-          example: 3
+          examples:
+            - 3
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
-          example: user
+          examples:
+            - user
     RealmAccessDto:
       type: object
       properties:
@@ -5396,7 +5417,8 @@ components:
         version:
           type: number
           description: "Version of the realm the client read: a stale one answers 409"
-          example: 3
+          examples:
+            - 3
       required:
         - level
     PercentManeuverResultDto:
@@ -5405,15 +5427,18 @@ components:
         percent:
           type: number
           description: The percent value
-          example: 80
+          examples:
+            - 80
         critical:
           type: string
           description: The critical severity level
-          example: A
+          examples:
+            - A
         message:
           type: string
           description: A message describing the result
-          example: Completed at 50%
+          examples:
+            - Completed at 50%
       required:
         - percent
     ManeuverEffectDto:
@@ -5422,22 +5447,26 @@ components:
         status:
           type: string
           description: Effect status
-          example: retryBonus
+          examples:
+            - retryBonus
         value:
           type: number
           description: Effect value
-          example: 10
+          examples:
+            - 10
         modifier:
           type: string
           description: Affected modifier
         rounds:
           type: number
           description: Duration in rounds
-          example: 1
+          examples:
+            - 1
         roundDelay:
           type: number
           description: Rounds before the effect applies
-          example: 1
+          examples:
+            - 1
       required:
         - status
     AbsoluteManeuverResultDto:
@@ -5446,16 +5475,18 @@ components:
         result:
           type: string
           description: The result value
-          example: success
+          examples:
+            - success
         message:
           type: string
           description: Result text (followed by the unusual event text when requested)
-          example: Success.
+          examples:
+            - Success.
         messageTranslations:
           type: object
           description: Translations of message by language code
-          example:
-            es: Éxito.
+          examples:
+            - es: Éxito.
         effects:
           description: Result effects
           type: array
@@ -5464,11 +5495,13 @@ components:
         penaltyUntilAbsoluteSuccess:
           type: number
           description: Penalty until an absolute success is achieved (negative), from the effects
-          example: -25
+          examples:
+            - -25
         bonusUntilAbsoluteFailure:
           type: number
           description: Bonus until an absolute failure is achieved, from the effects
-          example: 10
+          examples:
+            - 10
         unusualEvent:
           type: string
           description: Unusual event text of the table, only when unusualEvent=true
@@ -5484,11 +5517,13 @@ components:
         min:
           type: number
           description: Min roll
-          example: 12
+          examples:
+            - 12
         max:
           type: number
           description: Max roll
-          example: 42
+          examples:
+            - 42
         result:
           description: Table result
           allOf:
@@ -5499,7 +5534,8 @@ components:
         name:
           type: string
           description: Table name
-          example: generic
+          examples:
+            - generic
         table:
           description: Table entries
           type: array
@@ -5508,12 +5544,13 @@ components:
         unusualEvent:
           type: string
           description: Unusual event description
-          example: Some effect.
+          examples:
+            - Some effect.
         unusualEventTranslations:
           type: object
           description: Translations of unusualEvent by language code
-          example:
-            es: Algún efecto.
+          examples:
+            - es: Algún efecto.
       required:
         - name
         - table
@@ -5524,7 +5561,8 @@ components:
         result:
           type: string
           description: The result value
-          example: success
+          examples:
+            - success
         message:
           type: string
           description: Result text (followed by the unusual event text when requested)
@@ -5534,15 +5572,18 @@ components:
         fatigue:
           type: number
           description: The fatigue points. Values over 0 indicate fatigue applied to the character
-          example: 2
+          examples:
+            - 2
         hitPoints:
           type: number
           description: The hit points. Values over 0 indicate damage taken
-          example: 5
+          examples:
+            - 5
         bonus:
           type: number
           description: The bonus points. Values over 0 indicate additional benefits
-          example: 1
+          examples:
+            - 1
       required:
         - result
         - message
@@ -5562,11 +5603,13 @@ components:
             - profession
             - skill
             - race
-          example: training
+          examples:
+            - training
         value:
           type: string
           description: "Ids it names: professions (comma separated), a skill or a race"
-          example: ranger,druid
+          examples:
+            - ranger,druid
         description:
           type: string
           description: The milestone or any other condition
@@ -5578,47 +5621,58 @@ components:
         id:
           type: string
           description: Unique identifier for the trait
-          example: ambidextrous
+          examples:
+            - ambidextrous
         version:
           type: number
           description: "Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)"
-          example: 3
+          examples:
+            - 3
         name:
           type: string
           description: Name of the trait
-          example: Ambidextrous
+          examples:
+            - Ambidextrous
         category:
           type: string
           description: Category of the trait
-          example: combat
+          examples:
+            - combat
         isTalent:
           type: boolean
           description: Indicates if the trait is a talent
-          example: true
+          examples:
+            - true
         specialization:
           type: string
           description: Indicates the specialization of the trait
-          example: combat-skill
+          examples:
+            - combat-skill
         isTierBased:
           type: boolean
           description: Indicates if the trait is tier based
-          example: false
+          examples:
+            - false
         maxTier:
           type: number
           description: Maximum tier of the trait
-          example: 5
+          examples:
+            - 5
         adquisitionCost:
           type: number
           description: Cost of the trait
-          example: 7
+          examples:
+            - 7
         tierCost:
           type: number
           description: Cost per tier of the trait
-          example: 3
+          examples:
+            - 3
         description:
           type: string
           description: Description of the trait
-          example: A trait representing courage and bravery
+          examples:
+            - A trait representing courage and bravery
         talentCategory:
           type: string
           description: Training category of the talent (Character Companion)
@@ -5635,18 +5689,21 @@ components:
         source:
           type: string
           description: Rulebook of the trait
-          example: character-companion
+          examples:
+            - character-companion
         owner:
           type: string
           description: "Owner of the trait: the user that created it"
-          example: user123
+          examples:
+            - user123
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, admin-only changes) or user"
-          example: user
+          examples:
+            - user
       required:
         - id
         - version
@@ -5678,7 +5735,8 @@ components:
         talentCategory:
           type: string
           description: Training category of the talent
-          example: combat-expertise
+          examples:
+            - combat-expertise
         prerequisites:
           description: Prerequisites, one of them per tier
           type: array
@@ -5698,11 +5756,13 @@ components:
         name:
           type: string
           description: Name of the trait
-          example: Ambidextrous
+          examples:
+            - Ambidextrous
         category:
           type: string
           description: Category of the trait
-          example: combat
+          examples:
+            - combat
           enum:
             - combat
             - discipline
@@ -5719,13 +5779,15 @@ components:
         isTalent:
           type: boolean
           description: Indicates if the trait is a talent
-          example: true
+          examples:
+            - true
         specialization:
           type:
             - string
             - "null"
           description: Trait specialization
-          example: skill
+          examples:
+            - skill
           enum:
             - none
             - stat
@@ -5748,30 +5810,36 @@ components:
         isTierBased:
           type: boolean
           description: Indicates if the trait is tier based
-          example: false
+          examples:
+            - false
         maxTier:
           type: number
           description: Maximum tier of the trait
-          example: 5
+          examples:
+            - 5
         adquisitionCost:
           type: number
           description: Cost of the trait in development points
-          example: 7
+          examples:
+            - 7
         tierCost:
           type: number
           description: Cost per tier of the trait in development points
-          example: 3
+          examples:
+            - 3
         description:
           type: string
           description: Description of the trait
-          example: A trait representing courage and bravery
+          examples:
+            - A trait representing courage and bravery
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
-          example: user
+          examples:
+            - user
       required:
         - name
         - category
@@ -5784,7 +5852,8 @@ components:
         talentCategory:
           type: string
           description: Training category of the talent
-          example: combat-expertise
+          examples:
+            - combat-expertise
         prerequisites:
           description: Prerequisites, one of them per tier
           type: array
@@ -5804,11 +5873,13 @@ components:
         name:
           type: string
           description: Name of the trait
-          example: Courage
+          examples:
+            - Courage
         category:
           type: string
           description: Category of the trait
-          example: combat
+          examples:
+            - combat
           enum:
             - combat
             - discipline
@@ -5825,13 +5896,15 @@ components:
         isTalent:
           type: boolean
           description: Indicates if the trait is a talent
-          example: true
+          examples:
+            - true
         specialization:
           type:
             - string
             - "null"
           description: Trait specialization; null clears it
-          example: skill
+          examples:
+            - skill
           enum:
             - none
             - stat
@@ -5854,34 +5927,41 @@ components:
         isTierBased:
           type: boolean
           description: Indicates if the trait is tier based
-          example: true
+          examples:
+            - true
         maxTier:
           type: number
           description: Maximum tier for the trait if it is tier based
-          example: 5
+          examples:
+            - 5
         adquisitionCost:
           type: number
           description: Cost of the trait
-          example: 7
+          examples:
+            - 7
         tierCost:
           type: number
           description: Cost per tier of the trait
-          example: 3
+          examples:
+            - 3
         description:
           type: string
           description: Description of the trait
-          example: A trait representing courage and bravery
+          examples:
+            - A trait representing courage and bravery
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
-          example: 3
+          examples:
+            - 3
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
-          example: user
+          examples:
+            - user
     EnumerationCategory:
       type: string
       enum:
@@ -5930,51 +6010,62 @@ components:
         id:
           type: string
           description: Unique identifier of the skill
-          example: enumeration-001
+          examples:
+            - enumeration-001
         version:
           type: number
           description: "Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)"
-          example: 3
+          examples:
+            - 3
         key:
           type: string
           description: Normalized key that references store
-          example: black-speech
+          examples:
+            - black-speech
         name:
           type: string
           description: Name as the user wrote it
-          example: Black Speech
+          examples:
+            - Black Speech
         category:
           description: Enumeration category
-          example: animal
+          examples:
+            - animal
           allOf:
             - $ref: "#/components/schemas/EnumerationCategory"
         realmId:
           type: string
           description: Realm id this enumeration belongs to
-          example: realm-123
+          examples:
+            - realm-123
         description:
           type: string
           description: Description
-          example: A large hoofed mammal
+          examples:
+            - A large hoofed mammal
         imageUrl:
           type: string
           description: Image URL
-          example: https://example.com/horse.png
+          examples:
+            - https://example.com/horse.png
         owner:
           type: string
           description: Owner of the skill
-          example: user123
+          examples:
+            - user123
         accessType:
           type: string
           description: Access type of the skill
-          example: public
+          examples:
+            - public
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, admin-only changes) or user"
-          example: user
+          examples:
+            - user
         access:
           type: string
           enum:
@@ -5982,7 +6073,8 @@ components:
             - write
             - manage
           description: "What the caller can do (spec 069): read, or write (change and delete it); follows the realm when it has one"
-          example: write
+          examples:
+            - write
       required:
         - id
         - version
@@ -6013,39 +6105,47 @@ components:
         name:
           type: string
           description: Name as the user writes it
-          example: Black Speech
+          examples:
+            - Black Speech
         key:
           type: string
           description: Key; normalized to kebab-case (spec 050). Derived from the name when missing
-          example: black-speech
+          examples:
+            - black-speech
         category:
           description: Enumeration category
-          example: animal
+          examples:
+            - animal
           allOf:
             - $ref: "#/components/schemas/EnumerationCategory"
         realmId:
           type: string
           description: Optional realm id for the enumeration
-          example: realm-123
+          examples:
+            - realm-123
         description:
           type: string
           description: Description
-          example: A large hoofed mammal
+          examples:
+            - A large hoofed mammal
         imageUrl:
           type: string
           description: Image URL
-          example: https://example.com/horse.png
+          examples:
+            - https://example.com/horse.png
         accessType:
           type: string
           description: Access type of the skill
-          example: public
+          examples:
+            - public
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
-          example: user
+          examples:
+            - user
       required:
         - category
         - accessType
@@ -6055,47 +6155,56 @@ components:
         key:
           type: string
           description: Key; it cannot change (spec 050), so it is only accepted when it normalizes to the stored one
-          example: black-speech
+          examples:
+            - black-speech
         name:
           type: string
           description: Name as the user writes it
-          example: Black Speech
+          examples:
+            - Black Speech
         category:
           description: Enumeration category
-          example: animal
+          examples:
+            - animal
           allOf:
             - $ref: "#/components/schemas/EnumerationCategory"
         realmId:
           type: string
           description: Optional realm id for the enumeration
-          example: realm-123
+          examples:
+            - realm-123
         accessType:
           type: string
           description: Access type of the skill
-          example: public
+          examples:
+            - public
         description:
           type:
             - string
             - "null"
           description: Description; empty or null clears it
-          example: A large hoofed mammal
+          examples:
+            - A large hoofed mammal
         imageUrl:
           type:
             - string
             - "null"
           description: Image URL; empty or null clears it
-          example: https://example.com/horse.png
+          examples:
+            - https://example.com/horse.png
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
-          example: 3
+          examples:
+            - 3
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
-          example: user
+          examples:
+            - user
       required:
         - category
         - accessType
@@ -6111,58 +6220,71 @@ components:
         id:
           type: string
           description: Effect type identifier
-          example: bleeding
+          examples:
+            - bleeding
         version:
           type: number
           description: "Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)"
-          example: 3
+          examples:
+            - 3
         isPersistent:
           type: boolean
           description: Indicates if the effect persists over time
-          example: true
+          examples:
+            - true
         isStackable:
           type: boolean
           description: Indicates if the effect can be stacked
-          example: false
+          examples:
+            - false
         value:
-          example: required
+          examples:
+            - required
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         modifier:
-          example: optional
+          examples:
+            - optional
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         rounds:
-          example: forbidden
+          examples:
+            - forbidden
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         text:
-          example: optional
+          examples:
+            - optional
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         location:
-          example: forbidden
+          examples:
+            - forbidden
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         delay:
-          example: forbidden
+          examples:
+            - forbidden
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         owner:
           type: string
           description: Owner of the effect type
-          example: user123
+          examples:
+            - user123
         accessType:
           type: string
           description: Access type of the effect type
-          example: public
+          examples:
+            - public
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, admin-only changes) or user"
-          example: user
+          examples:
+            - user
       required:
         - id
         - version
@@ -6198,50 +6320,61 @@ components:
         id:
           type: string
           description: Effect type identifier
-          example: bleeding
+          examples:
+            - bleeding
         isPersistent:
           type: boolean
           description: Indicates if the effect persists over time
-          example: true
+          examples:
+            - true
         isStackable:
           type: boolean
           description: Indicates if the effect can be stacked
-          example: false
+          examples:
+            - false
         value:
-          example: required
+          examples:
+            - required
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         modifier:
-          example: optional
+          examples:
+            - optional
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         rounds:
-          example: forbidden
+          examples:
+            - forbidden
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         text:
-          example: optional
+          examples:
+            - optional
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         location:
-          example: forbidden
+          examples:
+            - forbidden
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         delay:
-          example: forbidden
+          examples:
+            - forbidden
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         accessType:
           type: string
           description: Access type of the effect type
-          example: public
+          examples:
+            - public
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
-          example: user
+          examples:
+            - user
       required:
         - id
         - isPersistent
@@ -6259,61 +6392,74 @@ components:
         isPersistent:
           type: boolean
           description: Indicates if the effect persists over time
-          example: true
+          examples:
+            - true
         isStackable:
           type: boolean
           description: Indicates if the effect can be stacked
-          example: false
+          examples:
+            - false
         value:
-          example: required
+          examples:
+            - required
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         modifier:
-          example: optional
+          examples:
+            - optional
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         rounds:
-          example: forbidden
+          examples:
+            - forbidden
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         text:
-          example: optional
+          examples:
+            - optional
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         location:
-          example: forbidden
+          examples:
+            - forbidden
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         delay:
-          example: forbidden
+          examples:
+            - forbidden
           allOf:
             - $ref: "#/components/schemas/EffectPropertyRequirement"
         accessType:
           type: string
           description: Access type of the effect type
-          example: public
+          examples:
+            - public
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
-          example: 3
+          examples:
+            - 3
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
-          example: user
+          examples:
+            - user
     KeyValueDto:
       type: object
       properties:
         key:
           type: string
           description: Key code
-          example: foo
+          examples:
+            - foo
         value:
           type: number
           description: Value
-          example: 0
+          examples:
+            - 0
       required:
         - key
         - value
@@ -6323,23 +6469,26 @@ components:
         attackLevel:
           type: number
           description: Roll
-          example: 42
+          examples:
+            - 42
         targetLevel:
           type: number
           description: Roll
-          example: 42
+          examples:
+            - 42
         modifiers:
           description: Modifiers
-          example:
-            - key: modifier1
-              value: 2
+          examples:
+            - - key: modifier1
+                value: 2
           type: array
           items:
             $ref: "#/components/schemas/KeyValueDto"
         roll:
           type: number
           description: Roll
-          example: 42
+          examples:
+            - 42
       required:
         - attackLevel
         - targetLevel
@@ -6350,23 +6499,26 @@ components:
         result:
           type: string
           description: Result code
-          example: success
+          examples:
+            - success
         modifiers:
           description: Resistance roll modifiers
-          example:
-            - key: bonus
-              value: 2
+          examples:
+            - - key: bonus
+                value: 2
           type: array
           items:
             $ref: "#/components/schemas/KeyValueDto"
         totalRoll:
           type: number
           description: Total roll result after applying modifiers
-          example: 15
+          examples:
+            - 15
         failure:
           type: number
           description: Failure result (lt 0).
-          example: 15
+          examples:
+            - 15
       required:
         - result
         - modifiers
@@ -6384,39 +6536,44 @@ components:
             - category-pool
             - languages
             - region
-          example: skill
+          examples:
+            - skill
         skillId:
           type: string
           description: Skill identifier. Required for 'skill' and 'region'
-          example: body-development
+          examples:
+            - body-development
         skillIds:
           description: Skills to choose from. Required for 'skill-choice'; the player picks the specialization
-          example:
-            - skill-a
-            - skill-b
+          examples:
+            - - skill-a
+              - skill-b
           type: array
           items:
             type: string
         specialization:
           type: string
           description: Fixed specialization. Only for 'skill'
-          example: blade
+          examples:
+            - blade
         categoryIds:
           description: Skill categories the ranks can be spread over. Required for 'category-pool'
-          example:
-            - crafting
-            - vocation
+          examples:
+            - - crafting
+              - vocation
           type: array
           items:
             type: string
         ranks:
           type: number
           description: Ranks given by the entry (greater than 0)
-          example: 2
+          examples:
+            - 2
         maxRanksPerSkill:
           type: number
           description: Maximum ranks per skill when spreading the ranks (greater than 0)
-          example: 2
+          examples:
+            - 2
         region:
           type: string
           description: Region the specialization refers to. Required for 'region'
@@ -6432,15 +6589,18 @@ components:
         id:
           type: string
           description: Culture identifier
-          example: culture-001
+          examples:
+            - culture-001
         version:
           type: number
           description: "Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)"
-          example: 3
+          examples:
+            - 3
         name:
           type: string
           description: Name of the culture
-          example: Nomad
+          examples:
+            - Nomad
         skillRanks:
           description: Culture ranks entries
           type: array
@@ -6461,29 +6621,34 @@ components:
           type: number
           description: Indicative development cost of the culture ranks (Core Law §12.6). Computed, read only
           readOnly: true
-          example: 80
+          examples:
+            - 80
         description:
           type: string
           description: Description of the culture
         imageUrl:
           type: string
           description: Image URL of the culture
-          example: images/cultures/nomad.png
+          examples:
+            - images/cultures/nomad.png
         owner:
           type: string
           description: Owner identifier
-          example: user-123
+          examples:
+            - user-123
         accessType:
           type: string
           description: Access type
-          example: private
+          examples:
+            - private
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, admin-only changes) or user"
-          example: user
+          examples:
+            - user
       required:
         - id
         - version
@@ -6515,18 +6680,21 @@ components:
         name:
           type: string
           description: Name of the culture
-          example: Nomad
+          examples:
+            - Nomad
         description:
           type: string
           description: Description of the culture
         imageUrl:
           type: string
           description: Image URL of the culture
-          example: images/cultures/nomad.png
+          examples:
+            - images/cultures/nomad.png
         accessType:
           type: string
           description: Access type
-          example: private
+          examples:
+            - private
         skillRanks:
           description: Culture ranks entries
           type: array
@@ -6549,7 +6717,8 @@ components:
             - system
             - user
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
-          example: user
+          examples:
+            - user
       required:
         - name
         - accessType
@@ -6559,18 +6728,21 @@ components:
         name:
           type: string
           description: Name of the culture
-          example: Nomad
+          examples:
+            - Nomad
         description:
           type: string
           description: Description of the culture
         imageUrl:
           type: string
           description: Image URL of the culture
-          example: images/cultures/nomad.png
+          examples:
+            - images/cultures/nomad.png
         accessType:
           type: string
           description: Access type
-          example: private
+          examples:
+            - private
         skillRanks:
           description: Culture ranks entries. When present, replaces the whole list
           type: array
@@ -6590,14 +6762,16 @@ components:
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
-          example: 3
+          examples:
+            - 3
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
-          example: user
+          examples:
+            - user
     AddCultureSkillRankDto:
       type: object
       properties:
@@ -6610,39 +6784,44 @@ components:
             - category-pool
             - languages
             - region
-          example: skill
+          examples:
+            - skill
         skillId:
           type: string
           description: Skill identifier. Required for 'skill' and 'region'
-          example: body-development
+          examples:
+            - body-development
         skillIds:
           description: Skills to choose from. Required for 'skill-choice'; the player picks the specialization
-          example:
-            - skill-a
-            - skill-b
+          examples:
+            - - skill-a
+              - skill-b
           type: array
           items:
             type: string
         specialization:
           type: string
           description: Fixed specialization. Only for 'skill'
-          example: blade
+          examples:
+            - blade
         categoryIds:
           description: Skill categories the ranks can be spread over. Required for 'category-pool'
-          example:
-            - crafting
-            - vocation
+          examples:
+            - - crafting
+              - vocation
           type: array
           items:
             type: string
         ranks:
           type: number
           description: Ranks given by the entry (greater than 0)
-          example: 2
+          examples:
+            - 2
         maxRanksPerSkill:
           type: number
           description: Maximum ranks per skill when spreading the ranks (greater than 0)
-          example: 2
+          examples:
+            - 2
         region:
           type: string
           description: Region the specialization refers to. Required for 'region'
@@ -6657,15 +6836,15 @@ components:
       properties:
         skillIds:
           description: Skills the modifier applies to
-          example:
-            - some-skill
+          examples:
+            - - some-skill
           type: array
           items:
             type: string
         categoryIds:
           description: Skill categories the modifier applies to
-          example:
-            - some-category
+          examples:
+            - - some-category
           type: array
           items:
             type: string
@@ -6683,11 +6862,13 @@ components:
         key:
           type: string
           description: Option key
-          example: option-a
+          examples:
+            - option-a
         value:
           type: number
           description: Value added when the option is selected
-          example: 10
+          examples:
+            - 10
       required:
         - key
         - value
@@ -6697,15 +6878,18 @@ components:
         id:
           type: string
           description: Identifier
-          example: 0f0e3c1a-2b7c-4c1e-9f62-3f1d2c3b4a5d
+          examples:
+            - 0f0e3c1a-2b7c-4c1e-9f62-3f1d2c3b4a5d
         version:
           type: number
           description: "Version of the stored entity: send it back in a PATCH to detect a concurrent change (409)"
-          example: 3
+          examples:
+            - 3
         key:
           type: string
           description: Unique key, also used as translation key
-          example: some-modifier
+          examples:
+            - some-modifier
         scope:
           $ref: "#/components/schemas/ManeuverModifierScopeDto"
         type:
@@ -6714,7 +6898,8 @@ components:
             - flag
             - choice
             - number
-          example: choice
+          examples:
+            - choice
         value:
           type: number
           description: "flag: value added when selected"
@@ -6737,10 +6922,12 @@ components:
         reference:
           type: boolean
           description: "Reference only: listed, never added to a maneuver roll (OB/DB modifiers)"
-          example: false
+          examples:
+            - false
         accessType:
           type: string
-          example: public
+          examples:
+            - public
         owner:
           type: string
         entitySource:
@@ -6749,7 +6936,8 @@ components:
             - system
             - user
           description: "Source: system (rulebook, admin-only changes) or user"
-          example: user
+          examples:
+            - user
       required:
         - id
         - version
@@ -6797,24 +6985,28 @@ components:
         key:
           type: string
           description: Unique key
-          example: some-modifier
+          examples:
+            - some-modifier
         type:
           type: string
           enum:
             - flag
             - choice
             - number
-          example: flag
+          examples:
+            - flag
         accessType:
           type: string
-          example: public
+          examples:
+            - public
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook, only an admin sets it) or user. Missing on create means user"
-          example: user
+          examples:
+            - user
       required:
         - scope
         - key
@@ -6855,14 +7047,16 @@ components:
         version:
           type: number
           description: Version the client read (from the GET); a different stored version is a 409
-          example: 3
+          examples:
+            - 3
         entitySource:
           type: string
           enum:
             - system
             - user
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
-          example: user
+          examples:
+            - user
     TreatmentDifficultyDto:
       type: object
       properties:
@@ -6881,7 +7075,8 @@ components:
             - magic
             - herbs
             - stabilize
-          example: stitches
+          examples:
+            - stitches
         injuryType:
           type: string
           enum:
@@ -6892,14 +7087,16 @@ components:
             - poison-disease
             - skin-tissue
             - unknown
-          example: cut-burn
+          examples:
+            - cut-burn
         severity:
           type: string
           enum:
             - light
             - medium
             - severe
-          example: light
+          examples:
+            - light
         difficulty:
           type: string
           enum:
@@ -6916,7 +7113,8 @@ components:
             - a
             - ni
           description: Maneuver difficulty key (Table 5-1)
-          example: m
+          examples:
+            - m
       required:
         - procedure
         - injuryType
@@ -6928,11 +7126,13 @@ components:
         headDifficultySteps:
           type: number
           description: Difficulty steps added on a head injury
-          example: 1
+          examples:
+            - 1
         cauterizePenaltyPerBleeding:
           type: number
           description: Modifier per point of bleeding when cauterizing
-          example: -5
+          examples:
+            - -5
         bleedingProcedures:
           type: array
           description: Procedures that need a bleeding injury
@@ -6953,9 +7153,9 @@ components:
               - stabilize
         tourniquetLocations:
           description: Locations where a tourniquet applies
-          example:
-            - arm
-            - leg
+          examples:
+            - - arm
+              - leg
           type: array
           items:
             type: string
@@ -6982,17 +7182,20 @@ components:
             - magic
             - herbs
             - stabilize
-          example: tourniquet
+          examples:
+            - tourniquet
         rounds:
           type:
             - number
             - "null"
           description: "Rounds in tactical combat; null: not offered there"
-          example: 2
+          examples:
+            - 2
         perBleeding:
           type: boolean
           description: The rounds are multiplied by the bleeding of the wound
-          example: false
+          examples:
+            - false
       required:
         - procedure
         - rounds
@@ -7040,7 +7243,8 @@ components:
         hitsDice:
           type: number
           description: Number of d10 hits taken
-          example: 1
+          examples:
+            - 1
       required:
         - min
         - max
@@ -7060,14 +7264,16 @@ components:
             - organ
             - poison-disease
             - skin-tissue
-          example: bone
+          examples:
+            - bone
         severity:
           type: string
           enum:
             - light
             - medium
             - severe
-          example: severe
+          examples:
+            - severe
       required:
         - injuryType
         - severity
@@ -7149,7 +7355,8 @@ components:
         maneuverPenaltyFactor:
           type: number
           description: Factor of the maneuver penalty of the injury (not of the recovery)
-          example: 0.5
+          examples:
+            - 0.5
       required:
         - leg
         - maneuverPenaltyFactor
@@ -7340,10 +7547,12 @@ components:
       properties:
         min:
           type: number
-          example: 1
+          examples:
+            - 1
         max:
           type: number
-          example: 50
+          examples:
+            - 50
         unit:
           type: string
           enum:
@@ -7351,7 +7560,8 @@ components:
             - minute
             - hour
             - day
-          example: round
+          examples:
+            - round
       required:
         - min
         - max
@@ -7361,10 +7571,12 @@ components:
       properties:
         min:
           type: number
-          example: -50
+          examples:
+            - -50
         max:
           type: number
-          example: -10
+          examples:
+            - -10
       required:
         - min
         - max
@@ -7381,7 +7593,8 @@ components:
             - paralytic
             - reduction
             - respiratory
-          example: circulatory
+          examples:
+            - circulatory
         severity:
           type: string
           enum:
@@ -7389,7 +7602,8 @@ components:
             - moderate
             - severe
             - extreme
-          example: mild
+          examples:
+            - mild
         start:
           description: Onset, counted from the exposure
           allOf:
@@ -7466,11 +7680,13 @@ components:
         key:
           type: string
           description: Situation key
-          example: armed-opponent
+          examples:
+            - armed-opponent
         level:
           type: number
           description: Fright level (attack level of the fear RR), or the level it adds
-          example: 3
+          examples:
+            - 3
       required:
         - key
         - level
@@ -7505,7 +7721,8 @@ components:
         rallyModifier:
           type: number
           description: Modifier to rally a character in this state
-          example: -20
+          examples:
+            - -20
       required:
         - min
         - max
@@ -7545,7 +7762,8 @@ components:
         moraleModifier:
           type: number
           description: Modifier to the later morale rolls with this follower (0 for none)
-          example: 0
+          examples:
+            - 0
         moraleModifierDays:
           type:
             - number
@@ -7564,11 +7782,13 @@ components:
         roll:
           type: number
           description: Unmodified roll
-          example: 66
+          examples:
+            - 66
         outcome:
           type: string
           description: Outcome key
-          example: misunderstands-order
+          examples:
+            - misunderstands-order
       required:
         - roll
         - outcome
@@ -7596,7 +7816,8 @@ components:
         fearSeverityChange:
           type: number
           description: Steps the fear state moves (negative calms down, positive worsens)
-          example: -1
+          examples:
+            - -1
       required:
         - min
         - max
@@ -7608,11 +7829,13 @@ components:
         roll:
           type: number
           description: Unmodified roll
-          example: 66
+          examples:
+            - 66
         outcome:
           type: string
           description: Outcome key
-          example: leader-fired-up
+          examples:
+            - leader-fired-up
         leaderFearRrBonus:
           type: number
           description: Bonus to the fear RRs of the leader
@@ -7634,11 +7857,13 @@ components:
         followersPerStep:
           type: number
           description: Followers per step (rounded up)
-          example: 10
+          examples:
+            - 10
         modifier:
           type: number
           description: Modifier per step
-          example: -10
+          examples:
+            - -10
       required:
         - followersPerStep
         - modifier
@@ -7680,24 +7905,28 @@ components:
         requiredTotal:
           type: number
           description: Total to reach without a caster or an opposing roll
-          example: 50
+          examples:
+            - 50
         attackLevelMultiplier:
           type: number
           description: Multiplier of the attack level
-          example: -2
+          examples:
+            - -2
         targetLevelMultiplier:
           type: number
           description: Multiplier of the target level
-          example: 2
+          examples:
+            - 2
         ownRealmBonus:
           type: number
           description: Bonus against the own realm of magic
-          example: 10
+          examples:
+            - 10
         stats:
           type: object
           description: Stat of the bonus by kind of RR (physical, fear, channeling, essence, mentalism)
-          example:
-            fear: sd
+          examples:
+            - fear: sd
         fearIgnoresInjuryPenalties:
           type: boolean
           description: Injury and fatigue penalties do not apply to fear RRs
@@ -7714,15 +7943,18 @@ components:
         minShare:
           type: number
           description: Share of the allies down or fled, from 0 to 1
-          example: 0.5
+          examples:
+            - 0.5
         exclusive:
           type: boolean
           description: The share must be greater than minShare instead of reaching it
-          example: false
+          examples:
+            - false
         frightLevel:
           type: number
           description: Fright level of the suggested fear check
-          example: 5
+          examples:
+            - 5
       required:
         - minShare
         - exclusive
@@ -7733,7 +7965,8 @@ components:
         corpseLevel:
           type: number
           description: Level each bloody corpse in view counts as
-          example: 10
+          examples:
+            - 10
       required:
         - corpseLevel
     PsychologyTablesDto:
@@ -7826,11 +8059,13 @@ components:
             - unarmed
             - mounted
             - leadership
-          example: weapon-skill
+          examples:
+            - weapon-skill
         value:
           type: string
           description: Value of the condition
-          example: melee-weapon@pole-arm
+          examples:
+            - melee-weapon@pole-arm
       required:
         - kind
     FightingStyleAbilityDto:
@@ -7838,11 +8073,13 @@ components:
       properties:
         abilityId:
           type: string
-          example: off-hand-dagger
+          examples:
+            - off-hand-dagger
         cost:
           type: number
           description: Ranks of the style it costs
-          example: 2
+          examples:
+            - 2
       required:
         - abilityId
         - cost
@@ -7852,14 +8089,16 @@ components:
         id:
           type: string
           description: Specialization of the style skill
-          example: fencing
+          examples:
+            - fencing
         skillId:
           type: string
           enum:
             - battle-styles
             - combat-styles
             - discipline-styles
-          example: combat-styles
+          examples:
+            - combat-styles
         abilities:
           type: array
           items:
@@ -7893,7 +8132,8 @@ components:
       properties:
         id:
           type: string
-          example: lightning-reflexes
+          examples:
+            - lightning-reflexes
         types:
           type: array
           description: Style categories that may grant it
@@ -7919,15 +8159,15 @@ components:
             type: string
         requiresSkills:
           description: Skills the character needs ranks in
-          example:
-            - fortitude
+          examples:
+            - - fortitude
           type: array
           items:
             type: string
         requiresTraits:
           description: Talents the character needs
-          example:
-            - frenzy
+          examples:
+            - - frenzy
           type: array
           items:
             type: string
@@ -7997,7 +8237,8 @@ components:
             - a
             - ni
           description: Maneuver difficulty key (Table 5-1)
-          example: h
+          examples:
+            - h
         text:
           $ref: "#/components/schemas/LocalizedTextDto"
       required:
@@ -8009,7 +8250,8 @@ components:
         skillId:
           type: string
           description: Skill id, or general for the general scale
-          example: climbing
+          examples:
+            - climbing
         context:
           description: What the examples are about, when the book says it
           allOf:
@@ -8017,7 +8259,8 @@ components:
         sharedWith:
           type: string
           description: Skill whose examples this one repeats
-          example: adrenal-defense
+          examples:
+            - adrenal-defense
         examples:
           description: Examples from the easiest difficulty to the hardest
           type: array
@@ -8026,7 +8269,8 @@ components:
         fallback:
           type: boolean
           description: True when the skill has no examples and the general scale is returned
-          example: false
+          examples:
+            - false
       required:
         - skillId
         - examples

@@ -8,16 +8,16 @@ import { ManeuverModifierDefinitionFields } from './maneuver-modifier.dto.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class CreateManeuverModifierDto extends ManeuverModifierDefinitionFields {
-  @ApiProperty({ description: 'Unique key', example: 'some-modifier' })
+  @ApiProperty({ description: 'Unique key', examples: ['some-modifier'] })
   @IsString()
   @IsNotEmpty()
   key: string;
 
-  @ApiProperty({ enum: MANEUVER_MODIFIER_TYPES, example: 'flag' })
+  @ApiProperty({ enum: MANEUVER_MODIFIER_TYPES, examples: ['flag'] })
   @IsIn(MANEUVER_MODIFIER_TYPES)
   type: ManeuverModifierType;
 
-  @ApiProperty({ type: String, example: 'public' })
+  @ApiProperty({ type: String, examples: ['public'] })
   @IsIn(['public', 'private'])
   accessType: AccessType;
 
@@ -25,7 +25,7 @@ export class CreateManeuverModifierDto extends ManeuverModifierDefinitionFields 
     enum: ENTITY_SOURCES,
     description: 'Source: system (rulebook, only an admin sets it) or user. Missing on create means user',
     required: false,
-    example: 'user',
+    examples: ['user'],
   })
   @IsOptional()
   @IsIn(ENTITY_SOURCES)

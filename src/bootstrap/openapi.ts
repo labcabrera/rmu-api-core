@@ -3,8 +3,6 @@ import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
 
-const PUBLIC_PATH = '/v1/health';
-
 /** What the API is for and how it behaves, as the first thing a reader of the contract sees (Markdown). */
 const DESCRIPTION = `
 The Core API serves the catalogs and rule tables that every RMU Engine application shares. RMU Engine is an online
@@ -25,7 +23,7 @@ into each installation, and their endpoints answer 404 until then.
 
 ## Access
 
-Every operation needs an access token of the RMU realm of Keycloak, except the health check. Permissions come from
+Every operation needs an access token of the RMU realm of Keycloak. Permissions come from
 the groups of the token: \`rmu-user\` creates entities and changes its own, \`rmu-admin\` changes everything, and
 \`rmu-core-law\` reads the rule tables of the rulebook. A \`public\` entity is read by everyone, a \`private\` one by
 its owner.
@@ -43,7 +41,6 @@ its owner.
 
 /** The tags of the operations, each with the resource it groups. */
 const TAGS: Record<string, string> = {
-  Health: 'State, name and version of the service.',
   Realms: 'Game worlds, their owners and who they are shared with.',
   Races: 'Races of a realm, with their statistics and traits.',
   Cultures: 'Cultures a character grows up in.',
@@ -118,16 +115,40 @@ export function buildOpenApiDocument(app: INestApplication, iam: { uri: string; 
   const document = SwaggerModule.createDocument(app, openApiConfig);
   // DocumentBuilder.setContact() always writes an email: the contact has none.
   document.info.contact = { name: 'RMU Engine (Luis Cabrera)', url: 'https://github.com/labcabrera/rmu-api-core/issues' };
-  // Every operation needs a token but the health check, which is public (F-items-02).
-  for (const [path, methods] of Object.entries(document.paths)) {
-    if (path === PUBLIC_PATH) continue;
+  // Every operation needs a token. The health check, which is public, is not part of the contract.
+  for (const methods of Object.values(document.paths)) {
     for (const operation of Object.values(methods as Record<string, unknown>)) {
       if (operation && typeof operation === 'object' && 'responses' in operation) {
         (operation as { security?: Record<string, string[]>[] }).security = [{ oauth2: [], 'access-token': [] }];
       }
     }
   }
+  moveParameterExamples(document);
   return document;
+}
+
+/**
+ * The examples of a query DTO belong to the schema of its parameter, as a list (OpenAPI 3.1, where `example` is
+ * deprecated in a schema). @nestjs/swagger writes that list on the parameter itself, where only a map is valid, and
+ * the `example` of @ApiQuery inside the schema.
+ */
+function moveParameterExamples(document: OpenAPIObject) {
+  type Parameter = { examples?: unknown; schema?: { example?: unknown; examples?: unknown[] } };
+  for (const methods of Object.values(document.paths)) {
+    for (const operation of Object.values(methods as Record<string, { parameters?: Parameter[] }>)) {
+      for (const parameter of operation?.parameters ?? []) {
+        if (!parameter.schema) continue;
+        if (Array.isArray(parameter.examples)) {
+          parameter.schema.examples = parameter.examples;
+          delete parameter.examples;
+        }
+        if (parameter.schema.example !== undefined) {
+          parameter.schema.examples = [parameter.schema.example];
+          delete parameter.schema.example;
+        }
+      }
+    }
+  }
 }
 
 export function configureOpenApi(app: INestApplication) {
