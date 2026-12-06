@@ -15,7 +15,12 @@ export class HealthController {
 
   @Get()
   @HealthCheck()
-  @ApiOperation({ summary: 'Check application health' })
+  @ApiOperation({
+    operationId: 'checkHealth',
+    description:
+      'Public and never rate limited. Checks the connection to the database and the memory of the process, and answers 503 when a check fails.',
+    summary: 'Check application health',
+  })
   check() {
     return this.health.check([
       () => this.mongoose.pingCheck('mongodb'),

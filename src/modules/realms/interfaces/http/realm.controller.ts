@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { GetRealmQuery } from '../../application/cqrs/queries/get-realm.query.js';
@@ -42,6 +42,8 @@ export class RealmController {
   @Get('access')
   @ApiOperation({
     operationId: 'findRealmAccessMap',
+    description:
+      'Returns the realms a user reads, each with the level of access. It is meant for the other RMU APIs, which call it with their service token.',
     summary: 'Every realm a user reads, with the level, for other APIs with the service token (spec 073)',
   })
   @ApiOkResponse({ type: [RealmLevelDto], description: 'Success' })
@@ -51,7 +53,12 @@ export class RealmController {
   }
 
   @Get(':id')
-  @ApiOperation({ operationId: 'findRealmById', summary: 'Find realm by id' })
+  @ApiOperation({
+    operationId: 'findRealmById',
+    description:
+      'Returns one realm. A realm is read by its owner, by the friends it is shared with, by the members of the games played in it and, when it is public, by every signed-in user.',
+    summary: 'Find realm by id',
+  })
   @ApiOkResponse({ type: RealmDto, description: 'Success' })
   @ApiErrors({ 404: 'Realm not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
@@ -61,7 +68,11 @@ export class RealmController {
   }
 
   @Get('')
-  @ApiOperation({ operationId: 'findRealms', summary: 'Find realms by RSQL' })
+  @ApiOperation({
+    operationId: 'findRealms',
+    description: 'Returns a page of the realms the user reads. `q` is an RSQL expression, and `page` and `size` select the page.',
+    summary: 'Find realms by RSQL',
+  })
   @ApiOkResponse({ type: RealmPageDto, description: 'Success' })
   @ApiErrors({ 400: 'Invalid RSQL query' })
   async find(@Query() dto: RealmQueryDto, @CurrentUser() user: AuthenticatedUser) {
@@ -75,8 +86,12 @@ export class RealmController {
 
   @Post('')
   @ApiBody({ type: CreateRealmDto })
-  @ApiOperation({ operationId: 'createRealm', summary: 'Create a new realm' })
-  @ApiOkResponse({ type: RealmDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'createRealm',
+    description: 'Creates a realm owned by the user. Only an administrator creates a system one.',
+    summary: 'Create a new realm',
+  })
+  @ApiCreatedResponse({ type: RealmDto, description: 'Success' })
   @ApiErrors({
     400: 'Bad request, invalid data',
     403: `${FORBIDDEN_CREATE}, or generic set by a non-admin`,
@@ -89,7 +104,12 @@ export class RealmController {
   }
 
   @Patch(':id')
-  @ApiOperation({ operationId: 'updateRealm', summary: 'Update realm' })
+  @ApiOperation({
+    operationId: 'updateRealm',
+    description:
+      'Changes a realm. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
+    summary: 'Update realm',
+  })
   @ApiOkResponse({ type: RealmDto, description: 'Success' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: `${FORBIDDEN_CHANGE}, or generic changed by a non-admin`, 404: 'Realm not found' })
   async updateSettings(@Param('id') id: string, @Body() dto: UpdateRealmDto, @CurrentUser() user: AuthenticatedUser) {
@@ -100,7 +120,13 @@ export class RealmController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiOperation({ operationId: 'deleteRealm', summary: 'Delete realm by id' })
+  @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiOperation({
+    operationId: 'deleteRealm',
+    description:
+      'Deletes a realm. Its races are deleted after it. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
+    summary: 'Delete realm by id',
+  })
   @ApiErrors({ 403: `${FORBIDDEN_CHANGE}; a realm with system races, admin only`, 404: 'Realm not found' })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const command = new DeleteRealmCommand(id, user.id, user.roles);
@@ -108,7 +134,11 @@ export class RealmController {
   }
 
   @Get(':id/shares')
-  @ApiOperation({ operationId: 'findRealmShares', summary: 'Who the realm is shared with (spec 069): only for who manages it' })
+  @ApiOperation({
+    operationId: 'findRealmShares',
+    description: 'Returns the users the realm is shared with and the level each one has. Only who manages the realm reads them.',
+    summary: 'Who the realm is shared with (spec 069): only for who manages it',
+  })
   @ApiOkResponse({ type: [EntityShareDto], description: 'Success' })
   @ApiErrors({ 403: 'Not the owner or an admin', 404: 'Realm not found' })
   async findShares(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
@@ -121,6 +151,7 @@ export class RealmController {
   @Get(':id/access/:userId')
   @ApiOperation({
     operationId: 'findRealmAccess',
+    description: 'Returns the access a user has to the realm. It is meant for the other RMU APIs, which call it with their service token.',
     summary: 'Access of a user to the realm, for other APIs with the service token (spec 071)',
   })
   @ApiOkResponse({ type: RealmAccessDto, description: 'Success' })
@@ -132,7 +163,12 @@ export class RealmController {
 
   @Put(':id/shares/:userId')
   @ApiBody({ type: ShareRealmDto })
-  @ApiOperation({ operationId: 'shareRealm', summary: 'Give a friend read or write access to the realm, or change the level given' })
+  @ApiOperation({
+    operationId: 'shareRealm',
+    description:
+      'Shares the realm with a user, with read or write access, or changes the level already given. The user must be an accepted friend of the owner.',
+    summary: 'Give a friend read or write access to the realm, or change the level given',
+  })
   @ApiOkResponse({ type: RealmDto, description: 'Success' })
   @ApiErrors({
     400: 'Invalid level; not an accepted friend of the owner (share-not-friend); the owner (share-self); too many shares (share-limit-reached)',
@@ -152,7 +188,11 @@ export class RealmController {
   }
 
   @Delete(':id/shares/:userId')
-  @ApiOperation({ operationId: 'unshareRealm', summary: 'Remove the access of a user: by who manages the realm, or by that user' })
+  @ApiOperation({
+    operationId: 'unshareRealm',
+    description: 'Stops sharing the realm with a user. It may be done by who manages the realm, or by that user to give up the access.',
+    summary: 'Remove the access of a user: by who manages the realm, or by that user',
+  })
   @ApiOkResponse({ type: RealmDto, description: 'Success' })
   @ApiErrors({ 403: 'Not the owner, an admin or the user that had the access', 404: 'Realm not found', 409: 'Stale version' })
   async unshare(

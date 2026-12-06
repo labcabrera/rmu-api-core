@@ -19,7 +19,12 @@ export class SkillDto {
   @ApiProperty({ description: 'List of stats that apply a benefit to the skill', example: ['em', 'co'] })
   bonus: string[];
 
-  @ApiProperty({ type: String, description: 'List of specializations for the skill', example: ['stealth', 'tracking'] })
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'Enumeration category of the specializations of the skill',
+    example: 'animal-type',
+  })
   specialization: EnumerationCategory | null;
 
   @ApiProperty({ description: 'The specialization is suggested, not required (spec 037)', example: false })
@@ -74,7 +79,6 @@ export class SkillPageDto {
   @ApiProperty({
     type: [SkillDto],
     description: 'Skills',
-    isArray: true,
   })
   content: SkillDto[];
   @ApiProperty({

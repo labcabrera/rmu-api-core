@@ -9,13 +9,13 @@ import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entitie
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
 
 export class UpdateProfessionDto {
-  @ApiProperty({ description: 'Available realm types for the profession', required: false, example: ['channeling'] })
+  @ApiProperty({ type: [String], description: 'Available realm types for the profession', required: false, example: ['channeling'] })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
   availableRealmTypes: RealmType[] | undefined;
 
-  @ApiProperty({ description: 'Fixed realm types for the profession', required: false, example: ['channeling'] })
+  @ApiProperty({ type: [String], description: 'Fixed realm types for the profession', required: false, example: ['channeling'] })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
@@ -33,7 +33,7 @@ export class UpdateProfessionDto {
   @IsOptional()
   skillCosts: ProfessionSkillCostsDto | undefined;
 
-  @ApiProperty({ description: 'List of available professional skills', required: false, example: ['riding', 'perception'] })
+  @ApiProperty({ type: [String], description: 'List of available professional skills', required: false, example: ['riding', 'perception'] })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()

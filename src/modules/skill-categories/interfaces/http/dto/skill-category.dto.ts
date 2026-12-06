@@ -30,7 +30,6 @@ export class SkillCategoryPageDto {
   @ApiProperty({
     type: [SkillCategoryDto],
     description: 'Skill Categories',
-    isArray: true,
   })
   content: SkillCategoryDto[];
   @ApiProperty({

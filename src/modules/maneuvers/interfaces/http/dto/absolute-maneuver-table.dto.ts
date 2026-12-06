@@ -4,11 +4,11 @@ import { AbsoluteManeuverTable } from '../../../domain/value-objects/absolute-ma
 import { AbsoluteManeuverResultDto } from './absolute-maneuver-result.dto.js';
 
 export class AbsoluteManeuverTableEntryDto {
-  @ApiProperty({ description: 'Min roll', type: Number, example: '12', required: false })
+  @ApiProperty({ description: 'Min roll', type: Number, example: 12, required: false })
   @IsNumber()
   min: number | null;
 
-  @ApiProperty({ description: 'Max roll', type: Number, example: '42', required: false })
+  @ApiProperty({ description: 'Max roll', type: Number, example: 42, required: false })
   @IsNumber()
   max: number | null;
 

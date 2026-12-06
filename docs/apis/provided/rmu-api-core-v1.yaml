@@ -4,7 +4,8 @@ openapi: 3.1.0
 paths:
   /v1/health:
     get:
-      operationId: HealthController_check
+      description: Public and never rate limited. Checks the connection to the database and the memory of the process, and answers 503 when a check fails.
+      operationId: checkHealth
       parameters: []
       responses:
         "200":
@@ -174,6 +175,7 @@ paths:
         - Health
   /v1/info:
     get:
+      description: Returns the name and the version of the service and how long it has been running.
       operationId: getInfo
       parameters: []
       responses:
@@ -187,6 +189,7 @@ paths:
           access-token: []
   /v1/character-sizes/{id}:
     get:
+      description: Returns one size category. The size categories are fixed and are not stored.
       operationId: findCharacterSizeById
       parameters:
         - name: id
@@ -209,6 +212,7 @@ paths:
           access-token: []
   /v1/character-sizes:
     get:
+      description: Returns every size category. The size categories are fixed and are not stored.
       operationId: findCharacterSizes
       parameters: []
       responses:
@@ -228,6 +232,7 @@ paths:
           access-token: []
   /v1/armor-types/{id}:
     get:
+      description: Returns one armor type. The armor types are fixed and are not stored.
       operationId: findArmorTypeById
       parameters:
         - name: id
@@ -268,6 +273,7 @@ paths:
           access-token: []
   /v1/armor-types:
     get:
+      description: Returns every armor type. The armor types are fixed and are not stored.
       operationId: findAllArmorTypes
       parameters: []
       responses:
@@ -287,6 +293,7 @@ paths:
           access-token: []
   /v1/skill-categories/{id}:
     get:
+      description: Returns one skill category.
       operationId: findSkillCategory
       parameters:
         - name: id
@@ -321,6 +328,7 @@ paths:
           access-token: []
   /v1/skill-categories:
     get:
+      description: Returns a page of skill categories. `q` is an RSQL expression, and `page` and `size` select the page.
       operationId: findSkillCategories
       parameters:
         - name: q
@@ -375,6 +383,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates a skill category. The identifier is part of the request and must not exist yet.
       operationId: createSkillCategory
       parameters: []
       requestBody:
@@ -384,7 +393,7 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateSkillCategoryDto"
       responses:
-        "200":
+        "201":
           description: Success
           content:
             application/json:
@@ -422,6 +431,7 @@ paths:
           access-token: []
   /v1/skills/{id}:
     get:
+      description: Returns one skill.
       operationId: findSkillById
       parameters:
         - name: id
@@ -455,6 +465,7 @@ paths:
         - oauth2: []
           access-token: []
     patch:
+      description: Changes a skill. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: updateSkill
       parameters:
         - name: id
@@ -506,6 +517,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Deletes a skill. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: deleteSkill
       parameters:
         - name: id
@@ -514,12 +526,8 @@ paths:
           schema:
             type: string
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SkillDto"
+        "204":
+          description: Deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -546,6 +554,7 @@ paths:
           access-token: []
   /v1/skills:
     get:
+      description: Returns a page of skills. `q` is an RSQL expression, and `page` and `size` select the page.
       operationId: findSkills
       parameters:
         - name: q
@@ -600,6 +609,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates a skill. The identifier is part of the request and must not exist yet.
       operationId: createSkill
       parameters: []
       requestBody:
@@ -609,7 +619,7 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateSkillDto"
       responses:
-        "200":
+        "201":
           description: Success
           content:
             application/json:
@@ -647,6 +657,7 @@ paths:
           access-token: []
   /v1/professions/{id}:
     get:
+      description: Returns one profession. A public one is read by every signed-in user, a private one by its owner and by administrators.
       operationId: findProfessionById
       parameters:
         - name: id
@@ -680,6 +691,7 @@ paths:
         - oauth2: []
           access-token: []
     patch:
+      description: Changes a profession. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: updateProfession
       parameters:
         - name: id
@@ -731,6 +743,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Deletes a profession. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: deleteProfession
       parameters:
         - name: id
@@ -739,6 +752,8 @@ paths:
           schema:
             type: string
       responses:
+        "204":
+          description: Deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -765,6 +780,7 @@ paths:
           access-token: []
   /v1/professions:
     get:
+      description: Returns a page of the professions the user reads. `q` is an RSQL expression, and `page` and `size` select the page.
       operationId: findProfessions
       parameters:
         - name: q
@@ -813,6 +829,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates a profession owned by the user. Only an administrator creates a system one.
       operationId: createProfession
       parameters: []
       requestBody:
@@ -822,7 +839,7 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateProfessionDto"
       responses:
-        "200":
+        "201":
           description: Success
           content:
             application/json:
@@ -860,6 +877,7 @@ paths:
           access-token: []
   /v1/races/{id}:
     get:
+      description: Returns one race. A race is read by who reads its realm.
       operationId: findRaceById
       parameters:
         - name: id
@@ -893,6 +911,7 @@ paths:
         - oauth2: []
           access-token: []
     patch:
+      description: Changes a race. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. It may be done by who changes its realm, and only by an administrator when it is a system entity.
       operationId: updateRace
       parameters:
         - name: id
@@ -944,6 +963,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Deletes a race. It may be done by who changes its realm, and only by an administrator when it is a system entity.
       operationId: deleteRace
       parameters:
         - name: id
@@ -952,6 +972,8 @@ paths:
           schema:
             type: string
       responses:
+        "204":
+          description: Deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -978,6 +1000,7 @@ paths:
           access-token: []
   /v1/races:
     get:
+      description: Returns a page of the races the user reads. `q` is an RSQL expression, and `page` and `size` select the page.
       operationId: findRaces
       parameters:
         - name: q
@@ -1032,6 +1055,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates a race in a realm the user can change. Only an administrator creates a system one.
       operationId: createRace
       parameters: []
       requestBody:
@@ -1041,7 +1065,7 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateRaceDto"
       responses:
-        "200":
+        "201":
           description: Success
           content:
             application/json:
@@ -1079,6 +1103,7 @@ paths:
           access-token: []
   /v1/races/{id}/copy:
     post:
+      description: Creates a new race with the content of one the user reads, in a realm the user can change. The new race belongs to the user.
       operationId: copyRace
       parameters:
         - name: id
@@ -1093,7 +1118,7 @@ paths:
             schema:
               $ref: "#/components/schemas/CopyRaceDto"
       responses:
-        "200":
+        "201":
           description: The new race
           content:
             application/json:
@@ -1131,6 +1156,7 @@ paths:
           access-token: []
   /v1/races/{id}/traits:
     post:
+      description: Adds a trait to the race and returns the race. It may be done by who changes the race.
       operationId: addTrait
       parameters:
         - name: id
@@ -1183,6 +1209,7 @@ paths:
           access-token: []
   /v1/races/{id}/skill-bonuses:
     post:
+      description: Adds a bonus to a skill to the race and returns the race. It may be done by who changes the race.
       operationId: addSkillBonus
       parameters:
         - name: id
@@ -1235,6 +1262,7 @@ paths:
           access-token: []
   /v1/races/{id}/traits/{traitId}:
     delete:
+      description: Removes a trait from the race and returns the race. It may be done by who changes the race.
       operationId: removeTrait
       parameters:
         - name: id
@@ -1280,6 +1308,7 @@ paths:
           access-token: []
   /v1/races/{id}/skill-bonuses/{skillId}:
     delete:
+      description: Removes the bonus to a skill from the race and returns the race. It may be done by who changes the race.
       operationId: removeSkillBonus
       parameters:
         - name: id
@@ -1325,6 +1354,7 @@ paths:
           access-token: []
   /v1/realms/access:
     get:
+      description: Returns the realms a user reads, each with the level of access. It is meant for the other RMU APIs, which call it with their service token.
       operationId: findRealmAccessMap
       parameters:
         - name: userId
@@ -1368,6 +1398,7 @@ paths:
           access-token: []
   /v1/realms/{id}:
     get:
+      description: Returns one realm. A realm is read by its owner, by the friends it is shared with, by the members of the games played in it and, when it is public, by every signed-in user.
       operationId: findRealmById
       parameters:
         - name: id
@@ -1401,6 +1432,7 @@ paths:
         - oauth2: []
           access-token: []
     patch:
+      description: Changes a realm. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: updateRealm
       parameters:
         - name: id
@@ -1452,6 +1484,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Deletes a realm. Its races are deleted after it. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: deleteRealm
       parameters:
         - name: id
@@ -1460,6 +1493,8 @@ paths:
           schema:
             type: string
       responses:
+        "204":
+          description: Deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -1486,6 +1521,7 @@ paths:
           access-token: []
   /v1/realms:
     get:
+      description: Returns a page of the realms the user reads. `q` is an RSQL expression, and `page` and `size` select the page.
       operationId: findRealms
       parameters:
         - name: q
@@ -1550,6 +1586,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates a realm owned by the user. Only an administrator creates a system one.
       operationId: createRealm
       parameters: []
       requestBody:
@@ -1559,7 +1596,7 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateRealmDto"
       responses:
-        "200":
+        "201":
           description: Success
           content:
             application/json:
@@ -1597,6 +1634,7 @@ paths:
           access-token: []
   /v1/realms/{id}/shares:
     get:
+      description: Returns the users the realm is shared with and the level each one has. Only who manages the realm reads them.
       operationId: findRealmShares
       parameters:
         - name: id
@@ -1639,6 +1677,7 @@ paths:
           access-token: []
   /v1/realms/{id}/access/{userId}:
     get:
+      description: Returns the access a user has to the realm. It is meant for the other RMU APIs, which call it with their service token.
       operationId: findRealmAccess
       parameters:
         - name: id
@@ -1684,6 +1723,7 @@ paths:
           access-token: []
   /v1/realms/{id}/shares/{userId}:
     put:
+      description: Shares the realm with a user, with read or write access, or changes the level already given. The user must be an accepted friend of the owner.
       operationId: shareRealm
       parameters:
         - name: id
@@ -1746,6 +1786,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Stops sharing the realm with a user. It may be done by who manages the realm, or by that user to give up the access.
       operationId: unshareRealm
       parameters:
         - name: id
@@ -1802,6 +1843,7 @@ paths:
           access-token: []
   /v1/maneuvers/percent:
     get:
+      description: Resolves a percent maneuver from the roll sent and returns the percentage achieved.
       operationId: percentManeuver
       parameters:
         - name: roll
@@ -1894,6 +1936,7 @@ paths:
           access-token: []
   /v1/maneuvers/absolute/tables/{tableName}:
     get:
+      description: Returns one table of absolute maneuvers with its rows.
       operationId: absoluteManeuverTable
       parameters:
         - name: tableName
@@ -1928,6 +1971,7 @@ paths:
           access-token: []
   /v1/maneuvers/absolute/tables:
     get:
+      description: Returns the names of the tables of absolute maneuvers.
       operationId: getAbsoluteManeuverTables
       parameters: []
       responses:
@@ -1953,6 +1997,7 @@ paths:
           access-token: []
   /v1/maneuvers/endurance:
     get:
+      description: Resolves an endurance maneuver from the roll sent and returns its result.
       operationId: enduranceManeuver
       parameters:
         - name: roll
@@ -1996,6 +2041,7 @@ paths:
           access-token: []
   /v1/traits/{id}:
     get:
+      description: Returns one trait. A public one is read by every signed-in user, a private one by its owner and by administrators.
       operationId: findTraitById
       parameters:
         - name: id
@@ -2029,6 +2075,7 @@ paths:
         - oauth2: []
           access-token: []
     patch:
+      description: Changes a trait. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: updateTrait
       parameters:
         - name: id
@@ -2080,6 +2127,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Deletes a trait. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: deleteTrait
       parameters:
         - name: id
@@ -2088,6 +2136,8 @@ paths:
           schema:
             type: string
       responses:
+        "204":
+          description: Deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2114,6 +2164,7 @@ paths:
           access-token: []
   /v1/traits:
     get:
+      description: Returns a page of the traits the user reads. `q` is an RSQL expression, and `page` and `size` select the page.
       operationId: findTraits
       parameters:
         - name: q
@@ -2168,6 +2219,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates a trait owned by the user. Only an administrator creates a system one.
       operationId: createTrait
       parameters: []
       requestBody:
@@ -2177,7 +2229,7 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateTraitDto"
       responses:
-        "200":
+        "201":
           description: Success
           content:
             application/json:
@@ -2215,6 +2267,7 @@ paths:
           access-token: []
   /v1/enumerations/{id}:
     get:
+      description: Returns one enumeration. A global one is read by every signed-in user, and one of a realm by who reads the realm.
       operationId: findEnumerationById
       parameters:
         - name: id
@@ -2236,6 +2289,7 @@ paths:
         - oauth2: []
           access-token: []
     patch:
+      description: Changes an enumeration. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. A global one is changed only by an administrator, and one of a realm by who changes the realm.
       operationId: updateEnumeration
       parameters:
         - name: id
@@ -2250,6 +2304,12 @@ paths:
             schema:
               $ref: "#/components/schemas/UpdateEnumerationDto"
       responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnumerationDto"
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2269,6 +2329,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Deletes an enumeration. A global one is deleted only by an administrator, and one of a realm by who changes the realm.
       operationId: deleteEnumeration
       parameters:
         - name: id
@@ -2277,6 +2338,8 @@ paths:
           schema:
             type: string
       responses:
+        "204":
+          description: Deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2303,6 +2366,7 @@ paths:
           access-token: []
   /v1/enumerations:
     get:
+      description: Returns a page of the enumerations the user reads. `q` is an RSQL expression, and `page` and `size` select the page. Up to 1000 items fit in a page, so a client can load a whole category.
       operationId: findEnumerations
       parameters:
         - name: q
@@ -2345,6 +2409,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates an enumeration, global or of a realm. A global one is created only by an administrator, and one of a realm by who changes the realm.
       operationId: createEnumeration
       parameters: []
       requestBody:
@@ -2354,6 +2419,12 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateEnumerationDto"
       responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnumerationDto"
         "400":
           description: Bad request, invalid data or unknown realm
           content:
@@ -2386,6 +2457,7 @@ paths:
           access-token: []
   /v1/enumeration-categories:
     get:
+      description: Returns the categories an enumeration can belong to. The list is fixed.
       operationId: findEnumerationCategories
       parameters: []
       responses:
@@ -2405,6 +2477,7 @@ paths:
           access-token: []
   /v1/effect-types/{id}:
     get:
+      description: Returns one type of effect.
       operationId: findEffectTypeById
       parameters:
         - name: id
@@ -2438,6 +2511,7 @@ paths:
         - oauth2: []
           access-token: []
     patch:
+      description: Changes a type of effect. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: updateEffectType
       parameters:
         - name: id
@@ -2452,6 +2526,12 @@ paths:
             schema:
               $ref: "#/components/schemas/UpdateEffectTypeDto"
       responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EffectTypeDto"
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2477,6 +2557,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Deletes a type of effect. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: deleteEffectType
       parameters:
         - name: id
@@ -2485,6 +2566,8 @@ paths:
           schema:
             type: string
       responses:
+        "204":
+          description: Deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2511,6 +2594,7 @@ paths:
           access-token: []
   /v1/effect-types:
     get:
+      description: Returns a page of types of effect. `q` is an RSQL expression, and `page` and `size` select the page. Up to 1000 items fit in a page, so a client can load them all.
       operationId: findEffectTypes
       parameters:
         - name: q
@@ -2553,6 +2637,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates a type of effect. Only an administrator creates a system one.
       operationId: createEffectType
       parameters: []
       requestBody:
@@ -2562,6 +2647,12 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateEffectTypeDto"
       responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EffectTypeDto"
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2582,6 +2673,7 @@ paths:
           access-token: []
   /v1/resistance-rolls:
     post:
+      description: Resolves a resistance roll from the values sent and returns the result with the modifiers applied. Nothing is stored.
       operationId: resistanceRoll
       parameters: []
       requestBody:
@@ -2617,6 +2709,7 @@ paths:
           access-token: []
   /v1/cultures/{id}:
     get:
+      description: Returns one culture. A public one is read by every signed-in user, a private one by its owner and by administrators.
       operationId: findCultureById
       parameters:
         - name: id
@@ -2650,6 +2743,7 @@ paths:
         - oauth2: []
           access-token: []
     patch:
+      description: Changes a culture. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: updateCulture
       parameters:
         - name: id
@@ -2701,6 +2795,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Deletes a culture. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: deleteCulture
       parameters:
         - name: id
@@ -2709,6 +2804,8 @@ paths:
           schema:
             type: string
       responses:
+        "204":
+          description: Deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -2735,6 +2832,7 @@ paths:
           access-token: []
   /v1/cultures:
     get:
+      description: Returns a page of the cultures the user reads. `q` is an RSQL expression, and `page` and `size` select the page.
       operationId: findCultures
       parameters:
         - name: q
@@ -2789,6 +2887,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates a culture owned by the user. Only an administrator creates a system one.
       operationId: createCulture
       parameters: []
       requestBody:
@@ -2798,7 +2897,7 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateCultureDto"
       responses:
-        "200":
+        "201":
           description: Success
           content:
             application/json:
@@ -2836,6 +2935,7 @@ paths:
           access-token: []
   /v1/cultures/{id}/skill-ranks:
     post:
+      description: Adds an entry at the end of the skill ranks of the culture and returns the culture. It may be done by who changes the culture.
       operationId: addCultureSkillRank
       parameters:
         - name: id
@@ -2888,6 +2988,7 @@ paths:
           access-token: []
   /v1/cultures/{id}/skill-ranks/{index}:
     delete:
+      description: Removes the entry at a position of the skill ranks of the culture and returns the culture. It may be done by who changes the culture.
       operationId: deleteCultureSkillRank
       parameters:
         - name: id
@@ -2934,6 +3035,7 @@ paths:
           access-token: []
   /v1/maneuver-modifiers/{id}:
     get:
+      description: Returns one maneuver modifier.
       operationId: findManeuverModifierById
       parameters:
         - name: id
@@ -2967,6 +3069,7 @@ paths:
         - oauth2: []
           access-token: []
     patch:
+      description: Changes a maneuver modifier. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: updateManeuverModifier
       parameters:
         - name: id
@@ -3024,6 +3127,7 @@ paths:
         - oauth2: []
           access-token: []
     delete:
+      description: Deletes a maneuver modifier. Only its owner or an administrator may do it, and only an administrator when it is a system entity.
       operationId: deleteManeuverModifier
       parameters:
         - name: id
@@ -3032,6 +3136,8 @@ paths:
           schema:
             type: string
       responses:
+        "204":
+          description: Deleted
         "401":
           description: Invalid or missing authentication token
           content:
@@ -3135,6 +3241,7 @@ paths:
         - oauth2: []
           access-token: []
     post:
+      description: Creates a maneuver modifier. Only an administrator creates a system one.
       operationId: createManeuverModifier
       parameters: []
       requestBody:
@@ -3144,7 +3251,7 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateManeuverModifierDto"
       responses:
-        "200":
+        "201":
           description: ""
           content:
             application/json:
@@ -3486,7 +3593,11 @@ tags:
     description: Poison tables.
   - name: Psychology tables
     description: Fear and morale tables.
-servers: []
+servers:
+  - url: http://localhost/api/core
+    description: Local gateway of rmu-platform
+  - url: http://localhost:3001
+    description: Service started on the host
 components:
   securitySchemes:
     oauth2:
@@ -3686,11 +3797,9 @@ components:
       properties:
         content:
           description: Skill Categories
-          items:
-            type: array
-            items:
-              type: skillCategoryDto
           type: array
+          items:
+            $ref: "#/components/schemas/SkillCategoryDto"
         pagination:
           description: Pagination information
           allOf:
@@ -3783,11 +3892,11 @@ components:
           items:
             type: string
         specialization:
-          type: string
-          description: List of specializations for the skill
-          example:
-            - stealth
-            - tracking
+          type:
+            - string
+            - "null"
+          description: Enumeration category of the specializations of the skill
+          example: animal-type
         specializationOptional:
           type: boolean
           description: The specialization is suggested, not required (spec 037)
@@ -3831,11 +3940,9 @@ components:
       properties:
         content:
           description: Skills
-          items:
-            type: array
-            items:
-              type: skillDto
           type: array
+          items:
+            $ref: "#/components/schemas/SkillDto"
         pagination:
           description: Pagination information
           allOf:
@@ -3899,11 +4006,13 @@ components:
           description: Category identifier of the skill
           example: animal
         bonus:
-          type: object
           description: Bonus attributes of the skill
           example:
             - st
             - co
+          type: array
+          items:
+            type: string
         specialization:
           type: string
           description: Specialization of the skill
@@ -3941,7 +4050,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         awareness:
           description: Awareness skill costs
           example:
@@ -3949,7 +4058,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         battle-expertise:
           description: Battle expertise skill costs
           example:
@@ -3957,7 +4066,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         body-discipline:
           description: Body discipline skill costs
           example:
@@ -3965,7 +4074,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         brawn:
           description: Brawn skill costs
           example:
@@ -3973,7 +4082,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         combat-expertise:
           description: Combat expertise skill costs
           example:
@@ -3981,7 +4090,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         combat1:
           description: Combat skill 1 costs
           example:
@@ -3989,7 +4098,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         combat2:
           description: Combat skill 2 costs
           example:
@@ -3997,7 +4106,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         combat3:
           description: Combat skill 3 costs
           example:
@@ -4005,7 +4114,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         combat4:
           description: Combat skill 4 costs
           example:
@@ -4013,7 +4122,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         composition:
           description: Composition skill costs
           example:
@@ -4021,7 +4130,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         crafting:
           description: Crafting skill costs
           example:
@@ -4029,7 +4138,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         delving:
           description: Delving skill costs
           example:
@@ -4037,7 +4146,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         environmental:
           description: Environmental skill costs
           example:
@@ -4045,7 +4154,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         gymnastic:
           description: Gymnastic skill costs
           example:
@@ -4053,7 +4162,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         lore:
           description: Lore skill costs
           example:
@@ -4061,7 +4170,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         magical-expertise:
           description: Magical expertise skill costs
           example:
@@ -4069,7 +4178,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         medical:
           description: Medical skill costs
           example:
@@ -4077,7 +4186,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         mental-discipline:
           description: Mental discipline skill costs
           example:
@@ -4085,7 +4194,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         movement:
           description: Movement skill costs
           example:
@@ -4093,7 +4202,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         performance-art:
           description: Performance art skill costs
           example:
@@ -4101,7 +4210,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         power-manipulation:
           description: Power manipulation skill costs
           example:
@@ -4109,7 +4218,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         science:
           description: Science skill costs
           example:
@@ -4117,7 +4226,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         social:
           description: Social skill costs
           example:
@@ -4125,7 +4234,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         spells-base-open:
           description: Spells base open skill costs
           example:
@@ -4133,7 +4242,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         spells-ritual-magic:
           description: Spells ritual magic skill costs
           example:
@@ -4141,7 +4250,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         spells-closed:
           description: Closed skill costs
           example:
@@ -4149,7 +4258,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         spells-arcane:
           description: Arcane skill costs
           example:
@@ -4157,7 +4266,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         spells-restricted:
           description: Restricted skill costs
           example:
@@ -4165,7 +4274,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         subterfuge:
           description: Subterfuge skill costs
           example:
@@ -4173,7 +4282,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         technical:
           description: Technical skill costs
           example:
@@ -4181,7 +4290,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
         vocation:
           description: Vocation skill costs
           example:
@@ -4189,7 +4298,7 @@ components:
             - 4
           type: array
           items:
-            type: string
+            type: number
     ProfessionDto:
       type: object
       properties:
@@ -4277,11 +4386,9 @@ components:
       properties:
         content:
           description: Professions
-          items:
-            type: array
-            items:
-              type: professionDto
           type: array
+          items:
+            $ref: "#/components/schemas/ProfessionDto"
         pagination:
           description: Pagination information
           allOf:
@@ -4365,15 +4472,19 @@ components:
       type: object
       properties:
         availableRealmTypes:
-          type: object
           description: Available realm types for the profession
           example:
             - channeling
+          type: array
+          items:
+            type: string
         fixedRealmTypes:
-          type: object
           description: Fixed realm types for the profession
           example:
             - channeling
+          type: array
+          items:
+            type: string
         archetype:
           type: string
           description: Archetype for the profession
@@ -4382,11 +4493,13 @@ components:
           type: object
           description: Skill costs associated with the profession
         professionalSkills:
-          type: object
           description: List of available professional skills
           example:
             - riding
             - perception
+          type: array
+          items:
+            type: string
         description:
           type: string
           description: Description of the profession
@@ -4713,11 +4826,9 @@ components:
       properties:
         content:
           description: Races
-          items:
-            type: array
-            items:
-              type: raceDto
           type: array
+          items:
+            $ref: "#/components/schemas/RaceDto"
         pagination:
           description: Pagination information
           allOf:
@@ -5087,11 +5198,9 @@ components:
       properties:
         content:
           description: Realms
-          items:
-            type: array
-            items:
-              type: realmDto
           type: array
+          items:
+            $ref: "#/components/schemas/RealmDto"
         pagination:
           description: Pagination information
           allOf:
@@ -5309,11 +5418,11 @@ components:
         min:
           type: number
           description: Min roll
-          example: "12"
+          example: 12
         max:
           type: number
           description: Max roll
-          example: "42"
+          example: 42
         result:
           description: Table result
           allOf:
@@ -5487,11 +5596,9 @@ components:
       properties:
         content:
           description: Traits
-          items:
-            type: array
-            items:
-              type: traitDto
           type: array
+          items:
+            $ref: "#/components/schemas/TraitDto"
         pagination:
           description: Pagination information
           allOf:
@@ -5824,11 +5931,9 @@ components:
       properties:
         content:
           description: Enumerations
-          items:
-            type: array
-            items:
-              type: enumerationDto
           type: array
+          items:
+            $ref: "#/components/schemas/EnumerationDto"
         pagination:
           description: Pagination information
           allOf:
@@ -6011,11 +6116,9 @@ components:
       properties:
         content:
           description: Effect types
-          items:
-            type: array
-            items:
-              type: effectTypeDto
           type: array
+          items:
+            $ref: "#/components/schemas/EffectTypeDto"
         pagination:
           description: Pagination information
           allOf:
@@ -6189,7 +6292,7 @@ components:
               value: 2
           type: array
           items:
-            type: string
+            $ref: "#/components/schemas/KeyValueDto"
         totalRoll:
           type: number
           description: Total roll result after applying modifiers
@@ -6330,11 +6433,9 @@ components:
       properties:
         content:
           description: Cultures
-          items:
-            type: array
-            items:
-              type: cultureDto
           type: array
+          items:
+            $ref: "#/components/schemas/CultureDto"
         pagination:
           description: Pagination information
           allOf:

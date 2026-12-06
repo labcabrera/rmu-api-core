@@ -27,7 +27,11 @@ const PACKAGE = ((): Pick<ApiInfo, 'name' | 'version'> => {
 @ApiTags('Health')
 export class InfoController {
   @Get()
-  @ApiOperation({ operationId: 'getInfo', summary: 'Name, version and uptime of the API' })
+  @ApiOperation({
+    operationId: 'getInfo',
+    description: 'Returns the name and the version of the service and how long it has been running.',
+    summary: 'Name, version and uptime of the API',
+  })
   info(): ApiInfo {
     return { ...PACKAGE, uptimeSeconds: Math.round(process.uptime()) };
   }

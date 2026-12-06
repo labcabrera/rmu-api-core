@@ -1,5 +1,5 @@
 import { Controller, Get, Param, Query, UseGuards, Post, Body, Patch, HttpCode, Delete } from '@nestjs/common';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { SkillDto, SkillPageDto } from './dto/skill.dto.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
@@ -27,7 +27,7 @@ export class SkillController {
   ) {}
 
   @Get(':id')
-  @ApiOperation({ operationId: 'findSkillById', summary: 'Find skill by id' })
+  @ApiOperation({ operationId: 'findSkillById', description: 'Returns one skill.', summary: 'Find skill by id' })
   @ApiOkResponse({ type: SkillDto, description: 'Success' })
   @ApiErrors({ 404: 'Skill not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
@@ -39,7 +39,11 @@ export class SkillController {
   }
 
   @Get('')
-  @ApiOperation({ operationId: 'findSkills', summary: 'Find skills by RSQL' })
+  @ApiOperation({
+    operationId: 'findSkills',
+    description: 'Returns a page of skills. `q` is an RSQL expression, and `page` and `size` select the page.',
+    summary: 'Find skills by RSQL',
+  })
   @ApiOkResponse({ type: SkillPageDto, description: 'Success' })
   @ApiErrors({ 400: 'Invalid RSQL query' })
   async find(@Query() dto: CatalogPagedQueryDto, @CurrentUser() user: AuthenticatedUser): Promise<SkillPageDto> {
@@ -54,8 +58,12 @@ export class SkillController {
   @Post('')
   @HttpCode(201)
   @ApiBody({ type: CreateSkillDto })
-  @ApiOperation({ operationId: 'createSkill', summary: 'Create skill' })
-  @ApiOkResponse({ type: SkillDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'createSkill',
+    description: 'Creates a skill. The identifier is part of the request and must not exist yet.',
+    summary: 'Create skill',
+  })
+  @ApiCreatedResponse({ type: SkillDto, description: 'Success' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, skill already exists' })
   async create(@Body() createSkillDto: CreateSkillDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -67,7 +75,12 @@ export class SkillController {
 
   @Patch(':id')
   @ApiBody({ type: UpdateSkillDto })
-  @ApiOperation({ operationId: 'updateSkill', summary: 'Update skill' })
+  @ApiOperation({
+    operationId: 'updateSkill',
+    description:
+      'Changes a skill. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
+    summary: 'Update skill',
+  })
   @ApiOkResponse({ type: SkillDto, description: 'Success' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CHANGE, 404: 'Skill not found' })
   async update(@Param('id') id: string, @Body() dto: UpdateSkillDto, @CurrentUser() user: AuthenticatedUser) {
@@ -80,8 +93,12 @@ export class SkillController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiOperation({ operationId: 'deleteSkill', summary: 'Delete skill' })
-  @ApiOkResponse({ type: SkillDto, description: 'Success' })
+  @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiOperation({
+    operationId: 'deleteSkill',
+    description: 'Deletes a skill. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
+    summary: 'Delete skill',
+  })
   @ApiErrors({ 403: FORBIDDEN_CHANGE, 404: 'Skill not found' })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;

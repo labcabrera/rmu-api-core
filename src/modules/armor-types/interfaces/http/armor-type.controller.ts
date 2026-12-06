@@ -14,7 +14,11 @@ export class ArmorTypeController {
 
   @Get(':id')
   @ApiOkResponse({ type: ArmorTypeDto })
-  @ApiOperation({ operationId: 'findArmorTypeById', summary: 'Find armor type by id' })
+  @ApiOperation({
+    operationId: 'findArmorTypeById',
+    description: 'Returns one armor type. The armor types are fixed and are not stored.',
+    summary: 'Find armor type by id',
+  })
   @ApiErrors({ 400: 'The id is not an integer', 404: 'Armor type not found' })
   // Armor type ids are integers: a non-numeric id is a 400, not the 404 of NaN (spec 044).
   findById(@Param('id', ParseIntPipe) id: number) {
@@ -26,7 +30,11 @@ export class ArmorTypeController {
   }
 
   @Get('')
-  @ApiOperation({ operationId: 'findAllArmorTypes', summary: 'Find all armor types' })
+  @ApiOperation({
+    operationId: 'findAllArmorTypes',
+    description: 'Returns every armor type. The armor types are fixed and are not stored.',
+    summary: 'Find all armor types',
+  })
   @ApiOkResponse({ type: [ArmorTypeDto] })
   find() {
     const list = this.armorTypeRepository.find();

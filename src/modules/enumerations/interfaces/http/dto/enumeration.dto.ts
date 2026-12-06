@@ -81,7 +81,6 @@ export class EnumerationPageDto {
   @ApiProperty({
     type: [EnumerationDto],
     description: 'Enumerations',
-    isArray: true,
   })
   content: EnumerationDto[];
   @ApiProperty({

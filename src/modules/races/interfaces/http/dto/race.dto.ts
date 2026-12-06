@@ -135,7 +135,6 @@ export class RacePageDto {
   @ApiProperty({
     type: [RaceDto],
     description: 'Races',
-    isArray: true,
   })
   content: RaceDto[];
   @ApiProperty({

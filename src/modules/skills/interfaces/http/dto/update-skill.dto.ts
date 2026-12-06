@@ -13,7 +13,7 @@ export class UpdateSkillDto {
   @IsOptional()
   categoryId: string | undefined;
 
-  @ApiProperty({ description: 'Bonus attributes of the skill', example: ['st', 'co'], required: false })
+  @ApiProperty({ type: [String], description: 'Bonus attributes of the skill', example: ['st', 'co'], required: false })
   @IsArray()
   @IsOptional()
   bonus: string[] | undefined;

@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiOkResponse, ApiOperation, ApiParam, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiParam, ApiTags, ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { CultureDto, CulturePageDto } from './dto/culture.dto.js';
 import { CreateCultureDto } from './dto/create-culture.dto.js';
@@ -30,7 +30,11 @@ export class CultureController {
   ) {}
 
   @Get(':id')
-  @ApiOperation({ operationId: 'findCultureById', summary: 'Find culture by id' })
+  @ApiOperation({
+    operationId: 'findCultureById',
+    description: 'Returns one culture. A public one is read by every signed-in user, a private one by its owner and by administrators.',
+    summary: 'Find culture by id',
+  })
   @ApiOkResponse({ type: CultureDto })
   @ApiErrors({ 404: 'Culture not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
@@ -42,7 +46,11 @@ export class CultureController {
   }
 
   @Get('')
-  @ApiOperation({ operationId: 'findCultures', summary: 'Find cultures by RSQL' })
+  @ApiOperation({
+    operationId: 'findCultures',
+    description: 'Returns a page of the cultures the user reads. `q` is an RSQL expression, and `page` and `size` select the page.',
+    summary: 'Find cultures by RSQL',
+  })
   @ApiOkResponse({ type: CulturePageDto })
   @ApiErrors({ 400: 'Invalid RSQL query' })
   async find(@Query() dto: PagedQueryDto, @CurrentUser() user: AuthenticatedUser) {
@@ -55,8 +63,12 @@ export class CultureController {
   }
 
   @Post('')
-  @ApiOperation({ operationId: 'createCulture', summary: 'Create a new culture' })
-  @ApiOkResponse({ type: CultureDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'createCulture',
+    description: 'Creates a culture owned by the user. Only an administrator creates a system one.',
+    summary: 'Create a new culture',
+  })
+  @ApiCreatedResponse({ type: CultureDto, description: 'Success' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CREATE, 409: 'Conflict, culture already exists' })
   async create(@Body() createCultureDto: CreateCultureDto, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -67,7 +79,12 @@ export class CultureController {
   }
 
   @Patch(':id')
-  @ApiOperation({ operationId: 'updateCulture', summary: 'Update culture by id' })
+  @ApiOperation({
+    operationId: 'updateCulture',
+    description:
+      'Changes a culture. Only the fields sent are changed. The body may carry the `version` that was read, and the change is rejected when the entity has changed since. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
+    summary: 'Update culture by id',
+  })
   @ApiOkResponse({ type: CultureDto, description: 'Success' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CHANGE, 404: 'Culture not found' })
   async updateSettings(@Param('id') id: string, @Body() dto: UpdateCultureDto, @CurrentUser() user: AuthenticatedUser) {
@@ -80,7 +97,12 @@ export class CultureController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiOperation({ operationId: 'deleteCulture', summary: 'Delete culture by id' })
+  @ApiNoContentResponse({ description: 'Deleted' })
+  @ApiOperation({
+    operationId: 'deleteCulture',
+    description: 'Deletes a culture. Only its owner or an administrator may do it, and only an administrator when it is a system entity.',
+    summary: 'Delete culture by id',
+  })
   @ApiErrors({ 403: FORBIDDEN_CHANGE, 404: 'Culture not found' })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId: string = user.id;
@@ -91,7 +113,12 @@ export class CultureController {
 
   @Post(':id/skill-ranks')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'addCultureSkillRank', summary: 'Append a ranks entry to the culture' })
+  @ApiOperation({
+    operationId: 'addCultureSkillRank',
+    description:
+      'Adds an entry at the end of the skill ranks of the culture and returns the culture. It may be done by who changes the culture.',
+    summary: 'Append a ranks entry to the culture',
+  })
   @ApiOkResponse({ type: CultureDto, description: 'Success' })
   @ApiErrors({ 400: 'Bad request, invalid data', 403: FORBIDDEN_CHANGE, 404: 'Culture not found' })
   async addSkillRank(@Param('id') id: string, @Body() dto: AddCultureSkillRankDto, @CurrentUser() user: AuthenticatedUser) {
@@ -104,7 +131,12 @@ export class CultureController {
 
   @Delete(':id/skill-ranks/:index')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'deleteCultureSkillRank', summary: 'Delete the culture ranks entry at a position' })
+  @ApiOperation({
+    operationId: 'deleteCultureSkillRank',
+    description:
+      'Removes the entry at a position of the skill ranks of the culture and returns the culture. It may be done by who changes the culture.',
+    summary: 'Delete the culture ranks entry at a position',
+  })
   @ApiParam({ name: 'index', description: 'Zero-based position of the entry in skillRanks', type: Number })
   @ApiOkResponse({ type: CultureDto, description: 'Success' })
   @ApiErrors({ 403: FORBIDDEN_CHANGE, 404: 'Culture or entry not found' })

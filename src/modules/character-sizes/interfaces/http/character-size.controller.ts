@@ -12,7 +12,11 @@ export class CharacterSizeController {
   constructor(@Inject(CHARACTER_SIZE_REPOSITORY) private readonly characterSizeRepository: CharacterSizeRepository) {}
 
   @Get(':id')
-  @ApiOperation({ operationId: 'findCharacterSizeById', summary: 'Find character size by id' })
+  @ApiOperation({
+    operationId: 'findCharacterSizeById',
+    description: 'Returns one size category. The size categories are fixed and are not stored.',
+    summary: 'Find character size by id',
+  })
   @ApiOkResponse({ type: CharacterSizeDto })
   findById(@Param('id') id: string) {
     const entity = this.characterSizeRepository.findById(id);
@@ -24,7 +28,11 @@ export class CharacterSizeController {
 
   @Get('')
   @ApiOkResponse({ type: [CharacterSizeDto] })
-  @ApiOperation({ operationId: 'findCharacterSizes', summary: 'Find all character sizes' })
+  @ApiOperation({
+    operationId: 'findCharacterSizes',
+    description: 'Returns every size category. The size categories are fixed and are not stored.',
+    summary: 'Find all character sizes',
+  })
   find() {
     const entities = this.characterSizeRepository.find();
     return entities.map(e => CharacterSizeDto.fromEntity(e));

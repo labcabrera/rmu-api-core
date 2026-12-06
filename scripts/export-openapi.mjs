@@ -44,6 +44,11 @@ const app = await NestFactory.create(AppModule, { preview: true, abortOnError: f
 // The OAuth URLs of the contract are the ones of the local gateway, whatever the environment of who exports it.
 const document = buildOpenApiDocument(app, { uri: 'http://localhost/sso', realm: 'rmu' });
 await app.close();
+// The contract names where a developer finds the API. A running service leaves the servers out: it is served from its own address.
+document.servers = [
+  { url: 'http://localhost/api/core', description: 'Local gateway of rmu-platform' },
+  { url: 'http://localhost:3001', description: 'Service started on the host' },
+];
 
 const target = join(root, 'docs', 'apis', 'provided', `${OPENAPI_ID}.yaml`);
 const header =

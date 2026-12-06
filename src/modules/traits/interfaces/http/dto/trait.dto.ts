@@ -90,7 +90,6 @@ export class TraitPageDto {
   @ApiProperty({
     type: [TraitDto],
     description: 'Traits',
-    isArray: true,
   })
   content: TraitDto[];
   @ApiProperty({

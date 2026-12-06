@@ -76,7 +76,6 @@ export class EffectTypePageDto {
   @ApiProperty({
     type: [EffectTypeDto],
     description: 'Effect types',
-    isArray: true,
   })
   content: EffectTypeDto[];
 

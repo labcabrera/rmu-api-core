@@ -84,7 +84,6 @@ export class ProfessionPageDto {
   @ApiProperty({
     type: [ProfessionDto],
     description: 'Professions',
-    isArray: true,
   })
   content: ProfessionDto[];
   @ApiProperty({

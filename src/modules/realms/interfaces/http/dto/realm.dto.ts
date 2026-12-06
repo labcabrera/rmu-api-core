@@ -82,7 +82,6 @@ export class RealmPageDto {
   @ApiProperty({
     type: [RealmDto],
     description: 'Realms',
-    isArray: true,
   })
   content: RealmDto[];
   @ApiProperty({

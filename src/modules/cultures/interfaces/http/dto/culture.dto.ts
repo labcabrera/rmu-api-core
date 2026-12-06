@@ -78,7 +78,6 @@ export class CulturePageDto {
   @ApiProperty({
     type: [CultureDto],
     description: 'Cultures',
-    isArray: true,
   })
   content: CultureDto[];
   @ApiProperty({
