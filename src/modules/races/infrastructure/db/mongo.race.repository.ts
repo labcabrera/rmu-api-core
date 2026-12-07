@@ -42,6 +42,7 @@ export class MongoRaceRepository extends MongoBaseRepository<Race, RaceDocument>
       baseHits: doc.baseHits,
       baseDevPoints: doc.baseDevPoints,
       baseAt: doc.baseAt,
+      warbandCosts: doc.warbandCosts ?? null,
       defaultLanguage: doc.defaultLanguage,
       talents: doc.talents,
       traits: doc.traits ?? [],

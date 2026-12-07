@@ -60,6 +60,9 @@ export class RaceModel {
   @Prop({ required: true })
   baseAt: number;
 
+  @Prop({ type: [Number], required: false, default: undefined })
+  warbandCosts?: number[] | null;
+
   @Prop({ type: [String], required: true })
   talents: string[] = [];
 

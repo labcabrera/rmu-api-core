@@ -60,6 +60,14 @@ export class RaceDto {
   @ApiProperty({ description: 'Racial armor type', examples: [1] })
   baseAt: number;
 
+  @ApiProperty({
+    description: 'Gold a warband pays for a character of this race at levels 1 to 5, or null when it can not be recruited',
+    type: [Number],
+    nullable: true,
+    examples: [[10, 15, 22, 30, 40]],
+  })
+  warbandCosts: number[] | null;
+
   @ApiProperty({ description: 'List of racial talents', examples: [['Night Vision', 'Keen Senses']] })
   talents: string[];
 
@@ -124,6 +132,7 @@ export class RaceDto {
     dto.baseHits = entity.baseHits;
     dto.baseDevPoints = entity.baseDevPoints;
     dto.baseAt = entity.baseAt;
+    dto.warbandCosts = entity.warbandCosts;
     dto.defaultLanguage = entity.defaultLanguage;
     dto.talents = entity.talents;
     dto.traits = entity.traits ? entity.traits.map(t => RaceTraitDto.fromEntity(t)) : [];
