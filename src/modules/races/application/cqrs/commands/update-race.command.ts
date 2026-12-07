@@ -32,6 +32,8 @@ export class UpdateRaceCommand extends AuthenticatedCommand {
     public readonly expectedVersion?: number,
     /** Spec 063: only an admin asks for `system`; undefined is `user` on create and no change on update. */
     public readonly entitySource?: EntitySource,
+    /** Workspace spec 116: gold per level 1 to 5; null removes them, undefined leaves them. */
+    public readonly warbandCosts?: number[] | null,
   ) {
     super(userId, roles);
   }

@@ -5,8 +5,20 @@ import { RaceUpdatedEvent } from '../events/race-updated.event.js';
 import { BaseAggregateRoot } from '../../../shared/domain/aggregates/base-aggregate.js';
 import type { RaceProps } from './race-props.js';
 import { RaceSkillBonus } from '../value-objects/race-skill-bonus.vo.js';
-import { NotFoundError } from '../../../shared/domain/errors/errors.js';
+import { NotFoundError, ValidationError } from '../../../shared/domain/errors/errors.js';
 import { toOptionalKey } from '../../../shared/domain/services/key.js';
+
+/** Levels a warband recruits at (workspace spec 116). */
+export const WARBAND_LEVELS = 5;
+
+/** One cost per level, none negative; null removes them. */
+const checkWarbandCosts = (costs: number[] | null): number[] | null => {
+  if (costs === null) return null;
+  if (costs.length !== WARBAND_LEVELS || costs.some(cost => !Number.isFinite(cost) || cost < 0)) {
+    throw new ValidationError(`Warband costs are ${WARBAND_LEVELS} amounts of gold, none negative`, 'invalid-warband-costs');
+  }
+  return [...costs];
+};
 
 export class Race extends BaseAggregateRoot<RaceProps> {
   private constructor(props: RaceProps) {
@@ -79,6 +91,10 @@ export class Race extends BaseAggregateRoot<RaceProps> {
 
   get skillBonuses() {
     return this.props.skillBonuses;
+  }
+
+  get warbandCosts() {
+    return this.props.warbandCosts ?? null;
   }
 
   get defaultLanguage() {
@@ -220,6 +236,7 @@ export class Race extends BaseAggregateRoot<RaceProps> {
     if (props.description !== undefined) this.props.description = props.description;
     if (props.imageUrl !== undefined) this.props.imageUrl = props.imageUrl;
     if (props.entitySource !== undefined) this.props.entitySource = props.entitySource;
+    if (props.warbandCosts !== undefined) this.props.warbandCosts = checkWarbandCosts(props.warbandCosts);
     // A change without effect keeps the stored updatedAt: the handler neither writes nor publishes it.
     if (this.hasChanges()) this.props.updatedAt = new Date();
     this.apply(new RaceUpdatedEvent(this.getProps()));

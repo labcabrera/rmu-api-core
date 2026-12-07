@@ -26,6 +26,11 @@ export interface RaceProps {
   talents: string[];
   traits: RaceTrait[];
   skillBonuses: RaceSkillBonus[];
+  /**
+   * Gold a warband pays for a character of this race at levels 1 to 5 (workspace spec 116), or null when it can not be
+   * recruited.
+   */
+  warbandCosts?: number[] | null;
   description: string | null;
   imageUrl: string | null;
   owner: string;

@@ -4855,6 +4855,19 @@ components:
           description: Racial armor type
           examples:
             - 1
+        warbandCosts:
+          description: Gold a warband pays for a character of this race at levels 1 to 5, or null when it can not be recruited
+          examples:
+            - - 10
+              - 15
+              - 22
+              - 30
+              - 40
+          type:
+            - array
+            - "null"
+          items:
+            type: number
         talents:
           description: List of racial talents
           examples:
@@ -4927,6 +4940,7 @@ components:
         - baseHits
         - baseDevPoints
         - baseAt
+        - warbandCosts
         - talents
         - traits
         - skillBonuses
@@ -5160,6 +5174,19 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+        warbandCosts:
+          description: Gold a warband pays for a character of this race at levels 1 to 5; null removes them
+          examples:
+            - - 10
+              - 15
+              - 22
+              - 30
+              - 40
+          type:
+            - array
+            - "null"
+          items:
+            type: number
       description: Fields of a race to change. A missing field keeps its value.
     AddRaceTraitDto:
       type: object

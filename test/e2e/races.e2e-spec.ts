@@ -69,6 +69,31 @@ describe('Races (e2e)', () => {
         .send({ name: 'Numenorean', baseHits: 12 })
         .expect(200);
       expect(updated.body).toMatchObject({ name: 'Numenorean', baseHits: 12, baseDevPoints: 60 });
+      expect(updated.body).toMatchObject({ warbandCosts: null });
+
+      // Workspace spec 116: the gold a warband pays per level, set and removed with the race.
+      const priced = await request(e2e.server)
+        .patch(`/v1/races/${created.id}`)
+        .set('Authorization', auth)
+        .send({ warbandCosts: [10, 15, 22, 30, 40] })
+        .expect(200);
+      expect(priced.body).toMatchObject({ warbandCosts: [10, 15, 22, 30, 40] });
+      await request(e2e.server)
+        .patch(`/v1/races/${created.id}`)
+        .set('Authorization', auth)
+        .send({ warbandCosts: [10, 15] })
+        .expect(400);
+      await request(e2e.server)
+        .patch(`/v1/races/${created.id}`)
+        .set('Authorization', auth)
+        .send({ warbandCosts: [10, 15, 22, 30, -1] })
+        .expect(400);
+      const unpriced = await request(e2e.server)
+        .patch(`/v1/races/${created.id}`)
+        .set('Authorization', auth)
+        .send({ warbandCosts: null })
+        .expect(200);
+      expect(unpriced.body).toMatchObject({ warbandCosts: null });
 
       await request(e2e.server).delete(`/v1/races/${created.id}`).set('Authorization', auth).expect(204);
       await request(e2e.server).get(`/v1/races/${created.id}`).set('Authorization', auth).expect(404);
@@ -76,6 +101,8 @@ describe('Races (e2e)', () => {
 
       expect(takeTopics(e2e.events)).toEqual([
         'internal.rmu-core.race.created.v1',
+        'internal.rmu-core.race.updated.v1',
+        'internal.rmu-core.race.updated.v1',
         'internal.rmu-core.race.updated.v1',
         'internal.rmu-core.race.deleted.v1',
       ]);
