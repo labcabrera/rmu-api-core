@@ -12,8 +12,8 @@ A container image, `labcabrera/rmu-api-core`, published on Docker Hub for `linux
 | --- | --- | --- |
 | Check | Push and pull request to `develop` or `master` | Installs, audits the production dependencies, lints, type-checks, runs the unit and end-to-end tests with coverage, builds, and verifies that the committed OpenAPI contract matches the code. |
 | Docker | Push and pull request to `develop` or `master` | Builds the image without pushing it. |
-| Release | `make create-release`, run by hand from a clean `develop` | Merges into `master`, computes the version, tags it, updates `CHANGELOG.md` and moves `develop` to the next `-SNAPSHOT`. |
-| Publish | `make docker-push TAG=<version>`, run by hand | Builds the multi-platform image and pushes it to Docker Hub. |
+| Release | `make release-create`, run by hand from a clean `develop` | Merges into `master`, computes the version, tags it, updates `CHANGELOG.md` and moves `develop` to the next `-SNAPSHOT`. |
+| Publish | `make push-image IMAGE_TAG=<version>`, run by hand | Builds the multi-platform image and pushes it to Docker Hub. |
 
 ## Environments
 

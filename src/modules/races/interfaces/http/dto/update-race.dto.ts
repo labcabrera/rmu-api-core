@@ -1,4 +1,17 @@
-import { IsArray, IsNumber, IsOptional, IsString, ValidateNested, IsInt, Min, IsNotEmpty, ValidateIf, IsIn } from 'class-validator';
+import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsArray,
+  IsNumber,
+  IsOptional,
+  IsString,
+  ValidateNested,
+  IsInt,
+  Min,
+  IsNotEmpty,
+  ValidateIf,
+  IsIn,
+} from 'class-validator';
 import { RaceResistancesDto } from './race-resistances.dto.js';
 import { RaceStatsDto } from './race-stats.dto.js';
 import { SexBasedAttributeDto } from './sex-based-attribute.dto.js';
@@ -136,6 +149,21 @@ export class UpdateRaceDto {
   @IsIn(ENTITY_SOURCES)
   entitySource?: EntitySource;
 
+  @ApiProperty({
+    description: 'Gold a warband pays for a character of this race at levels 1 to 5; null removes them',
+    type: [Number],
+    nullable: true,
+    required: false,
+    examples: [[10, 15, 22, 30, 40]],
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(5)
+  @ArrayMaxSize(5)
+  @IsNumber({}, { each: true })
+  @Min(0, { each: true })
+  warbandCosts?: number[] | null;
+
   static toCommand(id: string, dto: UpdateRaceDto, userId: string, roles: string[]): UpdateRaceCommand {
     return new UpdateRaceCommand(
       id,
@@ -161,6 +189,7 @@ export class UpdateRaceDto {
       roles,
       dto.version,
       dto.entitySource,
+      dto.warbandCosts,
     );
   }
 }

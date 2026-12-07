@@ -54,6 +54,7 @@ The Joi schema in `src/config/env.schema.ts` fails startup on a missing required
 | --- | --- | --- |
 | `PORT` | no (`3001`) | HTTP port |
 | `LOG_LEVEL` | no (`info`) | Nest logger level |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | no | OpenTelemetry collector that receives traces, metrics and logs; empty turns telemetry off |
 | `RMU_MONGO_CORE_URI` | yes | MongoDB connection string |
 | `RMU_IAM_JWK_URI`, `RMU_IAM_ISSUER_URI`, `RMU_IAM_AUDIENCE` | yes | JWT validation |
 | `RMU_IAM_URI`, `RMU_IAM_REALM` | no (`http://localhost/sso`, `rmu`) | browser-facing OAuth URLs of the Swagger UI (`/api-docs`) |
@@ -95,6 +96,8 @@ pnpm start:prod
 | `pnpm check:swc` | `scripts/check-swc-metadata.cjs`: fails on the decorators SWC cannot compile like tsc (see the SWC convention under [Project layout](#project-layout)); `--fix` adds the missing `type` |
 | `pnpm check` | lint + typecheck + `check:swc` + unit tests |
 | `make check` | `pnpm check` plus the e2e tests |
+| `make test-unit` / `make test-integration` / `make test-coverage` | `pnpm test`, `pnpm test:e2e` and `pnpm test:cov`; `make test` runs the first two |
+| `make test-smoke SMOKE_BASE_URL=<url>` | `scripts/smoke.sh` against a running service |
 | `pnpm openapi:export` / `make contract-export` | builds and writes the OpenAPI contract to `docs/apis/provided/rmu-api-core-v1.yaml`, without starting the service or connecting to anything |
 | `pnpm openapi:check` / `make contract-check` | fails when that file differs from what the code generates (CI runs it) |
 | `pnpm openapi:lint` / `make contract-lint` | validates that file with Spectral and the rules of `.spectral.yaml` |
@@ -277,20 +280,21 @@ targets.
 
 ## Docker
 
-`make docker-build` builds `labcabrera/rmu-api-core:latest` and `make docker-run` runs it on the `rmu-network` Docker
-network (needs `.env.docker`, copied from `.env.docker.example`). The image (`node:24-bookworm-slim`, pnpm through
+`make create-image` builds `labcabrera/rmu-api-core:latest` (`IMAGE_NAME`, `IMAGE_TAG`). `make compose-up` builds it and
+runs it with `compose.yaml` on the `rmu-network` Docker network of rmu-platform (needs `.env.docker`, copied from
+`.env.docker.example`); `make compose-logs`, `make compose-ps` and `make compose-down` follow, list and remove it. The image (`node:24-bookworm-slim`, pnpm through
 corepack) only holds `dist/` and the production dependencies, runs as the `node` user with `NODE_ENV=production` and has
 its own `HEALTHCHECK` on `/v1/health`. Run it with `--init` (`init: true` in compose) so `SIGTERM` reaches Node and Nest
 closes Kafka and Mongo.
 
-`make docker-push` builds `linux/amd64` and `linux/arm64` without emulation: every `RUN` step happens on the builder's
+`make push-image IMAGE_TAG=<version>` builds `linux/amd64` and `linux/arm64` without emulation: every `RUN` step happens on the builder's
 platform, and `supportedArchitectures` makes pnpm install the optional native binaries of the target platform.
 
 The whole stack (APIs, MFEs, gateway, infrastructure) runs from the Compose files of rmu-platform.
 
 ## Releases
 
-`make create-release` runs semantic-release from a clean `develop`: it merges into `master`, derives the version from the
+`make release-create` (`scripts/create-release.sh`) runs semantic-release from a clean `develop`: it merges into `master`, derives the version from the
 Conventional Commits (force one with `RELEASE_BUMP=patch|minor|major`), tags it without `v`, updates `CHANGELOG.md`, and
 bumps `develop` to the next `-SNAPSHOT`. Commit messages are checked by commitlint in a husky hook.
 
