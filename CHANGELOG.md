@@ -1,3 +1,11 @@
+# [0.11.0](https://github.com/labcabrera/rmu-api-core/compare/0.10.0...0.11.0) (2026-12-07)
+
+
+### Features
+
+* opentelemetry traces, metrics and logs pushed over otlp ([d0df2e0](https://github.com/labcabrera/rmu-api-core/commit/d0df2e09abcf198fb164248eef77b5e7f3f99aac))
+* warband costs of a race ([f17cd1d](https://github.com/labcabrera/rmu-api-core/commit/f17cd1deafb6067e91e880ccc383f69106fd51f6))
+
 # [0.10.0](https://github.com/labcabrera/rmu-api-core/compare/0.9.0...0.10.0) (2026-12-06)
 
 
