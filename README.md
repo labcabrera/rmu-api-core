@@ -54,6 +54,7 @@ The Joi schema in `src/config/env.schema.ts` fails startup on a missing required
 | --- | --- | --- |
 | `PORT` | no (`3001`) | HTTP port |
 | `LOG_LEVEL` | no (`info`) | Nest logger level |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | no | OpenTelemetry collector that receives traces, metrics and logs; empty turns telemetry off |
 | `RMU_MONGO_CORE_URI` | yes | MongoDB connection string |
 | `RMU_IAM_JWK_URI`, `RMU_IAM_ISSUER_URI`, `RMU_IAM_AUDIENCE` | yes | JWT validation |
 | `RMU_IAM_URI`, `RMU_IAM_REALM` | no (`http://localhost/sso`, `rmu`) | browser-facing OAuth URLs of the Swagger UI (`/api-docs`) |
