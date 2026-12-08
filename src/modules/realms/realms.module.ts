@@ -17,6 +17,8 @@ import { REALM_GUARD } from './application/ports/realm-guard.port.js';
 import { REALM_REPOSITORY } from './application/ports/realm-repository.port.js';
 import { REALM_RACE_QUERY } from './application/ports/realm-race-query.port.js';
 import { MongoRealmRaceQueryAdapter } from './infrastructure/db/mongo.realm-race-query.adapter.js';
+import { REALM_TRAIT_QUERY } from './application/ports/realm-trait-query.port.js';
+import { MongoRealmTraitQueryAdapter } from './infrastructure/db/mongo.realm-trait-query.adapter.js';
 import { REALM_ACCESS } from './application/ports/realm-access.port.js';
 import { RealmAccessService } from './application/services/realm-access.service.js';
 import { ShareRealmHandler } from './application/cqrs/handlers/share-realm.handler.js';
@@ -71,6 +73,10 @@ import { RenameShareUserHandler } from './application/cqrs/handlers/rename-share
     {
       provide: REALM_ACCESS,
       useClass: RealmAccessService,
+    },
+    {
+      provide: REALM_TRAIT_QUERY,
+      useClass: MongoRealmTraitQueryAdapter,
     },
     {
       provide: REALM_RACE_QUERY,

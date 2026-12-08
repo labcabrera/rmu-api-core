@@ -1,9 +1,55 @@
 import { ApiProperty, ApiSchema } from '@nestjs/swagger';
-import { IsIn, IsNotEmpty, IsOptional, IsString, ValidateIf, IsInt, Min, IsBoolean } from 'class-validator';
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsIn,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  ValidateIf,
+  IsInt,
+  Max,
+  MaxLength,
+  Min,
+  IsBoolean,
+  ValidateNested,
+} from 'class-validator';
+import { Type } from 'class-transformer';
 import { UpdateRealmCommand } from '../../../application/cqrs/commands/update-realm.command.js';
 import type { MagicPresence } from '../../../domain/value-objects/realm-magic-type.vo.js';
 import { ACCESS_TYPES, type AccessType } from '../../../../shared/domain/entities/access-type.js';
 import { ENTITY_SOURCES, type EntitySource } from '../../../../shared/domain/entities/entity-source.js';
+import { WARBAND_FLAW_MAX_ROWS, WARBAND_FLAW_MAX_WEIGHT } from '../../../domain/value-objects/warband-flaw-table.vo.js';
+
+@ApiSchema({ description: 'One row of the table the warbands roll their random flaws on.' })
+export class UpdateWarbandFlawRowDto {
+  @ApiProperty({ description: 'A flaw of the trait catalog', examples: ['poor-vision'] })
+  @IsString()
+  @IsNotEmpty()
+  traitId: string;
+
+  @ApiProperty({ description: 'Weight of the row: its chance is the weight over the sum of the table', examples: [6] })
+  @IsInt()
+  @Min(1)
+  @Max(WARBAND_FLAW_MAX_WEIGHT)
+  weight: number;
+
+  @ApiProperty({
+    description: 'Highest tier that may be rolled, for a tier based flaw; the highest of the flaw when missing',
+    required: false,
+    examples: [2],
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  maxTier?: number;
+
+  @ApiProperty({ description: 'Specialization the row fixes, required by a flaw that takes one', required: false, examples: ['spiders'] })
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  specialization?: string;
+}
 
 @ApiSchema({ description: 'Fields of a realm to change. A missing field keeps its value.' })
 export class UpdateRealmDto {
@@ -87,6 +133,18 @@ export class UpdateRealmDto {
   @IsIn(ENTITY_SOURCES)
   entitySource?: EntitySource;
 
+  @ApiProperty({
+    type: [UpdateWarbandFlawRowDto],
+    description: 'The whole table the warbands roll their random flaws on; an empty list removes it',
+    required: false,
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(WARBAND_FLAW_MAX_ROWS)
+  @ValidateNested({ each: true })
+  @Type(() => UpdateWarbandFlawRowDto)
+  warbandFlawTable?: UpdateWarbandFlawRowDto[];
+
   static toCommand(id: string, dto: UpdateRealmDto, userId: string, roles: string[]) {
     return new UpdateRealmCommand(
       id,
@@ -101,6 +159,12 @@ export class UpdateRealmDto {
       dto.version,
       dto.generic ?? undefined,
       dto.entitySource,
+      dto.warbandFlawTable?.map(row => ({
+        traitId: row.traitId,
+        weight: row.weight,
+        ...(row.maxTier !== undefined && row.maxTier !== null ? { maxTier: row.maxTier } : {}),
+        ...(row.specialization ? { specialization: row.specialization } : {}),
+      })),
     );
   }
 }

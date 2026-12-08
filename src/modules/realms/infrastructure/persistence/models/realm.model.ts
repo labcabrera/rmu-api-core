@@ -38,6 +38,24 @@ export class RealmGameModel {
 
 const RealmGameSchema = SchemaFactory.createForClass(RealmGameModel);
 
+/** One row of the table of random flaws of the warbands (workspace spec 117). */
+@Schema({ _id: false, versionKey: false })
+export class RealmWarbandFlawModel {
+  @Prop({ required: true })
+  traitId: string;
+
+  @Prop({ type: Number, required: true })
+  weight: number;
+
+  @Prop({ type: Number, required: false })
+  maxTier?: number;
+
+  @Prop({ type: String, required: false })
+  specialization?: string;
+}
+
+const RealmWarbandFlawSchema = SchemaFactory.createForClass(RealmWarbandFlawModel);
+
 export type RealmDocument = HydratedDocument<RealmModel>;
 
 @Schema({ collection: 'realms', versionKey: false })
@@ -89,6 +107,10 @@ export class RealmModel {
   /** Spec 071: derived from games, it backs the access filter of the listings. */
   @Prop({ type: [String], default: [] })
   gameReaderIds: string[];
+
+  /** Workspace spec 117: missing in documents stored before, which reads as an empty table. */
+  @Prop({ type: [RealmWarbandFlawSchema], default: [] })
+  warbandFlawTable: RealmWarbandFlawModel[];
 
   @Prop({ required: true })
   createdAt: Date;

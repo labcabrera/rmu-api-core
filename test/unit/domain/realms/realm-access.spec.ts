@@ -7,6 +7,7 @@ import { UpdateRealmHandler } from '../../../../src/modules/realms/application/c
 import { UpdateRealmCommand } from '../../../../src/modules/realms/application/cqrs/commands/update-realm.command.js';
 import { InMemoryRealmRepository } from '../../support/in-memory-realm.repository.js';
 import { RecordingEventPublisher } from '../../support/recording-event-publisher.js';
+import { FixedRealmTraits } from '../../support/fixed-realm-traits.js';
 import { ADMIN, OTHER, OWNER } from '../../support/users.js';
 
 const FRIEND = { id: 'friend-1', roles: ['rmu-user'] } as const;
@@ -66,7 +67,7 @@ describe('UpdateRealmHandler with shares (spec 069)', () => {
 
   it('lets a writer edit the realm but not change its visibility', async () => {
     const realms = new InMemoryRealmRepository(realm('shared-write', 'private', 'user', 'write'));
-    const handler = new UpdateRealmHandler(realms, new RealmGuardAdapter(), new RecordingEventPublisher());
+    const handler = new UpdateRealmHandler(realms, new RealmGuardAdapter(), new RecordingEventPublisher(), new FixedRealmTraits());
     await expect(handler.execute(command(undefined, FRIEND))).resolves.toMatchObject({ name: 'Arda' });
     await expect(handler.execute(command('private', FRIEND))).resolves.toMatchObject({ accessType: 'private' });
     await expect(handler.execute(command('public', FRIEND))).rejects.toMatchObject({ code: 'forbidden' });

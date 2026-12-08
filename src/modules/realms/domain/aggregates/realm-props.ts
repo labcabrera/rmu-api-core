@@ -2,6 +2,7 @@ import type { AccessType } from '../../../shared/domain/entities/access-type.js'
 import type { MagicPresence } from '../value-objects/realm-magic-type.vo.js';
 import type { EntitySource } from '../../../shared/domain/entities/entity-source.js';
 import type { EntityShare } from '../../../shared/domain/entities/entity-share.js';
+import type { WarbandFlawRow } from '../value-objects/warband-flaw-table.vo.js';
 
 /** A strategic game on the realm: its owner and the users of its member list (spec 071). */
 export interface RealmGame {
@@ -29,6 +30,8 @@ export interface RealmProps {
   games: RealmGame[];
   /** Members of the games whose owner reads the realm: they read it too (spec 071, decision 2). Derived from games. */
   gameReaderIds: string[];
+  /** The table the warbands of its games roll their random flaws on (workspace spec 117). Stored before: empty. */
+  warbandFlawTable: WarbandFlawRow[];
   createdAt: Date;
   updatedAt?: Date;
 }

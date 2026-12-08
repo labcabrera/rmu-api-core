@@ -5262,6 +5262,33 @@ components:
       required:
         - realmId
         - level
+    WarbandFlawRowDto:
+      type: object
+      properties:
+        traitId:
+          type: string
+          description: A flaw of the trait catalog
+          examples:
+            - poor-vision
+        weight:
+          type: number
+          description: "Weight of the row: its chance is the weight over the sum of the table"
+          examples:
+            - 6
+        maxTier:
+          type: number
+          description: Highest tier that may be rolled, for a tier based flaw
+          examples:
+            - 2
+        specialization:
+          type: string
+          description: Specialization the row fixes, for a flaw that takes one
+          examples:
+            - spiders
+      description: One row of the table the warbands roll their random flaws on.
+      required:
+        - traitId
+        - weight
     EntityShareDto:
       type: object
       properties:
@@ -5356,6 +5383,11 @@ components:
           description: Generic realm (RMU Core), usable from any campaign
           examples:
             - false
+        warbandFlawTable:
+          description: Table the warbands of its games roll their random flaws on; empty when it has none
+          type: array
+          items:
+            $ref: "#/components/schemas/WarbandFlawRowDto"
         access:
           type: string
           enum:
@@ -5380,6 +5412,7 @@ components:
         - accessType
         - entitySource
         - generic
+        - warbandFlawTable
         - access
     RealmPageDto:
       type: object
@@ -5447,6 +5480,33 @@ components:
         - name
         - magicPresence
         - accessType
+    UpdateWarbandFlawRowDto:
+      type: object
+      properties:
+        traitId:
+          type: string
+          description: A flaw of the trait catalog
+          examples:
+            - poor-vision
+        weight:
+          type: number
+          description: "Weight of the row: its chance is the weight over the sum of the table"
+          examples:
+            - 6
+        maxTier:
+          type: number
+          description: Highest tier that may be rolled, for a tier based flaw; the highest of the flaw when missing
+          examples:
+            - 2
+        specialization:
+          type: string
+          description: Specialization the row fixes, required by a flaw that takes one
+          examples:
+            - spiders
+      description: One row of the table the warbands roll their random flaws on.
+      required:
+        - traitId
+        - weight
     UpdateRealmDto:
       type: object
       properties:
@@ -5502,6 +5562,11 @@ components:
           description: "Source: system (rulebook) or user. Only an admin changes it to system; the owner never changes"
           examples:
             - user
+        warbandFlawTable:
+          description: The whole table the warbands roll their random flaws on; an empty list removes it
+          type: array
+          items:
+            $ref: "#/components/schemas/UpdateWarbandFlawRowDto"
       description: Fields of a realm to change. A missing field keeps its value.
     RealmAccessDto:
       type: object

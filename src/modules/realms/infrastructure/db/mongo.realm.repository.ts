@@ -59,6 +59,12 @@ export class MongoRealmRepository extends MongoBaseRepository<Realm, RealmDocume
       shares: (doc.shares ?? []).map(s => ({ userId: s.userId, userName: s.userName, level: s.level, grantedAt: s.grantedAt })),
       games: (doc.games ?? []).map(g => ({ gameId: g.gameId, ownerId: g.ownerId, memberIds: [...(g.memberIds ?? [])] })),
       gameReaderIds: [...(doc.gameReaderIds ?? [])],
+      warbandFlawTable: (doc.warbandFlawTable ?? []).map(row => ({
+        traitId: row.traitId,
+        weight: row.weight,
+        ...(row.maxTier ? { maxTier: row.maxTier } : {}),
+        ...(row.specialization ? { specialization: row.specialization } : {}),
+      })),
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
     });
