@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { type E2eApp, ids, startApp, takeTopics, type UserName } from './support/app.js';
-import { raceBody, realmBody } from './support/fixtures.js';
+import { raceBody, realmBody, traitBody } from './support/fixtures.js';
 
 describe('Realms (e2e)', () => {
   let e2e: E2eApp;
@@ -51,6 +51,52 @@ describe('Realms (e2e)', () => {
         'internal.rmu-core.realm.updated.v1',
         'internal.rmu-core.realm.deleted.v1',
       ]);
+    });
+
+    it('stores the warband flaw table of a realm, checked against the trait catalog (workspace spec 117)', async () => {
+      const auth = e2e.auth('owner');
+      const trait = async (overrides: Record<string, unknown>) => {
+        const res = await request(e2e.server).post('/v1/traits').set('Authorization', auth).send(traitBody(overrides)).expect(201);
+        return (res.body as { id: string }).id;
+      };
+      const flaw = await trait({ name: 'Warband flaw', isTalent: false, isTierBased: true, maxTier: 2, adquisitionCost: -3, tierCost: -3 });
+      const talent = await trait({ name: 'Warband talent', isTalent: true });
+      const realm = await create('owner', { name: 'Warband realm' });
+      expect(realm).toMatchObject({ warbandFlawTable: [] });
+      const path = `/v1/realms/${realm.id}`;
+
+      const updated = await request(e2e.server)
+        .patch(path)
+        .set('Authorization', auth)
+        .send({ warbandFlawTable: [{ traitId: flaw, weight: 6 }] })
+        .expect(200);
+      expect(updated.body).toMatchObject({ warbandFlawTable: [{ traitId: flaw, weight: 6, maxTier: 2 }] });
+      const found = await request(e2e.server).get(path).set('Authorization', auth).expect(200);
+      expect(found.body).toMatchObject({ warbandFlawTable: [{ traitId: flaw, weight: 6, maxTier: 2 }] });
+
+      for (const row of [
+        { traitId: talent, weight: 1 },
+        { traitId: 'missing-flaw', weight: 1 },
+        { traitId: flaw, weight: 1, maxTier: 3 },
+        { traitId: flaw, weight: 1, specialization: 'spiders' },
+      ]) {
+        const res = await request(e2e.server)
+          .patch(path)
+          .set('Authorization', auth)
+          .send({ warbandFlawTable: [row] })
+          .expect(400);
+        expect(res.body).toMatchObject({ code: 'invalid-warband-flaw-table' });
+      }
+      await request(e2e.server)
+        .patch(path)
+        .set('Authorization', auth)
+        .send({ warbandFlawTable: [{ traitId: flaw, weight: 0 }] })
+        .expect(400);
+      // Another change keeps the table; an empty list removes it
+      const renamed = await request(e2e.server).patch(path).set('Authorization', auth).send({ name: 'Warband realm 2' }).expect(200);
+      expect((renamed.body as { warbandFlawTable: unknown[] }).warbandFlawTable).toHaveLength(1);
+      const cleared = await request(e2e.server).patch(path).set('Authorization', auth).send({ warbandFlawTable: [] }).expect(200);
+      expect(cleared.body).toMatchObject({ warbandFlawTable: [] });
     });
 
     it('searches with RSQL and pages the results', async () => {

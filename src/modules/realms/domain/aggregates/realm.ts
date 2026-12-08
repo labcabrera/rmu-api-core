@@ -6,10 +6,13 @@ import { BaseAggregateRoot } from '../../../shared/domain/aggregates/base-aggreg
 import { type EntityShare, MAX_SHARES, type ShareLevel } from '../../../shared/domain/entities/entity-share.js';
 import { ValidationError } from '../../../shared/domain/errors/errors.js';
 import { resolveOwnAccess } from '../../../shared/domain/services/entity-access.js';
+import type { WarbandFlawRow } from '../value-objects/warband-flaw-table.vo.js';
 
 type Clearable<T> = { [K in keyof T]?: T[K] | null };
 
-export type RealmUpdate = Partial<Pick<RealmProps, 'name' | 'magicPresence' | 'accessType' | 'generic' | 'entitySource'>> &
+export type RealmUpdate = Partial<
+  Pick<RealmProps, 'name' | 'magicPresence' | 'accessType' | 'generic' | 'entitySource' | 'warbandFlawTable'>
+> &
   Clearable<Pick<RealmProps, 'shortDescription' | 'description' | 'imageUrl'>>;
 
 export class Realm extends BaseAggregateRoot<RealmProps> {
@@ -65,6 +68,10 @@ export class Realm extends BaseAggregateRoot<RealmProps> {
     return this.props.gameReaderIds;
   }
 
+  get warbandFlawTable(): readonly WarbandFlawRow[] {
+    return this.props.warbandFlawTable;
+  }
+
   get createdAt() {
     return this.props.createdAt;
   }
@@ -72,9 +79,10 @@ export class Realm extends BaseAggregateRoot<RealmProps> {
   get updatedAt() {
     return this.props.updatedAt;
   }
-  static create(props: Omit<RealmProps, 'id' | 'createdAt' | 'updatedAt' | 'shares' | 'games' | 'gameReaderIds'>) {
+  static create(props: Omit<RealmProps, 'id' | 'createdAt' | 'updatedAt' | 'shares' | 'games' | 'gameReaderIds' | 'warbandFlawTable'>) {
     const realm = new Realm({
       ...props,
+      warbandFlawTable: [],
       shares: [],
       games: [],
       gameReaderIds: [],
@@ -86,13 +94,20 @@ export class Realm extends BaseAggregateRoot<RealmProps> {
     return realm;
   }
 
-  /** The games and their readers are optional: documents and fixtures from before spec 071 have none. */
-  static fromProps(props: Omit<RealmProps, 'games' | 'gameReaderIds'> & Partial<Pick<RealmProps, 'games' | 'gameReaderIds'>>) {
+  /**
+   * The games and their readers are optional: documents and fixtures from before spec 071 have none. So is the warband
+   * flaw table (workspace spec 117).
+   */
+  static fromProps(
+    props: Omit<RealmProps, 'games' | 'gameReaderIds' | 'warbandFlawTable'> &
+      Partial<Pick<RealmProps, 'games' | 'gameReaderIds' | 'warbandFlawTable'>>,
+  ) {
     const realm = new Realm({
       ...props,
       shares: [...(props.shares ?? [])],
       games: (props.games ?? []).map(game => ({ ...game, memberIds: [...game.memberIds] })),
       gameReaderIds: [...(props.gameReaderIds ?? [])],
+      warbandFlawTable: (props.warbandFlawTable ?? []).map(row => ({ ...row })),
     });
     realm.refreshGameReaders();
     return realm;
@@ -111,6 +126,8 @@ export class Realm extends BaseAggregateRoot<RealmProps> {
     if (changes.accessType) this.props.accessType = changes.accessType;
     if (changes.generic !== undefined) this.props.generic = changes.generic;
     if (changes.entitySource !== undefined) this.props.entitySource = changes.entitySource;
+    // Already checked against the trait catalog by the handler
+    if (changes.warbandFlawTable !== undefined) this.props.warbandFlawTable = changes.warbandFlawTable.map(row => ({ ...row }));
     // The visibility decides whether the owners of the games still read the realm.
     this.refreshGameReaders();
     // A change without effect keeps the stored updatedAt: the handler neither writes nor publishes it.
