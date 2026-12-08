@@ -1,3 +1,10 @@
+# [0.12.0](https://github.com/labcabrera/rmu-api-core/compare/0.11.0...0.12.0) (2026-12-08)
+
+
+### Features
+
+* warband flaw table of a realm ([371f2ef](https://github.com/labcabrera/rmu-api-core/commit/371f2efba61d1a23fcbe906eee025ac3652fda54))
+
 # [0.11.0](https://github.com/labcabrera/rmu-api-core/compare/0.10.0...0.11.0) (2026-12-07)
 
 
