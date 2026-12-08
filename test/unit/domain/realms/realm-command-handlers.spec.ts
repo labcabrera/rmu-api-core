@@ -11,6 +11,7 @@ import { DeleteRealmHandler } from '../../../../src/modules/realms/application/c
 import { DeleteRealmCommand } from '../../../../src/modules/realms/application/cqrs/commands/delete-realm.command.js';
 import { InMemoryRealmRepository } from '../../support/in-memory-realm.repository.js';
 import { RecordingEventPublisher } from '../../support/recording-event-publisher.js';
+import { FixedRealmTraits } from '../../support/fixed-realm-traits.js';
 import { ADMIN, NO_ROLES, OTHER, OWNER } from '../../support/users.js';
 
 type User = { id: string; roles: readonly string[] };
@@ -126,7 +127,7 @@ describe('realm command handlers', () => {
       ['the owner', OWNER],
       ['an admin', ADMIN],
     ])('lets %s update the realm and publishes realm.updated', async (_, user) => {
-      const updated = await new UpdateRealmHandler(realms, guard, events).execute(command('realm-1', user));
+      const updated = await new UpdateRealmHandler(realms, guard, events, new FixedRealmTraits()).execute(command('realm-1', user));
 
       expect(updated).toMatchObject({
         id: 'realm-1',
@@ -144,7 +145,7 @@ describe('realm command handlers', () => {
     });
 
     it('keeps the fields the command leaves undefined, without writing or publishing', async () => {
-      const handler = new UpdateRealmHandler(realms, guard, events);
+      const handler = new UpdateRealmHandler(realms, guard, events, new FixedRealmTraits());
       const update = vi.spyOn(realms, 'update');
       const updated = await handler.execute(
         new UpdateRealmCommand('realm-1', undefined, undefined, undefined, undefined, undefined, undefined, OWNER.id, [...OWNER.roles]),
@@ -172,7 +173,7 @@ describe('realm command handlers', () => {
       );
 
     it('lets an admin mark and unmark the realm as generic', async () => {
-      const handler = new UpdateRealmHandler(realms, guard, events);
+      const handler = new UpdateRealmHandler(realms, guard, events, new FixedRealmTraits());
 
       expect((await handler.execute(genericCommand(true, ADMIN))).generic).toBe(true);
       expect((events.published[0].event.data as RealmProps).generic).toBe(true);
@@ -181,7 +182,7 @@ describe('realm command handlers', () => {
     });
 
     it('forbids the owner to change generic, but accepts the stored value sent back', async () => {
-      const handler = new UpdateRealmHandler(realms, guard, events);
+      const handler = new UpdateRealmHandler(realms, guard, events, new FixedRealmTraits());
 
       await expect(handler.execute(genericCommand(true, OWNER))).rejects.toThrow(ForbiddenError);
       expect(realms.items.get('realm-1')?.generic).toBe(false);
@@ -190,13 +191,17 @@ describe('realm command handlers', () => {
     });
 
     it('forbids another user', async () => {
-      await expect(new UpdateRealmHandler(realms, guard, events).execute(command('realm-1', OTHER))).rejects.toThrow(ForbiddenError);
+      await expect(
+        new UpdateRealmHandler(realms, guard, events, new FixedRealmTraits()).execute(command('realm-1', OTHER)),
+      ).rejects.toThrow(ForbiddenError);
       expect(realms.items.get('realm-1')).toMatchObject({ name: 'Middle-earth', accessType: 'private', updatedAt: undefined });
       expect(events.topics).toEqual([]);
     });
 
     it('fails on an unknown realm', async () => {
-      await expect(new UpdateRealmHandler(realms, guard, events).execute(command('missing', OWNER))).rejects.toThrow(NotFoundError);
+      await expect(
+        new UpdateRealmHandler(realms, guard, events, new FixedRealmTraits()).execute(command('missing', OWNER)),
+      ).rejects.toThrow(NotFoundError);
       expect(events.topics).toEqual([]);
     });
   });

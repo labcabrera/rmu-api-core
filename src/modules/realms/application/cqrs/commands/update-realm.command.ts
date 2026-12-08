@@ -2,6 +2,7 @@ import { AuthenticatedCommand } from '../../../../shared/application/cqrs/authen
 import type { MagicPresence } from '../../../domain/value-objects/realm-magic-type.vo.js';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
 import type { EntitySource } from '../../../../shared/domain/entities/entity-source.js';
+import type { WarbandFlawRow } from '../../../domain/value-objects/warband-flaw-table.vo.js';
 
 export class UpdateRealmCommand extends AuthenticatedCommand {
   constructor(
@@ -19,6 +20,8 @@ export class UpdateRealmCommand extends AuthenticatedCommand {
     public readonly generic?: boolean,
     /** Spec 063: only an admin asks for `system`; undefined is `user` on create and no change on update. */
     public readonly entitySource?: EntitySource,
+    /** Workspace spec 117: the whole table of random flaws of the warbands; undefined keeps it. */
+    public readonly warbandFlawTable?: WarbandFlawRow[],
   ) {
     super(userId, roles);
   }

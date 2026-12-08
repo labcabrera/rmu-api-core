@@ -9,6 +9,21 @@ import { EntityShareDto } from '../../../../shared/interfaces/http/dto/entity-sh
 /** What the caller can do with the entity (spec 069). A response never carries 'none'. */
 export const RESPONSE_ACCESS_LEVELS = ['read', 'write', 'manage'] as const;
 
+@ApiSchema({ description: 'One row of the table the warbands roll their random flaws on.' })
+export class WarbandFlawRowDto {
+  @ApiProperty({ description: 'A flaw of the trait catalog', examples: ['poor-vision'] })
+  traitId: string;
+
+  @ApiProperty({ description: 'Weight of the row: its chance is the weight over the sum of the table', examples: [6] })
+  weight: number;
+
+  @ApiProperty({ description: 'Highest tier that may be rolled, for a tier based flaw', required: false, examples: [2] })
+  maxTier?: number;
+
+  @ApiProperty({ description: 'Specialization the row fixes, for a flaw that takes one', required: false, examples: ['spiders'] })
+  specialization?: string;
+}
+
 @ApiSchema({ description: 'A game world.' })
 export class RealmDto {
   @ApiProperty({ description: 'Unique identifier for the realm', examples: ['lotr'] })
@@ -50,6 +65,12 @@ export class RealmDto {
   generic: boolean;
 
   @ApiProperty({
+    type: [WarbandFlawRowDto],
+    description: 'Table the warbands of its games roll their random flaws on; empty when it has none',
+  })
+  warbandFlawTable: WarbandFlawRowDto[];
+
+  @ApiProperty({
     enum: RESPONSE_ACCESS_LEVELS,
     description: 'What the caller can do: read; write (edit it and its races and enumerations); manage (also delete, visibility, shares)',
     examples: ['manage'],
@@ -73,6 +94,7 @@ export class RealmDto {
     dto.accessType = entity.accessType;
     dto.entitySource = entity.entitySource;
     dto.generic = entity.generic;
+    dto.warbandFlawTable = entity.warbandFlawTable.map(row => ({ ...row }));
     dto.access = resolveAccess(entity, user.id, user.roles);
     if (dto.access === 'manage') dto.shares = entity.shares.map(share => EntityShareDto.fromShare(share));
     return dto;
